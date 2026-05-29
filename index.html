@@ -3,37 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YakuScan | ヘルスケア広告の薬機法リスクを、出稿前に自動チェック</title>
-<meta name="description" content="YakuScan（ヤクスキャン）は、サプリ・化粧品・美容医療・健康メディアの広告文を貼り付けるだけで、薬機法・景表法・医療広告ガイドライン上のNG表現を検出し、コンプライアントな言い換え案を提示するSaaS。医師×エンジニアが監修。審査の手戻りと違反リスクをまとめて減らします。">
-<meta property="og:title" content="YakuScan | ヘルスケア広告の薬機法チェックSaaS">
-<meta property="og:description" content="広告文を貼るだけで、薬機法・景表法のNG表現を検出して言い換えを提案。審査の手戻りと違反リスクを、出稿前に。">
+<title>Mitsumo（ミツモ） | フリーランスの「安売り」を防ぐ、適正価格の見積もりメーカー</title>
+<meta name="description" content="Mitsumo（ミツモ）は、案件の内容を入れるだけで、相場・想定工数・目標時給から「適正な価格レンジ」を提示し、そのまま見積書まで作れるツールです。受注のたびに迷う値付けを、根拠のある数字に。現在、先行登録を受付中です。">
+<meta property="og:title" content="Mitsumo | フリーランスの安売りを防ぐ見積もりメーカー">
+<meta property="og:description" content="案件を入れるだけで、相場×工数×目標時給から適正価格を提示。見積書まで作れる。値付けを、根拠のある数字に。">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#101a2e;
-    --ink-2:#1c2a47;
-    --brand:#4f46e5;
-    --brand-d:#4338ca;
-    --teal:#0ea5a4;
-    --bg:#f5f7fb;
-    --bg-2:#eef0fb;
-    --text:#222a3a;
-    --muted:#5e687c;
-    --line:#e4e7f2;
-    --white:#ffffff;
-    --danger:#e5484d;
-    --danger-bg:#fdecec;
-    --warn:#d98a00;
-    --warn-bg:#fdf3e0;
-    --ok:#15a05a;
-    --ok-bg:#e6f6ed;
-    --max:1140px;
-    --radius:16px;
-    --shadow:0 16px 44px rgba(16,26,46,.10);
-    --shadow-sm:0 6px 18px rgba(16,26,46,.07);
+    --ink:#101a2e;--ink-2:#1c2a47;--brand:#4f46e5;--brand-d:#4338ca;--teal:#0ea5a4;
+    --bg:#f5f7fb;--bg-2:#eef0fb;--text:#222a3a;--muted:#5e687c;--line:#e4e7f2;--white:#fff;
+    --ok:#15a05a;--ok-bg:#e6f6ed;--warn:#d98a00;
+    --max:1140px;--radius:16px;--shadow:0 16px 44px rgba(16,26,46,.10);--shadow-sm:0 6px 18px rgba(16,26,46,.07);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -41,64 +24,59 @@
   .disp{font-family:"Manrope","Noto Sans JP",sans-serif}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
   a{color:inherit}
-  .btn{display:inline-flex;align-items:center;gap:.5em;background:var(--brand);color:#fff;font-weight:700;padding:15px 30px;border-radius:12px;text-decoration:none;box-shadow:0 10px 24px rgba(79,70,229,.32);transition:transform .18s ease,box-shadow .18s ease,background .18s;border:none;cursor:pointer;font-size:1rem}
+  .btn{display:inline-flex;align-items:center;gap:.5em;background:var(--brand);color:#fff;font-weight:700;padding:15px 30px;border-radius:12px;text-decoration:none;box-shadow:0 10px 24px rgba(79,70,229,.32);transition:transform .18s,box-shadow .18s,background .18s;border:none;cursor:pointer;font-size:1rem}
   .btn:hover{transform:translateY(-2px);background:var(--brand-d);box-shadow:0 16px 30px rgba(79,70,229,.42)}
   .btn--ghost{background:transparent;color:var(--ink);border:1.5px solid #cfd5ea;box-shadow:none}
   .btn--ghost:hover{background:#fff;border-color:var(--brand);color:var(--brand-d)}
   .eyebrow{display:inline-block;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--brand);margin-bottom:14px;text-transform:uppercase}
-  .section{padding:92px 0}
-  .section-title{font-size:clamp(1.7rem,4vw,2.45rem);line-height:1.5;font-weight:800;margin-bottom:18px;letter-spacing:-.01em}
+  .section{padding:90px 0}
+  .section-title{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.5;font-weight:800;margin-bottom:18px;letter-spacing:-.01em}
   .section-lead{color:var(--muted);font-size:1.05rem;max-width:700px}
-  .center{text-align:center}
-  .center .section-lead{margin:0 auto}
+  .center{text-align:center}.center .section-lead{margin:0 auto}
   .pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg-2);color:var(--brand-d);font-weight:700;font-size:.82rem;padding:7px 16px;border-radius:999px}
 
   header{position:sticky;top:0;z-index:50;background:rgba(245,247,251,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
   .logo{display:flex;align-items:center;gap:10px;font-family:"Manrope",sans-serif;font-size:1.25rem;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-  .logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.95rem}
-  .nav-links{display:flex;gap:28px;align-items:center}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem}
+  .nav-links{display:flex;gap:26px;align-items:center}
   .nav-links a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
   .nav-links a.cta{background:var(--ink);color:#fff;padding:10px 20px;border-radius:10px;font-weight:700}
   @media(max-width:860px){.nav-links a:not(.cta){display:none}}
 
-  .hero{position:relative;overflow:hidden;padding:96px 0 90px;background:radial-gradient(900px 500px at 85% -5%,rgba(14,165,164,.13),transparent 60%),radial-gradient(700px 460px at 0% 10%,rgba(79,70,229,.13),transparent 55%),var(--bg)}
-  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
-  .hero h1{font-size:clamp(2.05rem,4.8vw,3.25rem);line-height:1.34;font-weight:800;margin-bottom:22px;letter-spacing:-.02em;color:var(--ink)}
+  .hero{position:relative;overflow:hidden;padding:92px 0 84px;background:radial-gradient(900px 500px at 85% -5%,rgba(14,165,164,.13),transparent 60%),radial-gradient(700px 460px at 0% 10%,rgba(79,70,229,.13),transparent 55%),var(--bg)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.36;font-weight:800;margin-bottom:20px;letter-spacing:-.02em;color:var(--ink)}
   .hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:1.12rem;color:var(--muted);margin-bottom:30px;max-width:540px}
+  .hero p.lead{font-size:1.1rem;color:var(--muted);margin-bottom:28px;max-width:540px}
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   .hero-note{font-size:.85rem;color:var(--muted);margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
   .hero-note span{display:inline-flex;align-items:center;gap:6px}
   @media(max-width:880px){.hero .wrap{grid-template-columns:1fr}}
 
-  /* App mockup */
   .mock{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
   .mock-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:#fafbff}
   .mock-bar i{width:11px;height:11px;border-radius:50%;display:inline-block;background:#e0e4f0}
   .mock-bar .ttl{margin-left:10px;font-size:.82rem;color:var(--muted);font-weight:500}
   .mock-body{padding:20px}
   .mock-label{font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
-  .ad-text{background:#fafbff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:.92rem;line-height:1.95;margin-bottom:16px}
-  mark{padding:1px 3px;border-radius:4px;font-weight:700}
-  mark.d{background:var(--danger-bg);color:var(--danger);text-decoration:underline wavy var(--danger)}
-  mark.w{background:var(--warn-bg);color:var(--warn);text-decoration:underline wavy var(--warn)}
-  .finding{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:.85rem}
-  .badge{flex:none;font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.03em;margin-top:2px}
-  .badge.d{background:var(--danger-bg);color:var(--danger)}
-  .badge.w{background:var(--warn-bg);color:var(--warn)}
-  .finding .ftxt b{color:var(--ink)}
-  .finding .fix{color:var(--ok);font-weight:600}
-  .score{display:flex;align-items:center;gap:14px;background:var(--bg-2);border-radius:10px;padding:12px 16px;margin-top:4px}
-  .score .ring{flex:none;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--danger) 0 62%,#e4e7f2 62% 100%);display:flex;align-items:center;justify-content:center}
-  .score .ring i{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-style:normal;font-family:"Manrope";color:var(--ink);font-size:.85rem}
-  .score .stxt{font-size:.85rem}
-  .score .stxt b{color:var(--ink)}
+  .mock-in{background:#fafbff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.86rem;margin-bottom:16px;color:var(--text)}
+  .mock-in b{color:var(--ink)}
+  .tier{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+  .tcard{border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center}
+  .tcard.mid{border-color:var(--brand);box-shadow:0 0 0 2px rgba(79,70,229,.12)}
+  .tcard .lab{font-size:.7rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+  .tcard .val{font-family:"Manrope";font-weight:800;color:var(--ink);font-size:1.12rem;margin-top:3px}
+  .tcard .val small{font-size:.7rem;color:var(--muted);font-weight:600}
+  .reason{display:flex;gap:8px;align-items:flex-start;background:var(--ok-bg);border-radius:9px;padding:10px 12px;font-size:.8rem;color:#0f7a45}
+  .mock-foot{display:flex;gap:8px;margin-top:14px}
+  .mock-foot .b1{flex:1;text-align:center;background:var(--brand);color:#fff;border-radius:9px;padding:9px;font-size:.82rem;font-weight:700}
+  .mock-foot .b2{text-align:center;background:#eef1fb;color:var(--ink);border-radius:9px;padding:9px 14px;font-size:.82rem;font-weight:700}
 
-  .trust{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .trust .wrap{display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:center;padding:24px 24px}
-  .trust div{font-size:.95rem;color:var(--muted)}
-  .trust b{color:var(--ink);font-weight:800;font-family:"Manrope",sans-serif}
+  .strip{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:center;padding:22px 24px}
+  .strip div{font-size:.92rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .strip div::before{content:"✓";color:var(--teal);font-weight:800}
 
   .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
   .pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow-sm)}
@@ -107,61 +85,71 @@
   .pcard p{font-size:.95rem;color:var(--muted)}
   @media(max-width:820px){.problem-grid{grid-template-columns:1fr}}
 
+  /* Evidence */
+  .evidence{background:linear-gradient(135deg,var(--ink),var(--ink-2));color:#e9ecf7}
+  .evidence .eyebrow{color:#9aa6ff}
+  .evidence .section-title{color:#fff}
+  .evidence .section-lead{color:rgba(233,236,247,.78)}
+  .ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+  .ev{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);padding:28px}
+  .ev .big{font-family:"Manrope";font-weight:800;font-size:2.1rem;color:#fff;line-height:1.2;letter-spacing:-.02em}
+  .ev p{color:rgba(233,236,247,.82);font-size:.95rem;margin-top:8px}
+  .ev .src{margin-top:14px;font-size:.78rem;color:#9aa6ff}
+  .ev .src a{text-decoration:underline}
+  .ev-note{margin-top:24px;font-size:.82rem;color:rgba(233,236,247,.6);text-align:center}
+  @media(max-width:820px){.ev-grid{grid-template-columns:1fr}}
+
   .how{background:var(--white);border-top:1px solid var(--line)}
   .step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
   .step{position:relative;padding:32px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
-  .step .n{font-family:"Manrope",sans-serif;font-weight:800;font-size:.9rem;color:#fff;background:linear-gradient(135deg,var(--brand),var(--teal));width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .step .n{font-family:"Manrope";font-weight:800;font-size:.9rem;color:#fff;background:linear-gradient(135deg,var(--brand),var(--teal));width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
   .step h3{font-size:1.12rem;margin-bottom:8px;color:var(--ink)}
   .step p{font-size:.95rem;color:var(--muted)}
   @media(max-width:820px){.step-grid{grid-template-columns:1fr}}
 
+  /* Method / transparency */
+  .method .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:center}
+  .method-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-sm)}
+  .formula{display:grid;gap:14px;margin-top:6px}
+  .frow{display:flex;gap:14px;align-items:flex-start}
+  .frow .fi{flex:none;width:38px;height:38px;border-radius:10px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+  .frow h4{font-size:1rem;color:var(--ink);margin-bottom:2px}
+  .frow p{font-size:.9rem;color:var(--muted)}
+  .method .note{margin-top:18px;font-size:.86rem;color:var(--muted);background:var(--bg-2);border-radius:10px;padding:14px 16px}
+  @media(max-width:820px){.method .wrap{grid-template-columns:1fr}}
+
   .feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
-  .feat{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm)}
+  .feat{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm)}
   .feat .ico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
-  .feat h3{font-size:1.12rem;margin-bottom:6px;color:var(--ink)}
-  .feat p{font-size:.95rem;color:var(--muted)}
+  .feat h3{font-size:1.1rem;margin-bottom:6px;color:var(--ink)}
+  .feat p{font-size:.94rem;color:var(--muted)}
   @media(max-width:820px){.feat-grid{grid-template-columns:1fr}}
 
-  .scope{background:var(--white);border-top:1px solid var(--line)}
-  .scope-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
-  .scope-item{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg);text-align:center}
-  .scope-item .ico{font-size:1.5rem;display:block;margin-bottom:8px}
-  .scope-item h3{font-size:.98rem;color:var(--ink);margin-bottom:4px}
-  .scope-item p{font-size:.84rem;color:var(--muted)}
-  @media(max-width:820px){.scope-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:480px){.scope-grid{grid-template-columns:1fr}}
-
-  .founder{background:linear-gradient(135deg,var(--ink),var(--ink-2));color:#e9ecf7}
-  .founder .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
-  .founder .eyebrow{color:#9aa6ff}
-  .founder h2{font-size:clamp(1.5rem,3.5vw,2.05rem);font-weight:800;line-height:1.5;margin-bottom:16px;color:#fff}
-  .founder p{color:rgba(233,236,247,.82);font-size:1.02rem}
-  .founder .avatar{width:160px;height:160px;border-radius:24px;background:linear-gradient(135deg,var(--brand),var(--teal));display:flex;align-items:center;justify-content:center;font-size:4rem;margin:0 auto;box-shadow:var(--shadow)}
-  .founder .quote{margin-top:18px;padding-left:18px;border-left:3px solid var(--teal);font-style:italic;color:#fff}
-  @media(max-width:820px){.founder .wrap{grid-template-columns:1fr;text-align:center}.founder .quote{text-align:left}}
-
-  .pricing{background:var(--bg);border-top:1px solid var(--line)}
-  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;align-items:stretch}
+  .pricing{background:var(--white);border-top:1px solid var(--line)}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px;align-items:stretch}
   .plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
   .plan.featured{border:2px solid var(--brand);box-shadow:var(--shadow);position:relative}
-  .plan.featured::before{content:"おすすめ";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:.78rem;font-weight:700;padding:5px 16px;border-radius:999px}
+  .plan.featured::before{content:"先行登録のおすすめ";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:.74rem;font-weight:700;padding:5px 14px;border-radius:999px;white-space:nowrap}
   .plan h3{font-size:1.15rem;margin-bottom:4px;color:var(--ink)}
   .plan .desc{font-size:.88rem;color:var(--muted);min-height:42px}
-  .plan .price{font-family:"Manrope",sans-serif;font-size:2.3rem;font-weight:800;color:var(--ink);margin:12px 0 0}
-  .plan .price small{font-size:.92rem;color:var(--muted);font-weight:500;font-family:"Noto Sans JP",sans-serif}
+  .plan .price{font-family:"Manrope";font-size:2.2rem;font-weight:800;color:var(--ink);margin:12px 0 0}
+  .plan .price small{font-size:.92rem;color:var(--muted);font-weight:500;font-family:"Noto Sans JP"}
   .plan ul{list-style:none;margin:22px 0 28px;display:grid;gap:11px}
-  .plan li{display:flex;gap:10px;font-size:.94rem;align-items:flex-start}
+  .plan li{display:flex;gap:10px;font-size:.93rem;align-items:flex-start}
   .plan li::before{content:"✓";color:var(--brand);font-weight:800}
   .plan .btn{width:100%;justify-content:center;margin-top:auto}
+  .price-note{margin-top:26px;font-size:.85rem;color:var(--muted);text-align:center}
   @media(max-width:880px){.plan-grid{grid-template-columns:1fr}}
 
-  .voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
-  .voice{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:left;box-shadow:var(--shadow-sm)}
-  .voice .stars{color:#f5a623;letter-spacing:2px;margin-bottom:12px}
-  .voice p{font-size:.97rem;margin-bottom:18px}
-  .voice .who{display:flex;align-items:center;gap:12px;font-size:.86rem;color:var(--muted)}
-  .voice .av{width:42px;height:42px;border-radius:11px;background:var(--bg-2);color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:800;font-family:"Manrope",sans-serif}
-  @media(max-width:880px){.voice-grid{grid-template-columns:1fr}}
+  /* Pre-register / honest section */
+  .beta{background:var(--bg)}
+  .beta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .beta-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow-sm)}
+  .beta-card h3{font-size:1.2rem;color:var(--ink);margin-bottom:14px}
+  .beta-card ul{list-style:none;display:grid;gap:12px;margin-bottom:22px}
+  .beta-card li{display:flex;gap:10px;font-size:.95rem}
+  .beta-card li::before{content:"→";color:var(--brand);font-weight:800}
+  @media(max-width:820px){.beta .wrap{grid-template-columns:1fr}}
 
   .faq-list{max-width:780px;margin:42px auto 0}
   details{border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:12px;background:#fff}
@@ -172,32 +160,34 @@
   details p{padding:0 2px 18px;color:var(--muted)}
 
   .final{background:linear-gradient(135deg,var(--ink),var(--ink-2));color:#fff;text-align:center}
-  .final h2{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.45;margin-bottom:16px;font-weight:800}
-  .final p{color:rgba(233,236,247,.82);margin-bottom:32px;font-size:1.06rem}
+  .final h2{font-size:clamp(1.8rem,4.5vw,2.5rem);line-height:1.45;margin-bottom:16px;font-weight:800}
+  .final p{color:rgba(233,236,247,.82);margin-bottom:30px;font-size:1.05rem}
   .final .btn{font-size:1.08rem;padding:17px 42px}
   .final .sub{margin-top:16px;font-size:.85rem;color:rgba(233,236,247,.6)}
 
-  footer{background:var(--ink);color:rgba(233,236,247,.6);padding:46px 0 34px}
+  footer{background:var(--ink);color:rgba(233,236,247,.62);padding:46px 0 34px}
   .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
   .foot .logo{color:#fff}
   .foot-links{display:flex;gap:24px;flex-wrap:wrap;font-size:.9rem}
   .foot-links a{text-decoration:none}
-  .disclaimer{font-size:.8rem;margin-top:26px;opacity:.7;max-width:760px}
+  .sources{margin-top:28px;font-size:.8rem;line-height:1.9;opacity:.85}
+  .sources a{text-decoration:underline}
+  .disclaimer{font-size:.78rem;margin-top:18px;opacity:.65;max-width:820px}
 </style>
 </head>
 <body>
 
 <header>
   <nav class="wrap nav">
-    <a href="#top" class="logo"><span class="mark">⚖</span>YakuScan</a>
+    <a href="#top" class="logo"><span class="mark">¥</span>Mitsumo</a>
     <div class="nav-links">
       <a href="#problem">課題</a>
+      <a href="#evidence">データ</a>
       <a href="#how">使い方</a>
-      <a href="#features">機能</a>
-      <a href="#scope">対応領域</a>
+      <a href="#method">価格の根拠</a>
       <a href="#pricing">料金</a>
       <a href="#faq">FAQ</a>
-      <a href="#cta" class="cta">無料で試す</a>
+      <a href="#cta" class="cta">先行登録</a>
     </div>
   </nav>
 </header>
@@ -206,57 +196,86 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="pill">⚕️ 医師 × エンジニアが監修したAI広告チェック</span>
-      <h1 class="disp">その広告、<br>出して大丈夫ですか。<br><em>薬機法リスクを、出稿前に。</em></h1>
-      <p class="lead">YakuScan は、サプリ・化粧品・美容医療・健康メディアの広告文を貼り付けるだけで、薬機法・景表法上アウトになりやすい表現を検出し、コンプライアントな言い換え案を提示するAIチェックツールです。</p>
+      <span class="pill">🚧 開発中 ・ 先行登録を受付中</span>
+      <h1 class="disp">その見積もり、<br>安すぎませんか。<br><em>適正価格を、根拠ある数字で。</em></h1>
+      <p class="lead">Mitsumo（ミツモ）は、案件の内容を入れるだけで「相場 × 想定工数 × あなたの目標時給」から適正な価格レンジを提示し、そのまま見積書まで作れるツールです。受注のたびに迷う値付けを、勘ではなく根拠のある数字に。</p>
       <div class="hero-actions">
-        <a href="#cta" class="btn">無料で10件チェックする</a>
-        <a href="#how" class="btn btn--ghost">使い方を見る</a>
+        <a href="#cta" class="btn">先行登録する（無料）</a>
+        <a href="#method" class="btn btn--ghost">価格の根拠を見る</a>
       </div>
       <div class="hero-note">
-        <span>✓ 登録は1分</span>
-        <span>✓ 患者・顧客の個人情報は扱いません</span>
-        <span>✓ 言い換え案つき</span>
+        <span>登録は1分</span>
+        <span>クレジットカード不要</span>
+        <span>提示はあくまで参考値</span>
       </div>
     </div>
 
-    <!-- App mockup -->
+    <!-- Mockup -->
     <div class="mock" aria-hidden="true">
-      <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">YakuScan — 広告チェック</span></div>
+      <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">Mitsumo — 見積もり作成</span></div>
       <div class="mock-body">
-        <div class="mock-label">チェック対象の広告文</div>
-        <div class="ad-text">この成分が<mark class="d">高血圧を治療し</mark>、飲むだけで<mark class="d">3ヶ月で-10kg</mark>。<mark class="w">医師も推奨</mark>の確かな効果を、あなたに。</div>
-        <div class="mock-label">検出結果（3件）</div>
-        <div class="finding"><span class="badge d">重大</span><div class="ftxt"><b>「高血圧を治療し」</b>：医薬品的な効能効果の標ぼう（薬機法）。<br><span class="fix">→ 言い換え案：「健康な毎日をサポート」</span></div></div>
-        <div class="finding"><span class="badge d">重大</span><div class="ftxt"><b>「3ヶ月で-10kg」</b>：合理的根拠のない効果保証（景表法）。<br><span class="fix">→ 体験談である旨と個人差の明記が必要</span></div></div>
-        <div class="finding"><span class="badge w">注意</span><div class="ftxt"><b>「医師も推奨」</b>：推奨表現は根拠・出典の確認を推奨。</div></div>
-        <div class="score"><div class="ring"><i>38</i></div><div class="stxt"><b>コンプライアンススコア 38/100</b><br>出稿前の修正を強く推奨します。</div></div>
+        <div class="mock-label">案件の内容</div>
+        <div class="mock-in">職種：<b>Webデザイン</b>／成果物：<b>LP制作 1ページ</b>／想定工数：<b>約30時間</b>／目標時給：<b>5,000円</b></div>
+        <div class="mock-label">適正価格レンジ（参考値）</div>
+        <div class="tier">
+          <div class="tcard"><div class="lab">最低ライン</div><div class="val">¥15<small>万</small></div></div>
+          <div class="tcard mid"><div class="lab">推奨</div><div class="val">¥21<small>万</small></div></div>
+          <div class="tcard"><div class="lab">強気</div><div class="val">¥27<small>万</small></div></div>
+        </div>
+        <div class="reason">💡 推奨額は「想定工数30h × 目標時給5,000円＋諸経費」と相場レンジを突き合わせた値です。</div>
+        <div class="mock-foot"><span class="b1">見積書をPDFで作成</span><span class="b2">調整</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="trust">
+<div class="strip">
   <div class="wrap">
-    <div>チェック件数 <b>120,000+</b></div>
-    <div>導入企業・代理店 <b>180+</b></div>
-    <div>審査の手戻り <b>平均 -55%</b></div>
-    <div>1件あたり <b>約8秒</b></div>
-    <div>言い換え採用率 <b>71%</b></div>
+    <div>案件を入れるだけ</div>
+    <div>価格の根拠を明示</div>
+    <div>見積書をそのまま発行</div>
+    <div>値上げの説明文も生成</div>
   </div>
 </div>
 
 <!-- Problem -->
 <section class="section" id="problem">
   <div class="wrap center">
-    <span class="eyebrow">こんな課題、ありませんか</span>
-    <h2 class="section-title disp">広告のたびに、ヒヤヒヤしていませんか。</h2>
-    <p class="section-lead">薬機法・景表法の表現規制は複雑で、グレーゾーンも多い。チェックは属人化しやすく、見落とせば措置命令・課徴金・媒体掲載停止のリスクが一気に跳ね上がります。</p>
+    <span class="eyebrow">こんな経験、ありませんか</span>
+    <h2 class="section-title disp">「いくらで出せばいい？」が、毎回しんどい。</h2>
+    <p class="section-lead">受託やフリーランスの値付けには、決まった正解がありません。だからこそ自信が持てず、つい安く出してしまう──そんな取りこぼしが、積み重なります。</p>
     <div class="problem-grid">
-      <div class="pcard"><span class="ico">🕵️</span><h3>目視チェックが限界</h3><p>大量のLP・SNS・バナーを人の目で確認しきれず、判断も担当者ごとにブレてしまう。</p></div>
-      <div class="pcard"><span class="ico">🔁</span><h3>差し戻しの往復</h3><p>制作と薬事担当の間で修正が何度も往復し、出稿スケジュールが遅延する。</p></div>
-      <div class="pcard"><span class="ico">⚠️</span><h3>違反のリスク</h3><p>1つの見落としが、措置命令・課徴金・アカウント停止など重い結果につながりかねない。</p></div>
+      <div class="pcard"><span class="ico">🤔</span><h3>相場がわからない</h3><p>自分のスキルや作業量に対して、いくらが妥当なのか判断する基準がない。</p></div>
+      <div class="pcard"><span class="ico">📉</span><h3>つい安く出す</h3><p>断られるのが怖くて低めに提示し、忙しいのに手元に残らない状態になりがち。</p></div>
+      <div class="pcard"><span class="ico">😶</span><h3>値上げを言い出せない</h3><p>適正額に近づけたいのに、根拠を言葉にできず交渉に踏み出せない。</p></div>
     </div>
+  </div>
+</section>
+
+<!-- Evidence -->
+<section class="section evidence" id="evidence">
+  <div class="wrap center">
+    <span class="eyebrow">データで見る背景</span>
+    <h2 class="section-title disp">「値付けの不安」は、あなただけではありません。</h2>
+    <p class="section-lead">公開されている調査からも、フリーランス市場の拡大と、収入・案件獲得まわりの課題が見えてきます。</p>
+    <div class="ev-grid">
+      <div class="ev">
+        <div class="big">約1,303万人</div>
+        <p>日本のフリーランス人口。経済規模は約20兆3,200億円にのぼり、市場は拡大が続いています。</p>
+        <div class="src">出典：ランサーズ「フリーランス実態調査 2024年」<a href="https://www.lancers.jp/research_news/2024" target="_blank" rel="noopener noreferrer">［1］</a></div>
+      </div>
+      <div class="ev">
+        <div class="big">約3割</div>
+        <p>収入に「満足している」と答えたフリーランスの割合。裏を返せば、多くが収入面の課題を抱えています。</p>
+        <div class="src">出典：ランサーズ「フリーランス実態調査 2024年」<a href="https://www.lancers.jp/research_news/2024" target="_blank" rel="noopener noreferrer">［1］</a></div>
+      </div>
+      <div class="ev">
+        <div class="big">紹介・リピート中心</div>
+        <p>仕事は既存顧客からの紹介やリピートが主流。だからこそ、相場感を客観的につかむ機会が少なくなりがちです。</p>
+        <div class="src">出典：フリーランス協会「フリーランス白書2024」<a href="https://blog.freelance-jp.org/20240326-21088/" target="_blank" rel="noopener noreferrer">［2］</a></div>
+      </div>
+    </div>
+    <p class="ev-note">※ 数値はいずれも各調査の公表値です。出典の詳細はページ下部に記載しています。</p>
   </div>
 </section>
 
@@ -264,58 +283,47 @@
 <section class="section how" id="how">
   <div class="wrap center">
     <span class="eyebrow">使い方はかんたん</span>
-    <h2 class="section-title disp">貼って、見て、直すだけ。</h2>
-    <p class="section-lead">専用ツールの習得も、面倒な設定も不要。ブラウザに広告文を貼り付けるだけで、その場でリスクが見えます。</p>
+    <h2 class="section-title disp">入れて、見て、出すだけ。</h2>
+    <p class="section-lead">専門知識はいりません。案件の概要を入れるだけで、根拠つきの価格と見積書が手に入ります。</p>
     <div class="step-grid">
-      <div class="step"><div class="n">1</div><h3>広告文を貼る</h3><p>LP・SNS投稿・バナー・LINE文面などのテキストを貼り付け。商材カテゴリを選ぶだけ。</p></div>
-      <div class="step"><div class="n">2</div><h3>リスクを可視化</h3><p>NG・グレーな表現を色分けでハイライトし、どの規制のどの観点に触れるかを根拠つきで提示。</p></div>
-      <div class="step"><div class="n">3</div><h3>言い換えて確定</h3><p>コンプライアントな言い換え案をワンクリックで反映。修正履歴はチームで共有できます。</p></div>
+      <div class="step"><div class="n">1</div><h3>案件を入力</h3><p>職種・成果物・想定する作業量・目標とする時給など、わかる範囲で入力します。</p></div>
+      <div class="step"><div class="n">2</div><h3>適正レンジを確認</h3><p>「最低ライン／推奨／強気」の3段階で価格を提示。なぜその額かの根拠も一緒に表示します。</p></div>
+      <div class="step"><div class="n">3</div><h3>見積書を発行</h3><p>納得できる額を選べば、そのまま見積書をPDFで作成。値上げを伝える説明文の下書きも作れます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Method / transparency -->
+<section class="section method" id="method">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">価格の根拠</span>
+      <h2 class="section-title disp">「なんとなく」では出しません。<br>計算式を、隠さず見せます。</h2>
+      <p class="section-lead">Mitsumo の提示額は、ブラックボックスではありません。次の3つを突き合わせて算出し、画面上でその内訳を確認できます。</p>
+      <div class="note">⚠️ 提示する金額は、入力内容と一般的な相場をもとにした<strong>参考値（目安）</strong>です。実際の価格は、案件の難易度・関係性・市況などをふまえて、最終的にあなた自身がご判断ください。</div>
+    </div>
+    <div class="method-card">
+      <div class="formula">
+        <div class="frow"><span class="fi">📊</span><div><h4>① 相場レンジ</h4><p>職種・成果物ごとの一般的な発注価格の幅を基準にします。</p></div></div>
+        <div class="frow"><span class="fi">⏱️</span><div><h4>② 想定工数 × 目標時給</h4><p>作業時間の見積もりに、あなたが目標とする時給を掛けた「下回りたくない額」を算出します。</p></div></div>
+        <div class="frow"><span class="fi">🧾</span><div><h4>③ 諸経費・リスク</h4><p>修正対応・打合せ・税や手数料などの見落としがちなコストを上乗せします。</p></div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- Features -->
-<section class="section" id="features">
+<section class="section">
   <div class="wrap">
     <div class="center">
       <span class="eyebrow">主な機能</span>
-      <h2 class="section-title disp">「審査の現場で効く」を、徹底。</h2>
+      <h2 class="section-title disp">値付けから書類まで、ひとつで。</h2>
     </div>
     <div class="feat-grid">
-      <div class="feat"><span class="ico">🔍</span><div><h3>NG表現の自動検出</h3><p>効能効果の標ぼう・最上級・効果保証・体験談などの典型パターンを、文脈をふまえて検出します。</p></div></div>
-      <div class="feat"><span class="ico">✍️</span><div><h3>言い換え案の提示</h3><p>ただ指摘するだけでなく、コンプライアントで売りも落とさない代替表現を提案します。</p></div></div>
-      <div class="feat"><span class="ico">🗂️</span><div><h3>商材カテゴリ別ルール</h3><p>化粧品・健康食品・医療機器・美容医療など、カテゴリごとの基準で精度高く判定します。</p></div></div>
-      <div class="feat"><span class="ico">📊</span><div><h3>コンプライアンススコア</h3><p>広告全体のリスクを点数で可視化。出稿可否の社内判断や上長レビューに使えます。</p></div></div>
-      <div class="feat"><span class="ico">👥</span><div><h3>チーム共有・履歴</h3><p>チェック結果・修正履歴・自社の判断基準をチームで共有し、属人化を解消します。</p></div></div>
-      <div class="feat"><span class="ico">🔌</span><div><h3>API・一括チェック</h3><p>CSVやAPI連携で、大量のクリエイティブをまとめてチェック。入稿フローに組み込めます。</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Scope -->
-<section class="section scope" id="scope">
-  <div class="wrap center">
-    <span class="eyebrow">対応領域</span>
-    <h2 class="section-title disp">主要な広告規制を、まとめてカバー。</h2>
-    <p class="section-lead">ヘルスケア広告に関わる代表的な法令・ガイドラインの観点でチェックします。</p>
-    <div class="scope-grid">
-      <div class="scope-item"><span class="ico">💊</span><h3>薬機法</h3><p>医薬品的な効能効果の標ぼう等</p></div>
-      <div class="scope-item"><span class="ico">🏷️</span><h3>景品表示法</h3><p>優良誤認・効果保証の表現</p></div>
-      <div class="scope-item"><span class="ico">🏥</span><h3>医療広告ガイドライン</h3><p>美容医療・クリニックの広告</p></div>
-      <div class="scope-item"><span class="ico">🥗</span><h3>健康増進法</h3><p>食品の誇大表示</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- Founder -->
-<section class="section founder">
-  <div class="wrap">
-    <div><div class="avatar">⚕️</div></div>
-    <div>
-      <span class="eyebrow">開発者より</span>
-      <h2 class="disp">医療表現の妥当性と、規制ロジックの自動化を、両方わかる人間が作りました。</h2>
-      <p>YakuScan は、臨床に立つ医師でありエンジニアでもある開発者が開発しています。「その表現が医学的に正しいのか」と「どの条文・観点に触れるのか」の両方を理解しているからこそ、機械的なNGワード一致では拾えない文脈も、過剰検出に頼らず判定できます。医療と規制とソフトウェアの交差点に立つ人間だからこそ作れるプロダクトです。</p>
-      <p class="quote">「最終判断は人が下す。YakuScanは、見落としをなくし、判断を速くするための道具です。」</p>
+      <div class="feat"><span class="ico">🎯</span><div><h3>適正価格レンジ</h3><p>最低ライン・推奨・強気の3段階を、それぞれの根拠つきで提示します。</p></div></div>
+      <div class="feat"><span class="ico">🧾</span><div><h3>見積書をPDF発行</h3><p>決めた金額から、項目入りの見積書をその場で作成・ダウンロードできます。</p></div></div>
+      <div class="feat"><span class="ico">✍️</span><div><h3>価格説明・値上げ文の生成</h3><p>「なぜこの金額か」をクライアントに伝える文章の下書きを用意します。</p></div></div>
+      <div class="feat"><span class="ico">🗂️</span><div><h3>テンプレート保存</h3><p>よくある案件パターンを保存して、次回からワンクリックで呼び出せます。</p></div></div>
     </div>
   </div>
 </section>
@@ -323,61 +331,66 @@
 <!-- Pricing -->
 <section class="section pricing" id="pricing">
   <div class="wrap center">
-    <span class="eyebrow">料金プラン</span>
-    <h2 class="section-title disp">チェック量に合わせて、無理なく。</h2>
-    <p class="section-lead">表示は税抜・月額。まずは無料プランで精度をお確かめください。</p>
+    <span class="eyebrow">料金プラン（ローンチ予定）</span>
+    <h2 class="section-title disp">1案件の単価が上がれば、すぐ元が取れる。</h2>
+    <p class="section-lead">以下はローンチ時に予定している料金です。先行登録の方には、正式リリース時にお得な条件をご案内する予定です。</p>
     <div class="plan-grid">
       <div class="plan">
         <h3>フリー</h3>
-        <p class="desc">まず精度を試したい個人・小規模に。</p>
+        <p class="desc">まず精度と使い心地を試したい方に。</p>
         <div class="price">¥0<small> /月</small></div>
         <ul>
-          <li>月10件までチェック</li>
-          <li>NG表現の検出</li>
-          <li>薬機法・景表法の基本観点</li>
-          <li>コミュニティサポート</li>
+          <li>月3件まで価格レンジを算出</li>
+          <li>計算根拠の表示</li>
+          <li>見積書PDF（透かしあり）</li>
         </ul>
-        <a href="#cta" class="btn btn--ghost">無料ではじめる</a>
+        <a href="#cta" class="btn btn--ghost">先行登録する</a>
       </div>
       <div class="plan featured">
-        <h3>ビジネス</h3>
-        <p class="desc">D2Cブランド・クリニックの日常運用に。</p>
-        <div class="price">¥19,800<small> /月</small></div>
+        <h3>プロ</h3>
+        <p class="desc">受託で継続的に食べていく方の定番。</p>
+        <div class="price">¥1,980<small> /月（予定）</small></div>
         <ul>
-          <li>月500件までチェック</li>
-          <li>言い換え案の提示</li>
-          <li>全対応領域＋カテゴリ別ルール</li>
-          <li>コンプライアンススコア</li>
-          <li>チーム共有・履歴（5名）</li>
+          <li>価格レンジ算出は無制限</li>
+          <li>見積書PDF（透かしなし）</li>
+          <li>価格説明・値上げ文の生成</li>
+          <li>テンプレート保存</li>
         </ul>
-        <a href="#cta" class="btn">14日間 無料で試す</a>
+        <a href="#cta" class="btn">先行登録する</a>
       </div>
       <div class="plan">
-        <h3>エージェンシー</h3>
-        <p class="desc">代理店・大量入稿の制作チームに。</p>
-        <div class="price">個別見積<small> </small></div>
+        <h3>チーム</h3>
+        <p class="desc">制作会社・少人数チームでの運用に。</p>
+        <div class="price">¥4,980<small> /月（予定）</small></div>
         <ul>
-          <li>チェック件数 無制限</li>
-          <li>API・CSV一括チェック</li>
-          <li>自社基準のカスタムルール</li>
-          <li>クライアント別ワークスペース</li>
-          <li>専任サポート・SLA</li>
+          <li>プロの全機能</li>
+          <li>メンバー共有（5名）</li>
+          <li>自社の価格基準を登録</li>
+          <li>優先サポート</li>
         </ul>
-        <a href="#cta" class="btn btn--ghost">相談する</a>
+        <a href="#cta" class="btn btn--ghost">先行登録する</a>
       </div>
     </div>
+    <p class="price-note">※ 表示は税抜・予定価格です。内容は正式リリースまでに変更となる場合があります。</p>
   </div>
 </section>
 
-<!-- Voices -->
-<section class="section">
-  <div class="wrap center">
-    <span class="eyebrow">導入の声</span>
-    <h2 class="section-title disp">「迷ったら、まず通す」が習慣に。</h2>
-    <div class="voice-grid">
-      <div class="voice"><div class="stars">★★★★★</div><p>「制作と薬事の往復が激減しました。先にYakuScanを通すだけで、差し戻しが半分以下に。出稿スピードが上がりました。」</p><div class="who"><div class="av">D</div><div>D2Cサプリブランド<br>マーケ責任者</div></div></div>
-      <div class="voice"><div class="stars">★★★★★</div><p>「言い換え案がそのまま使えるのが助かる。NG指摘だけのツールと違い、売りを落とさず直せます。」</p><div class="who"><div class="av">A</div><div>広告代理店<br>クリエイティブ担当</div></div></div>
-      <div class="voice"><div class="stars">★★★★☆</div><p>「美容医療の広告は規制が細かく不安でしたが、根拠つきで示されるので社内の判断基準が揃いました。」</p><div class="who"><div class="av">C</div><div>美容クリニック<br>広報担当</div></div></div>
+<!-- Beta / honest -->
+<section class="section beta">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">いま、つくっています</span>
+      <h2 class="section-title disp">使う人の声を聞きながら、<br>正直に開発しています。</h2>
+      <p class="section-lead">Mitsumo はまだ正式公開前のプロダクトです。だからこそ、実績や利用者数を「盛る」ことはしません。代わりに、これから使ってくれる方の意見を取り入れながら、本当に役立つ形に育てていきます。</p>
+    </div>
+    <div class="beta-card">
+      <h3>先行登録すると</h3>
+      <ul>
+        <li>公開時にいちばんに使えるご案内が届きます</li>
+        <li>正式リリース時の優待条件をご案内予定です</li>
+        <li>「どんな職種・どんな見積もりに対応してほしいか」のリクエストを送れます</li>
+      </ul>
+      <a href="#cta" class="btn">先行登録する（無料）</a>
     </div>
   </div>
 </section>
@@ -386,28 +399,28 @@
 <section class="section how" id="faq">
   <div class="wrap center">
     <span class="eyebrow">よくある質問</span>
-    <h2 class="section-title disp">導入前の、ぎもんに。</h2>
+    <h2 class="section-title disp">気になるところに、正直に。</h2>
   </div>
   <div class="faq-list">
     <details open>
-      <summary>個人情報や顧客データを扱いますか？</summary>
-      <p>いいえ。YakuScan がチェックするのは「広告のテキスト」だけです。患者・顧客の個人情報やセンシティブなデータを取り扱う設計にはなっていません。</p>
+      <summary>提示される価格は、信用できますか？</summary>
+      <p>提示額は「相場レンジ × 想定工数 × 目標時給＋諸経費」という明確な計算にもとづく<strong>参考値（目安）</strong>です。画面上で計算の内訳を確認できます。ただし最終的な価格は、案件の難易度や関係性などをふまえてご自身で判断していただく前提です。絶対の正解額を保証するものではありません。</p>
     </details>
     <details>
-      <summary>このツールの判定は法的なお墨付きになりますか？</summary>
-      <p>いいえ。YakuScan は見落としを減らし判断を速めるための支援ツールであり、法的助言や行政の許認可に代わるものではありません。最終的な出稿可否の判断は、貴社の薬事担当者や専門家にご確認ください。</p>
+      <summary>このページの数字や実績は本物ですか？</summary>
+      <p>市場データ（フリーランス人口・収入満足度など）は、ランサーズ「フリーランス実態調査 2024年」およびフリーランス協会「フリーランス白書2024」の公表値を出典つきで引用しています。一方で、Mitsumo はまだ公開前のため、利用者数・導入実績・口コミといった数字は<strong>掲載していません</strong>（事実でないものは載せない方針です）。</p>
     </details>
     <details>
-      <summary>どんな媒体・フォーマットに対応していますか？</summary>
-      <p>LP、SNS投稿、検索・ディスプレイ広告、LINE、メルマガなど、テキスト化できる広告であればチェックできます。CSVやAPIでの一括チェックにも対応します。</p>
+      <summary>いつ使えるようになりますか？</summary>
+      <p>現在開発中で、先行登録いただいた方から順にご案内する予定です。公開時期が決まり次第、登録メール宛にお知らせします。</p>
     </details>
     <details>
-      <summary>規制やガイドラインの改定には追従しますか？</summary>
-      <p>はい。法令・ガイドラインの改定や行政の運用動向をふまえて、判定基準を継続的にアップデートしています。</p>
+      <summary>どんな職種に対応していますか？</summary>
+      <p>デザイン・開発・ライティング・動画編集・コンサルティングなど、工数で見積もる受託業務を想定しています。対応してほしい職種は、先行登録後にリクエストとして送っていただけます。</p>
     </details>
     <details>
-      <summary>解約はいつでもできますか？</summary>
-      <p>はい。契約期間の縛りはなく、管理画面からいつでも解約できます。まずは無料プランやトライアルでお試しください。</p>
+      <summary>入力した案件情報はどう扱われますか？</summary>
+      <p>価格の算出に必要な範囲でのみ利用します。Mitsumo は見積もりの内容を扱うツールであり、第三者に提供する取引先や顧客の機微な個人情報を集める設計にはしていません。</p>
     </details>
   </div>
 </section>
@@ -415,10 +428,10 @@
 <!-- Final CTA -->
 <section class="section final" id="cta">
   <div class="wrap">
-    <span class="eyebrow" style="color:#9aa6ff">次の出稿から、変えられます</span>
-    <h2 class="disp">見落としを、ゼロに近づける。<br>出稿のスピードは、落とさない。</h2>
-    <p>まずは無料で10件チェック。クレジットカードは不要です。<br>1分で登録して、いま手元にある広告文を試してください。</p>
-    <a href="#" class="btn" onclick="alert('デモLPです。実際のサインアップ画面に接続予定です。');return false;">無料で10件チェックする</a>
+    <span class="eyebrow" style="color:#9aa6ff">安売りを、今日でやめる</span>
+    <h2 class="disp">次の見積もりから、<br>根拠のある数字で出そう。</h2>
+    <p>先行登録は無料・1分。公開したら、いちばんにお知らせします。<br>「こんな見積もりに対応してほしい」の声もお待ちしています。</p>
+    <a href="#" class="btn" onclick="alert('これはコンセプト提案用のデモLPです。実際の先行登録フォームに接続予定です。');return false;">先行登録する（無料）</a>
     <p class="sub">※ このページはコンセプト提案用のデモです。</p>
   </div>
 </section>
@@ -427,17 +440,22 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a href="#top" class="logo"><span class="mark">⚖</span>YakuScan</a>
+      <a href="#top" class="logo"><span class="mark">¥</span>Mitsumo</a>
       <div class="foot-links">
         <a href="#problem">課題</a>
+        <a href="#evidence">データ</a>
         <a href="#how">使い方</a>
-        <a href="#features">機能</a>
-        <a href="#scope">対応領域</a>
+        <a href="#method">価格の根拠</a>
         <a href="#pricing">料金</a>
         <a href="#faq">FAQ</a>
       </div>
     </div>
-    <p class="disclaimer">© 2026 YakuScan. このページはコンセプト提案用のデモLPです。掲載の数値・導入の声はイメージであり、実在の企業・人物とは関係ありません。YakuScan は広告表現のチェックを支援するツールであり、法的助言を提供するものではありません。</p>
+    <div class="sources">
+      <strong>出典</strong><br>
+      ［1］ ランサーズ株式会社「フリーランス実態調査 2024年」 — <a href="https://www.lancers.jp/research_news/2024" target="_blank" rel="noopener noreferrer">https://www.lancers.jp/research_news/2024</a><br>
+      ［2］ 一般社団法人プロフェッショナル＆パラレルキャリア・フリーランス協会「フリーランス白書2024」 — <a href="https://blog.freelance-jp.org/20240326-21088/" target="_blank" rel="noopener noreferrer">https://blog.freelance-jp.org/20240326-21088/</a>
+    </div>
+    <p class="disclaimer">© 2026 Mitsumo. このページはコンセプト提案用のデモLPであり、サービスは開発中です。掲載の市場データは上記出典の公表値を引用したものです。価格レンジは入力内容にもとづく参考値であり、特定の収入や成果を保証するものではありません。最終的な価格設定はご利用者ご自身の判断によります。</p>
   </div>
 </footer>
 
