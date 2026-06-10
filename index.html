@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>つむぎ焙煎所|焙煎48時間以内のコーヒー豆定期便</title>
+<meta name="description" content="火曜日に焙煎、木曜日にあなたの家へ。焙煎から48時間以内の自家焙煎コーヒー豆だけを届ける、小さな焙煎所の定期便サービスです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #2b1d16;
+    --cocoa: #4a342a;
+    --caramel: #b07d4f;
+    --amber: #d9a05b;
+    --cream: #f7f1e8;
+    --paper: #fffdf9;
+    --ink: #33281f;
+    --serif: "Shippori Mincho", serif;
+    --sans: "Zen Kaku Gothic New", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
+  img { max-width: 100%; }
+  a { color: inherit; }
+  .inner { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 96px 0; }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .sub {
+    text-align: center;
+    color: var(--caramel);
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 56px;
+  }
+
+  /* header */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(43, 29, 22, 0.92);
+    backdrop-filter: blur(8px);
+    color: var(--cream);
+  }
+  .nav {
+    max-width: 1040px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0.12em; }
+  .brand small { display: block; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--amber); }
+  .nav ul { display: flex; gap: 28px; list-style: none; font-size: 0.85rem; }
+  .nav a { text-decoration: none; opacity: 0.85; }
+  .nav a:hover { opacity: 1; color: var(--amber); }
+  .nav .cta-mini {
+    background: var(--amber); color: var(--espresso);
+    padding: 8px 18px; border-radius: 999px; font-weight: 700; opacity: 1;
+  }
+  @media (max-width: 720px) { .nav ul li:not(:last-child) { display: none; } }
+
+  /* hero */
+  .hero {
+    min-height: 100svh;
+    display: flex; align-items: center;
+    background:
+      radial-gradient(ellipse 80% 60% at 75% 20%, rgba(217, 160, 91, 0.18), transparent),
+      radial-gradient(ellipse 60% 50% at 20% 90%, rgba(176, 125, 79, 0.15), transparent),
+      linear-gradient(160deg, #241710 0%, var(--espresso) 45%, #3a2417 100%);
+    color: var(--cream);
+    padding: 140px 0 80px;
+  }
+  .hero .inner { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: normal; color: var(--amber); }
+  .hero p { opacity: 0.85; margin-bottom: 36px; max-width: 34em; }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .badge {
+    border: 1px solid rgba(247, 241, 232, 0.35);
+    border-radius: 999px; padding: 4px 16px; font-size: 0.78rem;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--amber), #c8853d);
+    color: var(--espresso);
+    font-weight: 700;
+    padding: 16px 42px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(217, 160, 91, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(217, 160, 91, 0.45); }
+  .btn-note { display: block; margin-top: 14px; font-size: 0.8rem; opacity: 0.7; }
+  .hero-art { text-align: center; }
+  .hero-art .cup {
+    font-size: clamp(5rem, 12vw, 9rem);
+    filter: drop-shadow(0 18px 30px rgba(0,0,0,0.45));
+    display: inline-block;
+    animation: floaty 5s ease-in-out infinite;
+  }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .hero-art .stamp {
+    margin: 24px auto 0;
+    width: 180px;
+    border: 2px solid var(--amber);
+    border-radius: 12px;
+    padding: 12px;
+    font-family: var(--serif);
+    color: var(--amber);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    transform: rotate(-4deg);
+  }
+  .hero-art .stamp strong { display: block; font-size: 1.3rem; }
+  @media (max-width: 820px) {
+    .hero .inner { grid-template-columns: 1fr; text-align: center; }
+    .hero p { margin-inline: auto; }
+    .badge-row { justify-content: center; }
+  }
+
+  /* problem */
+  .problem { background: var(--cream); }
+  .problem-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .problem-card {
+    background: var(--paper);
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 6px 20px rgba(74, 52, 42, 0.08);
+  }
+  .problem-card .icon { font-size: 2rem; margin-bottom: 12px; }
+  .problem-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+  .problem-card p { font-size: 0.9rem; color: #6b5a4c; }
+  .problem-answer {
+    margin-top: 56px; text-align: center;
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  }
+  .problem-answer em { font-style: normal; color: var(--caramel); border-bottom: 2px solid var(--amber); }
+  @media (max-width: 820px) { .problem-list { grid-template-columns: 1fr; } }
+
+  /* features */
+  .feature { display: grid; grid-template-columns: 88px 1fr; gap: 28px; align-items: start; margin-bottom: 56px; }
+  .feature:last-child { margin-bottom: 0; }
+  .feature .num {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    color: var(--amber);
+    border-top: 3px solid var(--amber);
+    padding-top: 8px;
+    line-height: 1;
+  }
+  .feature h3 { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 10px; }
+  .feature p { color: #5d4d40; max-width: 44em; }
+  @media (max-width: 600px) { .feature { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* flow */
+  .flow { background: linear-gradient(160deg, var(--espresso), #3a2417); color: var(--cream); }
+  .flow .sub { color: var(--amber); }
+  .flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+  .flow-step {
+    background: rgba(247, 241, 232, 0.06);
+    border: 1px solid rgba(247, 241, 232, 0.15);
+    border-radius: 16px;
+    padding: 28px 22px;
+    counter-increment: step;
+  }
+  .flow-step::before {
+    content: "0" counter(step);
+    font-family: var(--serif);
+    color: var(--amber);
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+  }
+  .flow-step h3 { font-size: 1rem; margin: 8px 0; }
+  .flow-step p { font-size: 0.85rem; opacity: 0.8; }
+  @media (max-width: 820px) { .flow-steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .flow-steps { grid-template-columns: 1fr; } }
+
+  /* plans */
+  .plans { background: var(--cream); }
+  .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .plan {
+    background: var(--paper);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(74, 52, 42, 0.08);
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .plan.featured { border: 2px solid var(--amber); transform: scale(1.03); }
+  .plan .tag {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--amber); color: var(--espresso);
+    font-size: 0.75rem; font-weight: 700;
+    padding: 4px 18px; border-radius: 999px; white-space: nowrap;
+  }
+  .plan h3 { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 4px; }
+  .plan .grams { color: var(--caramel); font-size: 0.85rem; margin-bottom: 20px; }
+  .plan .price { font-family: var(--serif); font-size: 2.2rem; }
+  .plan .price small { font-size: 0.85rem; font-family: var(--sans); color: #6b5a4c; }
+  .plan ul { list-style: none; margin: 24px 0 32px; text-align: left; font-size: 0.88rem; flex: 1; }
+  .plan ul li { padding: 8px 0 8px 26px; border-bottom: 1px dashed #e4d8c8; position: relative; }
+  .plan ul li::before { content: "✓"; position: absolute; left: 4px; color: var(--amber); font-weight: 700; }
+  .plan .btn { padding: 13px 0; width: 100%; }
+  .plan-note { text-align: center; margin-top: 28px; font-size: 0.83rem; color: #6b5a4c; }
+  @media (max-width: 820px) { .plan-grid { grid-template-columns: 1fr; } .plan.featured { transform: none; } }
+
+  /* voices */
+  .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .voice {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 30px 26px;
+    font-size: 0.92rem;
+  }
+  .voice .stars { color: var(--amber); letter-spacing: 0.2em; margin-bottom: 10px; }
+  .voice .who { margin-top: 16px; font-size: 0.8rem; color: #6b5a4c; }
+  @media (max-width: 820px) { .voice-grid { grid-template-columns: 1fr; } }
+
+  /* faq */
+  .faq { background: var(--cream); }
+  .faq details {
+    background: var(--paper);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(74, 52, 42, 0.06);
+    overflow: hidden;
+  }
+  .faq summary {
+    cursor: pointer;
+    padding: 20px 24px;
+    font-weight: 700;
+    list-style: none;
+    position: relative;
+    padding-right: 48px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; position: absolute; right: 24px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--amber); font-size: 1.4rem; font-weight: 400;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq .a { padding: 0 24px 22px; font-size: 0.92rem; color: #5d4d40; }
+
+  /* final cta */
+  .final {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(217, 160, 91, 0.2), transparent),
+      linear-gradient(160deg, #241710, var(--espresso));
+    color: var(--cream);
+    text-align: center;
+  }
+  .final h2 { color: var(--cream); }
+  .final p { max-width: 36em; margin: 0 auto 40px; opacity: 0.85; }
+
+  footer {
+    background: #1c120c;
+    color: rgba(247, 241, 232, 0.6);
+    text-align: center;
+    padding: 36px 24px;
+    font-size: 0.8rem;
+  }
+  footer .brand { color: var(--cream); margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">つむぎ焙煎所<small>TSUMUGI ROASTERY</small></div>
+    <ul>
+      <li><a href="#about">こだわり</a></li>
+      <li><a href="#flow">ご利用の流れ</a></li>
+      <li><a href="#plans">料金プラン</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a class="cta-mini" href="#plans">定期便をはじめる</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="inner">
+    <div>
+      <div class="badge-row">
+        <span class="badge">焙煎から48時間以内に発送</span>
+        <span class="badge">送料無料</span>
+        <span class="badge">スキップ・解約自由</span>
+      </div>
+      <h1>火曜日に焙煎して、<br>木曜日に<em>あなたの家</em>へ。</h1>
+      <p>つむぎ焙煎所は、注文が入ってから豆を焼く小さな焙煎所です。大量在庫も、倉庫で眠る豆もありません。あなたの好みに合わせて少量ずつ焙煎した、いちばん香りの立つ瞬間のコーヒー豆だけをお届けします。</p>
+      <a class="btn" href="#plans">初回50%OFFで試してみる</a>
+      <span class="btn-note">いつでも解約OK・回数縛りなし</span>
+    </div>
+    <div class="hero-art">
+      <span class="cup">☕</span>
+      <div class="stamp">ROASTED<strong>48h以内</strong>FRESH SHIPPING</div>
+    </div>
+  </div>
+</section>
+
+<section class="problem" id="problem">
+  <div class="inner">
+    <h2>そのコーヒー豆、いつ焼かれたものですか?</h2>
+    <p class="sub">Problem</p>
+    <div class="problem-list">
+      <div class="problem-card">
+        <div class="icon">🏷️</div>
+        <h3>焙煎日がわからない</h3>
+        <p>スーパーの棚に並ぶ豆の多くは、焙煎から数週間〜数ヶ月経過。賞味期限は書いてあっても「焙煎日」はどこにも書いていません。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">😮‍💨</div>
+        <h3>香りがすぐ飛ぶ</h3>
+        <p>コーヒーの香りのピークは焙煎後2日〜2週間。買った時点で峠を越えた豆では、淹れたての一杯も本来の半分の香りです。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🤔</div>
+        <h3>選び方がわからない</h3>
+        <p>「中煎り」「シングルオリジン」…専門用語が多すぎて、結局いつも同じ豆。自分の好みに合う豆に出会えないまま。</p>
+      </div>
+    </div>
+    <p class="problem-answer">だから、つむぎ焙煎所は<em>「焼きたてを、好みに合わせて」</em>届けます。</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="inner">
+    <h2>つむぎ焙煎所の3つのこだわり</h2>
+    <p class="sub">Our Craft</p>
+    <div class="feature">
+      <div class="num">01</div>
+      <div>
+        <h3>受注後に焼く、小ロット焙煎</h3>
+        <p>毎週火曜日、その週のご注文分だけを1回2kgの小さな釜で丁寧に焙煎します。作り置きは一切なし。焙煎から48時間以内に発送するので、ご自宅で開封した瞬間、焙煎所と同じ香りが立ちのぼります。</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="num">02</div>
+      <div>
+        <h3>あなた専用の「コーヒーカルテ」</h3>
+        <p>初回に簡単なアンケートで好み(苦味・酸味・コク・普段の淹れ方)をお聞きし、専用カルテを作成。毎月の感想フィードバックでカルテを更新しながら、回を重ねるほどあなた好みに近づくセレクトをお届けします。</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="num">03</div>
+      <div>
+        <h3>顔の見える生産者から、適正価格で</h3>
+        <p>豆はすべて、産地・農園・精製方法までトレースできるスペシャルティグレードのみ。中間業者を減らし、生産者への適正な対価と、定期便ならではの続けやすい価格を両立しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="inner">
+    <h2>ご利用の流れ</h2>
+    <p class="sub">How It Works</p>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <h3>プランを選ぶ</h3>
+        <p>飲む量に合わせて3つのプランから。豆のまま・挽き済みも選べます。</p>
+      </div>
+      <div class="flow-step">
+        <h3>好みアンケート</h3>
+        <p>3分で完了。苦味・酸味の好みや普段の淹れ方を教えてください。</p>
+      </div>
+      <div class="flow-step">
+        <h3>火曜日に焙煎</h3>
+        <p>あなたのカルテに合わせて豆を選定し、注文分だけを焙煎します。</p>
+      </div>
+      <div class="flow-step">
+        <h3>木曜日にお届け</h3>
+        <p>焙煎48時間以内にポスト投函。受け取りの手間もありません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="inner">
+    <h2>料金プラン</h2>
+    <p class="sub">Pricing</p>
+    <div class="plan-grid">
+      <div class="plan">
+        <h3>おためし便</h3>
+        <p class="grams">100g × 1種(約10杯分)/ 月1回</p>
+        <p class="price">¥1,180<small> /月(税込・送料込)</small></p>
+        <ul>
+          <li>毎月1種類をセレクト</li>
+          <li>コーヒーカルテ作成</li>
+          <li>淹れ方ガイド付き</li>
+        </ul>
+        <a class="btn" href="#contact">このプランにする</a>
+      </div>
+      <div class="plan featured">
+        <span class="tag">いちばん人気</span>
+        <h3>定番便</h3>
+        <p class="grams">200g × 2種(約40杯分)/ 月1回</p>
+        <p class="price">¥2,980<small> /月(税込・送料込)</small></p>
+        <ul>
+          <li>毎月2種類を飲み比べ</li>
+          <li>コーヒーカルテ作成+毎月更新</li>
+          <li>季節の限定豆を優先案内</li>
+          <li>初回50%OFF(¥1,490)</li>
+        </ul>
+        <a class="btn" href="#contact">このプランにする</a>
+      </div>
+      <div class="plan">
+        <h3>たっぷり便</h3>
+        <p class="grams">200g × 2種(約40杯分)/ 月2回</p>
+        <p class="price">¥5,480<small> /月(税込・送料込)</small></p>
+        <ul>
+          <li>2週間ごとに焼きたてが届く</li>
+          <li>コーヒーカルテ作成+毎月更新</li>
+          <li>限定豆・先行ロット優先案内</li>
+          <li>オフィス利用にもおすすめ</li>
+        </ul>
+        <a class="btn" href="#contact">このプランにする</a>
+      </div>
+    </div>
+    <p class="plan-note">すべてのプランで回数縛りなし。マイページからいつでもスキップ・解約できます。</p>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="inner">
+    <h2>お客様の声</h2>
+    <p class="sub">Voices</p>
+    <div class="voice-grid">
+      <div class="voice">
+        <div class="stars">★★★★★</div>
+        <p>袋を開けた瞬間の香りがまったく違いました。豆がこんなに膨らむのを初めて見て、朝のコーヒーが楽しみになりました。</p>
+        <p class="who">30代・会社員(定番便 6ヶ月目)</p>
+      </div>
+      <div class="voice">
+        <div class="stars">★★★★★</div>
+        <p>「酸味が苦手」と書いたら、毎月ちゃんと好みに寄せてくれる。3ヶ月目に届いた豆はど真ん中で、カルテの本気を感じます。</p>
+        <p class="who">40代・自営業(定番便 4ヶ月目)</p>
+      </div>
+      <div class="voice">
+        <div class="stars">★★★★☆</div>
+        <p>在宅勤務で消費量が多いのでたっぷり便に。ポスト投函なので受け取り不要なのが地味にありがたいです。</p>
+        <p class="who">20代・エンジニア(たっぷり便 3ヶ月目)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="inner">
+    <h2>よくある質問</h2>
+    <p class="sub">FAQ</p>
+    <details>
+      <summary>コーヒーミルを持っていなくても大丈夫ですか?</summary>
+      <p class="a">はい。ご注文時に「豆のまま」「中挽き(ペーパードリップ向け)」「粗挽き(フレンチプレス向け)」からお選びいただけます。挽き具合は毎月変更可能です。</p>
+    </details>
+    <details>
+      <summary>本当にいつでも解約できますか?</summary>
+      <p class="a">はい、回数の縛りは一切ありません。マイページから次回発送日の3日前までにお手続きいただければ、スキップ・解約ともに無料です。</p>
+    </details>
+    <details>
+      <summary>豆はどのくらい日持ちしますか?</summary>
+      <p class="a">未開封で約1ヶ月、開封後は2〜3週間以内がおすすめです。香りのピークは焙煎後2日〜2週間のため、届いてすぐが最もおいしいタイミングです。保存方法ガイドも同封しています。</p>
+    </details>
+    <details>
+      <summary>ギフトとして贈れますか?</summary>
+      <p class="a">はい。お届け先をご指定いただけるほか、メッセージカード(無料)もお付けできます。1回きりのギフト便もご用意しています。</p>
+    </details>
+    <details>
+      <summary>好みが合わなかった場合は?</summary>
+      <p class="a">同封のフィードバックカード(またはマイページ)で感想をお寄せください。次回のセレクトに必ず反映します。万一品質に問題があった場合は無償でお取り替えします。</p>
+    </details>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="inner">
+    <h2>次の火曜日に、あなたの豆を焼きます。</h2>
+    <p>コーヒーは毎日のもの。だからこそ、いちばんおいしい状態で飲んでほしい。まずは初回50%OFFのおためしから、焼きたての違いを体験してください。</p>
+    <a class="btn" href="mailto:hello@tsumugi-roastery.example?subject=定期便の申し込み">初回50%OFFで定期便をはじめる</a>
+    <span class="btn-note">回数縛りなし・送料無料・いつでも解約OK</span>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">つむぎ焙煎所 TSUMUGI ROASTERY</div>
+  <p>※ 本サイトはビジネスアイデアのデモ用ランディングページです。実在のサービスではありません。</p>
+  <p>© 2026 Tsumugi Roastery</p>
+</footer>
+
+</body>
+</html>
