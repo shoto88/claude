@@ -1,1 +1,145 @@
-# claude
+# kirinuki-factory
+
+切り抜きチャンネルを「調べて → 選んで → 編集して → 出す」まで自動で回すシステム。
+
+1. **エッセンス抽出** — 既存の切り抜きチャンネルを数値で調べ、伸びる型を取り出す（[research/ESSENCE.md](research/ESSENCE.md)）
+2. **場面の検出** — 元動画から、笑い・リプレイ・コメント・題材をもとに「切り抜くべき場面」を見つける
+3. **企画** — 全アーカイブを横断した「〇〇集」、1 本の話、ショートを計画する
+4. **編集** — カット、無音詰め、フルテロップ、オチ先出し、タイトルカード、サムネイルを自動生成
+5. **パッケージ** — タイトル、出典つき概要欄、チャプター、タグ
+6. **公開** — チャンネルごとに投稿時刻を割り当てて投稿（既定は非公開。設定で予約公開に切り替え）
+7. **チャンネル量産** — 1 つの配信者から、切り口も見た目も違うチャンネル設定をまとめて生成
+
+最初の対象は **雷獣**。`configs/channels/` に 8 チャンネル分の設定が入っている。
+
+## すぐ試す（元動画なしで全工程が動くデモ）
+
+```bash
+sudo apt-get install -y ffmpeg open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001
+uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -e ".[dev]"
+.venv/bin/kirinuki demo
+```
+
+合成音声で作った架空のトーク番組 4 本から、テーマ集・単発・ショートを 1 本ずつ作る。
+出力は `work/demo/out/demo-moshi/<番号>/` の `video.mp4`, `thumbnail.jpg`, `meta.json`。
+
+## 雷獣で動かす
+
+```bash
+kirinuki sources                      # 許諾の状態を確認
+kirinuki channels list                # 用意済みのチャンネル
+kirinuki sync raiju --fetch 5         # 新着を取得 → 文字起こし → 場面を検出
+kirinuki moments                      # 検出した場面を点数順に見る
+kirinuki run raiju-shu --no-sync      # 企画 → レンダリング
+kirinuki upload raiju-shu             # 予約時刻を決めて、投稿内容を確認（ドライラン）
+kirinuki upload raiju-shu --execute   # 実際に投稿
+kirinuki run-all                      # 全チャンネルを 1 回まわす（cron 用）
+```
+
+チャンネルを増やす:
+
+```bash
+kirinuki channels propose --source raiju --n 12 --write
+```
+
+## 人がやること
+
+YouTube 側に API がないもの、判断が要るものだけが残る。
+
+| いつ | やること |
+|---|---|
+| 最初に 1 回 | Google Cloud で YouTube Data API v3 と YouTube Analytics API を有効にし、OAuth クライアント（デスクトップ アプリ）の JSON を `secrets/client_secret.json` に置く |
+| チャンネルごとに 1 回 | YouTube でチャンネルを作る（名前と概要は `configs/channels/<id>.yaml` にある）。電話番号認証。`kirinuki auth <id>` で認可 |
+| 元動画の取得 | データセンターの IP からは YouTube が匿名ダウンロードを拒否する。自宅回線で動かすか、`KIRINUKI_COOKIES=cookies.txt` を渡す |
+| 任意 | LLM を使う場合は `KIRINUKI_LLM_BASE_URL`, `KIRINUKI_LLM_API_KEY`, `KIRINUKI_LLM_MODEL`（OpenAI 互換）。なくても動く |
+| 収益化の前 | `kirinuki monetization <id>` が「要対応」を出したら、配信者に連絡する（下記） |
+
+## 許諾と収益化
+
+`configs/sources.yaml` に、配信者ごとの許諾の状態と根拠を記録する。
+状態が切り抜き可でない配信者の動画は、企画もレンダリングも投稿もできない。
+
+雷獣は `open_until_monetization`:
+
+- 収益化するまでは連絡なしで切り抜いてよい
+- 収益化を申請する前に雷獣へ連絡し、条件を確認する（既存の切り抜きチャンネルは収益を折半している）
+- チャンネル設定で `youtube.monetized: true` にすると、`sources.yaml` の
+  `allow_monetized_upload: true`（合意を得た記録）が入るまで投稿が止まる
+- `kirinuki monetization <id>` は登録者と総再生時間から収益化条件までの進み具合を出し、
+  70% を超えたら連絡を促す
+
+この運用の根拠は [research/ESSENCE.md](research/ESSENCE.md) の 6 章。雷獣がまとめたガイドラインのページは
+見つからなかったので、配信者側の告知が変わったら `sources.yaml` を更新すること。
+
+## 量産しても同じ動画にならない仕組み
+
+YouTube は「再利用されたコンテンツ」「量産型のコンテンツ」を収益化の対象外にしている。
+視聴者にとっても、同じ場面が並ぶチャンネルは登録する理由がない。そのため:
+
+- 1 つの場面は、**全チャンネルを通して長尺 1 本にしか使わない**（`max_reuse_of_moment`）
+- チャンネルごとに切り口（テーマ集 / 出演者特化 / リプレイ上位 / 1 本要約 / 天才エピソード / ショート専門）、
+  フォント、配色、サムネイルの構図、投稿時刻が違う
+- すべての動画にテロップ、構成の組み替え、オチ先出し、チャプターのうち 2 つ以上の加工が入る。
+  満たさないものは `blocked` になり投稿されない
+- 概要欄には元動画の題名と開始時刻つき URL を必ず全件載せる
+- 公開直後の元動画、メンバー限定、案件動画は切り抜かない
+- チャンネル名に「公式」は使えない
+
+## 場面の選び方
+
+1 秒ごとに次の信号を足し合わせ、山になったところを場面の候補にする（重みは `configs/playbook.yaml`）。
+
+| 信号 | 出どころ |
+|---|---|
+| 笑い・拍手 | 自動字幕の `[笑い]` `[拍手]` |
+| 音量の山 | 音声の RMS（周囲との差） |
+| 最もリプレイされた箇所 | YouTube のヒートマップ |
+| コメントのタイムスタンプ | 高評価数で重みづけ |
+| 題材 | 配信者ごとの強い話題（雷獣なら灘・東大・模試…）と数字 |
+| 掛け合い | 短い発話の往復 |
+| 減点 | 伸びない話題（歌、他人の作品の話） |
+
+場面は「前フリの最初の発話」から「笑いが収まった直後」までに切りそろえる。
+LLM を設定すると、場面の要約・オチの一言・炎上しそうな発言の除外・タイトル案・字幕の誤字直しが加わる。
+
+## 構成
+
+```
+research/          調査（対象一覧、収集データ、集計、ESSENCE.md）
+configs/           sources.yaml（許諾）, playbook.yaml（重み）, channels/*.yaml（各チャンネル）
+kirinuki/
+  research/        一覧の収集と集計
+  ingest.py        新着の発見、動画・字幕・コメント・ヒートマップの取得
+  transcript.py    字幕 → 発話（json3 / vtt / JSON / faster-whisper）
+  signals.py       1 秒ごとの信号
+  moments.py       場面の検出と前後の切りそろえ
+  planner.py       テーマ集・単発・ショートの計画
+  telop.py         テロップ（ASS）
+  graphics.py      サムネイル、タイトルカード
+  render.py        ffmpeg でのカット・無音詰め・結合
+  packaging.py     タイトル、概要欄、チャプター、タグ
+  policy.py        許諾・出典・加工の検査
+  publish.py       予約、YouTube 投稿、クォータ、収益化の監視
+  factory.py       チャンネル設定の量産
+  pipeline.py      全体の進行（SQLite に状態を持ち、途中から再開できる）
+  demo.py          デモ用の合成トーク番組
+```
+
+## 開発
+
+```bash
+.venv/bin/ruff check .
+.venv/bin/pytest            # 合成素材での全工程テストを含む（約 1 分半）
+```
+
+## 知っておくべき制約
+
+- **YouTube のチャンネル作成は自動化できない。** チャンネルごとに手作業の作成と 1 回の認可が要る。
+- **API の上限。** 投稿 1 本で 1,650 ユニット、既定の上限は 1 日 10,000 ユニット（約 6 本）。
+  上限を超える投稿は止まる。チャンネル数を増やすなら上限の引き上げ申請か、プロジェクトの分割が要る。
+- **LLM なしのタイトルは機械的。** オチの一言をそのまま【】に入れる。人が付ける「【灘ゆえに】」のような
+  切れ味は LLM を設定したときに近づく。
+- **誰が話しているかは判定していない。** 出演者の判定は、発話に名前が出てくるかどうかで行う。
+- **既定は非公開で投稿。** 人が YouTube Studio で確認して公開する（推奨の公開時刻は
+  `upload_manifest.json` に出る）。チャンネル設定の `youtube.privacy` を `public` にすると、
+  予約投稿になり、その時刻に自動で公開される。
