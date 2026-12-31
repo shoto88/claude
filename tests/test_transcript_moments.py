@@ -1,0 +1,88 @@
+from __future__ import annotations
+
+import json
+
+from conftest import talk
+
+from kirinuki.moments import detect_moments
+from kirinuki.transcript import load_transcript, parse_json3, parse_simple, parse_vtt
+
+
+def test_json3_splits_laughter_markers_from_speech():
+    data = {"events": [
+        {"tStartMs": 1000, "dDurationMs": 3000, "segs": [
+            {"utf8": "偏差値は", "tOffsetMs": 0}, {"utf8": "82.5。", "tOffsetMs": 700}]},
+        {"tStartMs": 4200, "dDurationMs": 2000, "segs": [{"utf8": "[笑い]"}]},
+        {"tStartMs": 7000, "dDurationMs": 2000, "segs": [{"utf8": "次の話です"}]},
+    ]}
+    utterances = parse_json3(data)
+    assert [(u.kind, u.text) for u in utterances] == [
+        ("speech", "偏差値は82.5。"), ("laughter", "[laughter]"), ("speech", "次の話です")]
+    assert utterances[0].start == 1.0
+    assert utterances[0].end <= utterances[1].start
+
+
+def test_vtt_and_simple_formats(tmp_path):
+    vtt = "WEBVTT\n\n00:00:01.000 --> 00:00:03.500\n<c>模試の</c>結果です\n\n00:00:04.000 --> 00:00:05.000\n[拍手]\n"
+    utterances = parse_vtt(vtt)
+    assert utterances[0].text == "模試の結果です"
+    assert utterances[1].kind == "applause"
+
+    simple = parse_simple([{"start_ms": 0, "end_ms": 5000, "text": "長い一言"},
+                           {"start": 3.0, "end": 6.0, "text": "次の一言（笑）"}])
+    speech = [u for u in simple if u.kind == "speech"]
+    assert speech[0].end == 3.0, "overlapping rolling captions are clamped"
+    assert any(u.kind == "laughter" for u in simple)
+
+    path = tmp_path / "x.transcript.json"
+    path.write_text(json.dumps({"transcript": [{"start": 0, "end": 1, "text": "はい"}]}))
+    assert load_transcript(path)[0].text == "はい"
+
+
+def test_moment_runs_from_setup_to_the_end_of_the_laugh(source, playbook):
+    utterances = talk([
+        [("今日は近況を話します。", 4.0), ("はい。", 1.0)],
+        [("模試の結果ですが、数学は198点でした。", 5.0), ("ほぼ満点じゃないですか。", 3.0),
+         ("2点落として眠れなかった。", 4.0), ("悩みが天才すぎる。", 3.0), "LAUGH"],
+        [("では次のお便りです。", 4.0), ("お願いします。", 2.0)],
+    ])
+    setup = next(u for u in utterances if u.text.startswith("模試の結果"))
+    laugh = next(u for u in utterances if u.kind == "laughter")
+
+    moments = detect_moments("v", 60.0, utterances, {}, source, playbook)
+
+    assert len(moments) == 1
+    m = moments[0]
+    assert abs(m.start - setup.start) < 0.5, "starts on the setup line, not mid-exchange"
+    assert laugh.end <= m.end <= laugh.end + 0.5, "keeps the whole reaction, nothing after"
+    assert m.quote == "悩みが天才すぎる", "the line before the laugh is the punchline"
+    assert "模試" in m.tags
+
+
+def test_off_topic_laughter_scores_below_core_topic_laughter(source, playbook):
+    utterances = talk([
+        [("模試の偏差値が82でした。", 4.0), ("体温なら倒れてる。", 3.0), "LAUGH"],
+        [("昨日はカラオケに行きました。", 4.0), ("カラオケで何を歌ったの。", 3.0), "LAUGH"],
+    ], start=5.0)
+    moments = detect_moments("v", 50.0, utterances, {}, source, playbook)
+    on_topic = next(m for m in moments if "模試" in m.text)
+    off_topic = [m for m in moments if "カラオケ" in m.text]
+    assert all(on_topic.score > m.score for m in off_topic)
+
+
+def test_replay_heatmap_and_comment_timestamps_raise_a_moment(source, playbook):
+    utterances = talk([
+        [("一つ目の話です。", 4.0), ("そうですね。", 2.0), ("なるほど。", 2.0)],
+        [("二つ目の話です。", 4.0), ("そうですね。", 2.0), ("なるほど。", 2.0)],
+    ], start=5.0)
+    second = next(u for u in utterances if u.text.startswith("二つ目"))
+    base = detect_moments("v", 40.0, utterances, {}, source, playbook)
+    info = {"comments": [{"text": f"0:{int(second.start) + 3:02d} ここ好き", "likes": 300}]}
+    boosted = detect_moments("v", 40.0, utterances, info, source, playbook)
+
+    def best(ms):
+        return max(ms, key=lambda m: m.score)
+
+    assert best(boosted).start <= second.start + 4 <= best(boosted).end
+    assert "comment_pick" in best(boosted).tags
+    assert "comment_pick" not in {t for m in base for t in m.tags}
