@@ -1,0 +1,1497 @@
+{
+ "generated_at": 1798714153,
+ "method": {
+  "lift": "views / median views of the same channel",
+  "hit": "lift >= 2",
+  "flop": "lift <= 0.5",
+  "min_age_days": 10,
+  "caveat": "Listing data only. Dates are approximate and older videos have had more time to collect views; treat small-n rows as hints, not facts."
+ },
+ "channels": [
+  {
+   "channel": "雷獣",
+   "handle": "@user-raiju",
+   "group": "source_raiju",
+   "videos": 399,
+   "shorts": 398,
+   "description": "灘中・灘高の同級生であるベテランち、かべを中心とした灘卒グループチャンネルです。\n\nお仕事のご依頼は raiju.work@gmail.com まで。",
+   "median_views": 631500,
+   "p90_views": 1200000,
+   "median_minutes": 34.4,
+   "videos_per_week": 1.5
+  },
+  {
+   "channel": "チキン南蛮",
+   "handle": "@chicken.nanban",
+   "group": "benchmark_vtuber",
+   "videos": 400,
+   "shorts": 22,
+   "description": "配信者全般が好きで、剣持を中心としたにじさんじライバーの切り抜き、まとめ動画を作成しています。\n少しでも多くの人に面白さが伝われば幸いです。\n\n何か不手際等ございましたら、コメントかtwitterのDM、もしくはメールでご指摘いただけますと助かります。\n\nにじさんじ、ホロライブの切り抜き登録フォーム登録済み\nぶいすぽっ！許諾番号：04809\n\nメールアドレス : chicken.nanban.kirinuki@gmail.com",
+   "median_views": 445000,
+   "p90_views": 1100000,
+   "median_minutes": 10.6,
+   "videos_per_week": 1.9
+  },
+  {
+   "channel": "加藤純一ロードショー",
+   "handle": "@junroadshow",
+   "group": "benchmark_comedy_stream",
+   "videos": 400,
+   "shorts": 0,
+   "description": "当チャンネルは加藤純一本人の管理下で運営しています。\n権利関係等問題がありましたらTwitterDMからご連絡ください。\nhttps://twitter.com/junroadshow",
+   "median_views": 318000,
+   "p90_views": 622000,
+   "median_minutes": 123.0,
+   "videos_per_week": 7.6
+  },
+  {
+   "channel": "加藤純一切り抜き集",
+   "handle": "@unkochankirinuki",
+   "group": "benchmark_comedy_stream",
+   "videos": 400,
+   "shorts": 400,
+   "description": "【概要】\nこのチャンネルは加藤純一さん本人管理の元で運営しております",
+   "median_views": 243000,
+   "p90_views": 505000,
+   "median_minutes": 15.1,
+   "videos_per_week": 29.8
+  },
+  {
+   "channel": "サイコパスおじさん【岡田斗司夫 切り抜き】",
+   "handle": "@MrPsychopass",
+   "group": "benchmark_talk",
+   "videos": 400,
+   "shorts": 23,
+   "description": "オタキングこと、岡田斗司夫さんが配信されている動画から面白い•見ごたえのあるシーンや考察部分を切り抜いて\nフルテロップ（字幕）で分かりやすくコンパクトに編集していきます。\n\n概要欄に本人様のチャンネルのリンクを記載しておきますので、興味のある方は是非フルバージョンでご覧くださいませ。更にもっと興味のある方は有料コンテンツに入会される事もオススメ致します。\n\n■岡田斗司夫さんの魅力。\n\n私（20代OL）が感じる、岡田斗司夫さんの最大の魅力は\"人間臭さ\"です。\n\n幼稚園2年目から漢字が読め、知能指数は148以上もあり、\"サイコパス\"診断に回答が全部当てはまってしまう程。\n\nムダの無い、超論理的で合理的な思考を持ち合わせているのに、時折誰よりも人間臭い発言や感情を垣間見る事ができ、そのギャップに親しみを覚えます。\n\nそんな岡田斗司夫さんの魅力を少しでもお伝えできる様に頑張って参ります。\n\n※当チャンネルはガジェット通信クリエイター事務局に申請済みです。\n岡田斗司夫氏の「黙認」を頂き、運営しております。\n動画内容については当チャンネル運営者の自己責任のもとアップロードしております。\n\n違法アップロードではございません。\n\n＃岡田斗司夫　＃考察　＃サイコパスおじさん\n\n■当チャンネルの歩み\n\n2021年5月11日：初投稿開始\n　　　 5月18日：チャンネル登録100人突破\n　　　 5月27日：チャンネル登録1000人突破（本当にありがとうございます！）\n　　     6月14日：チャンネル登録1万人突破（本当に本当にありがとうございます！）\n　　 　9月2日    :チャンネル登録10万人突破（本当に本当に本当にありがとうございます！）",
+   "median_views": 155500,
+   "p90_views": 570000,
+   "median_minutes": 31.3,
+   "videos_per_week": 3.8
+  },
+  {
+   "channel": "うみにゃん【手描きホロライブ】",
+   "handle": "@munLv323",
+   "group": "benchmark_vtuber",
+   "videos": 260,
+   "shorts": 239,
+   "description": "イラストレーター🎨\n2人体制で活動しています🐤🐤\n\n◾️お仕事の依頼(企業様)\numinyan62@gmail.com\n\n【Sub Channel(EN)】\nhttps://www.youtube.com/@Umi-nyan-en",
+   "median_views": 153000,
+   "p90_views": 522000,
+   "median_minutes": 1.3,
+   "videos_per_week": 2.5
+  },
+  {
+   "channel": "雷獣相関図【雷獣切り抜き】",
+   "handle": "@raiju_sokanzu",
+   "group": "raiju_clips",
+   "videos": 24,
+   "shorts": 27,
+   "description": "雷獣の切り抜きチャンネルです。\n元動画は各動画の概要欄に載せています。\nチャンネル登録よろしくお願いします！\n\n本家\n雷獣：https://www.youtube.com/@user-raiju\n雷獣サブ：https://www.youtube.com/@user-raijusub",
+   "median_views": 105000,
+   "p90_views": 420000,
+   "median_minutes": 17.8,
+   "videos_per_week": 2.8
+  },
+  {
+   "channel": "雷獣サブ",
+   "handle": "@user-raijusub",
+   "group": "source_raiju",
+   "videos": 400,
+   "shorts": 0,
+   "description": "雷獣のサブチャンネル",
+   "median_views": 105000,
+   "p90_views": 248000,
+   "median_minutes": 61.7,
+   "videos_per_week": 1.9
+  },
+  {
+   "channel": "令和の虎サクッとウォッチ【令和の虎 切り抜き】",
+   "handle": "@reiwanotorasakut",
+   "group": "benchmark_talk",
+   "videos": 82,
+   "shorts": 400,
+   "description": "このチャンネルの概要▼\n「令和の虎を短時間でお届け！」\n\nチャンネルのこだわり▼\n・動画に字幕をつけ、音なしでも楽しめる\n・ショート動画の投稿も多く、忙しい方でも気軽に視聴\n\n※元動画のリンクは概要欄の参照元動画URLに記載しておりますので、そちらをご確認ください。\n\n「令和の虎を短く、濃く。」\nあなたの気になる話題を、スキマ時間でサクッとチェックしてみませんか？\nチャンネル登録で最新の話題にアクセス！",
+   "median_views": 83500,
+   "p90_views": 412000,
+   "median_minutes": 15.8,
+   "videos_per_week": 1.6
+  },
+  {
+   "channel": "ひろゆきのマインド【#ひろゆき #hiroyuki】《切り抜き》",
+   "handle": "@hiroyukimind",
+   "group": "benchmark_talk",
+   "videos": 400,
+   "shorts": 1,
+   "description": "ひろゆきさんのマインドを人生の中に取り入れてみましょう。\nひろゆきさんの切り抜きチャンネルです。\n\n配信から面白かった場面を切り抜きしわかりやすく編集しアップしています。\n配信を全部チェックして見る時間がない人にオススメのチャンネルです。\n字幕付きなので電車の中などの音が出せない環境でもご視聴いただけます。\n\n  【ひろゆき氏のプロフィール】\n大規模の匿名掲示板「2ちゃんねる」創設者、英語圏最大の匿名掲示板「4chan」管理人。 東京プラス代表取締役、未来検索ブラジル取締役。 ... なお愛称のひろゆきは2ちゃんねるで命名されている。 のちに管理者権限を他者に譲渡し実業家に転身。\n\n※当チャンネルはひろゆき氏黙認チャンネルです\n※当チャンネルはひろゆきさんの動画管理元であるガジェット通信様と正式な契約の元でMCNに加入し運営しております\n\n※Amazonのアソシエイトとして、ひろゆきのマインドは適格販売により収入を得ています。\n\n#ひろゆき　#ひろゆき切り抜き   #ひろゆきのマインド   \n\n2ch,オミクロン,コロナ,年収チャンネル,加藤純一,切り抜き,感染者,成田悠輔,岡田斗司夫,ニート,きりぬき,ワクチン,藤井聡太,宮迫,にちゃんねる,火山,ひろゆき,フェルミ漫画大学,にちゃん,若林,牛宮城,へずまりゅう,kirinuki,岡田斗司夫 切り取り,ひろゆき切り抜き,青汁王子,神田沙也加,思考,シバター,ヒカル,宮迫 焼肉,朝倉未来,中田敦彦,カジサック,詐欺師,金持ち,田舎,乞食,論破,ホームレス,地方,ひろゆきのマインド,宮迫ですッ,中田,ぎゅうぐうじょう,中田敦彦のyoutube大学,地震,岡田斗司夫 ジブリ,宮迫博之,噴火,マインド,可哀想に,地震ライブ,ひろゆききりぬき,警報,ucmcpuq32zjhf_pkfn_24lkq,iq,hiroyuki,緊急地震速報 音,地震速報 音,地震速報,津波,フェルミ研究所,ミスチル,スピッツ,公式",
+   "median_views": 64000,
+   "p90_views": 359000,
+   "median_minutes": 15.4,
+   "videos_per_week": 3.9
+  },
+  {
+   "channel": "粗品切り抜き部屋【公認】",
+   "handle": "@soshinakirinukibeya",
+   "group": "benchmark_comedy_stream",
+   "videos": 68,
+   "shorts": 87,
+   "description": "霜降り明星 粗品さんの切り抜きを投稿しています。\n動画の概要欄にご本人のチャンネルと元動画のリンクを載せていますので気になった方はチェックしてみてください。\n\n※当チャンネルは吉本興業株式会社 OmO事務局の許可を得て運営しております。",
+   "median_views": 63000,
+   "p90_views": 596000,
+   "median_minutes": 9.6,
+   "videos_per_week": 0.7
+  },
+  {
+   "channel": "せん【ホロライブ切り抜き】",
+   "handle": "@holoclip-sen",
+   "group": "benchmark_vtuber",
+   "videos": 400,
+   "shorts": 19,
+   "description": "ホロライブメンバーの面白場面や生放送のハイライトを紹介していきます。\n\n★このチャンネルはカバー株式会社の切り抜き動画ガイドラインを遵守しています。\n届け出も提出済みです。\nガイドライン：https://www.hololive.tv/terms\n\n★ホロライブ公式\n【YouTube】https://www.youtube.com/channel/UCJFZ...\n【Twitter】https://twitter.com/hololivetv",
+   "median_views": 60000,
+   "p90_views": 158000,
+   "median_minutes": 20.7,
+   "videos_per_week": 13.0
+  },
+  {
+   "channel": "グミザワガムト",
+   "handle": "@gumizawa.gamuto",
+   "group": "raiju_clips",
+   "videos": 188,
+   "shorts": 78,
+   "description": "雷獣の切り抜きチャンネルです\n\n雷獣\nhttps://www.youtube.com/@user-raiju\n雷獣サブ\nhttps://www.youtube.com/@user-raijusub\n\n\n2025年7月18日より収益化しています\n※収益は雷獣側と折半",
+   "median_views": 51000,
+   "p90_views": 168000,
+   "median_minutes": 8.6,
+   "videos_per_week": 3.7
+  },
+  {
+   "channel": "雷獣の小部屋",
+   "handle": "@eeeamm",
+   "group": "raiju_clips",
+   "videos": 123,
+   "shorts": 154,
+   "description": "",
+   "median_views": 47000,
+   "p90_views": 170000,
+   "median_minutes": 11.7,
+   "videos_per_week": 1.6
+  },
+  {
+   "channel": "雷獣による圧政 切り抜き",
+   "handle": "@raiju_assei",
+   "group": "raiju_clips",
+   "videos": 90,
+   "shorts": 136,
+   "description": "「雷獣による圧政」に屈した者たちのための切り抜きチャンネルです⚡️\n雷獣の\"おいしいとこ\"だけを、テロップ付きで観やすくお届けします。\n\n▼こんな動画を投稿します\n・ラジオ「音侍」のおいしい回をテロップ付きで\n・テーマ別まとめ（○○集）＆サクッと見れるショート\n・神童／天才エピソード、暗算・数学の超人技\n・メンバーいじり・学歴ギャップの爆笑トーク\n\n毎週7本ペースで更新中。チャンネル登録＆🔔通知ONで圧政から逃げ遅れないように。\n\n▼本家・雷獣さん（必ずチェックを）\n雷獣：https://www.youtube.com/@user-raiju\n雷獣サブ：https://www.youtube.com/@user-raijusub\n※各動画の元リンクは各概要欄に記載しています",
+   "median_views": 22000,
+   "p90_views": 86000,
+   "median_minutes": 13.5,
+   "videos_per_week": 3.5
+  },
+  {
+   "channel": "雷獣ライジングcut",
+   "handle": "@raiju_cut",
+   "group": "raiju_clips",
+   "videos": 13,
+   "shorts": 82,
+   "description": "雷獣、雷獣サブ切り抜きチャンネル\n公認です。\n収益化してません。\nただの趣味。\n\nコメント、リクエスト大歓迎",
+   "median_views": 20000,
+   "p90_views": 278000,
+   "median_minutes": 6.8,
+   "videos_per_week": 2.7
+  },
+  {
+   "channel": "切り抜いてなんぼ雷獣【雷獣切り抜き】",
+   "handle": "@切り抜いてなんぼ雷獣",
+   "group": "raiju_clips",
+   "videos": 19,
+   "shorts": 93,
+   "description": "雷獣の切り抜きをしています\ntiktokもやってます",
+   "median_views": 20000,
+   "p90_views": 107000,
+   "median_minutes": 8.2,
+   "videos_per_week": 0.6
+  },
+  {
+   "channel": "らいさか⚡雷獣切り抜き",
+   "handle": "@kirinuki_rai",
+   "group": "raiju_clips",
+   "videos": 14,
+   "shorts": 10,
+   "description": "雷獣の切り抜きチャンネルです🎬\n\nこのチャンネルでは\n雷獣、雷獣サブの動画を編集＆テロップ入れした\n切り抜き動画をアップしています。\n\nフォロー、いいね、コメント、とても嬉しいです。\nありがとうございます！\n\n2026.10.9 チーム雷獣にご招待いただきました！",
+   "median_views": 16000,
+   "p90_views": 108000,
+   "median_minutes": 11.1,
+   "videos_per_week": 1.1
+  },
+  {
+   "channel": "ひろゆき切り抜きちゃんねる",
+   "handle": "@ひろゆき切り抜きちゃんねるニキ",
+   "group": "benchmark_talk",
+   "videos": 358,
+   "shorts": 400,
+   "description": "ひろゆきさんの切り抜き動画をあげています。\n問い合わせご連絡に関してはDMまたはメールにておねがいいたします。\n▼Xアカウント\n@macropakkuro\nhttps://x.com/macropakkuro?s=21&t=C1gsSo02ne7eUcZVtqJ64g\n\n▼岡田斗司夫氏を見たい方はこちら\nhttps://www.youtube.com/channel/UCUxcVdhfBEdvnKPFxBRoFAg\n\n【おすすめ商品】\nひろゆき氏のコーヒーや醤油を弾く、シワになりにくい白シャツ\nhttps://bzi.jp/c/e92hfqmb",
+   "median_views": 14000,
+   "p90_views": 160000,
+   "median_minutes": 14.3,
+   "videos_per_week": 6.9
+  },
+  {
+   "channel": "雷獣永遠の復活を願うch【雷獣切り抜き】",
+   "handle": "@雷獣永遠復活ch",
+   "group": "raiju_clips",
+   "videos": 8,
+   "shorts": 119,
+   "description": "【公認】雷獣チャンネルの切り抜きアカウントです！\n\n元メンバーの一般人である永遠さんの動画をメインに切り抜いていきます！\n\n↓【本家雷獣】↓\n\n雷獣: https://youtube.com/@user-raiju?si=vLO98PnwhmxYvvi8\n\n雷獣サブ: https://youtube.com/@user-raijusub?si=sURpZAyisURXe024\n\n↓【永遠様】↓\n\n雷獣とわのビリビリTV: https://youtube.com/@tv-rq8wj?si=xElaEOpcp4JH3PQv",
+   "median_views": 13500,
+   "p90_views": 397000,
+   "median_minutes": 14.8,
+   "videos_per_week": 0.6
+  },
+  {
+   "channel": "雷獣たちのいるところ【公認切り抜き】",
+   "handle": "@雷獣たちのいるところ公認切り",
+   "group": "raiju_clips",
+   "videos": 99,
+   "shorts": 1,
+   "description": "ご視聴ありがとうございます。\n雷獣は素晴らしいです。\n雷獣を信じると救われます。\n\n※ご本人様方に許可を得て動画を投稿しております。",
+   "median_views": 11000,
+   "p90_views": 46000,
+   "median_minutes": 2.2,
+   "videos_per_week": 0.5
+  },
+  {
+   "channel": "【公認】雷獣切り抜きch",
+   "handle": "@raiju.kirinuki",
+   "group": "raiju_clips",
+   "videos": 48,
+   "shorts": 19,
+   "description": "【雷獣認可】",
+   "median_views": 8650,
+   "p90_views": 117000,
+   "median_minutes": 2.2,
+   "videos_per_week": 0.9
+  },
+  {
+   "channel": "イナズマテン【雷獣切り抜き】",
+   "handle": "@イナズマテン",
+   "group": "raiju_clips",
+   "videos": 36,
+   "shorts": 101,
+   "description": "灘卒YouTuber「雷獣」の公認切り抜きアカウントです。",
+   "median_views": 7900,
+   "p90_views": 178000,
+   "median_minutes": 10.0,
+   "videos_per_week": 0.4
+  },
+  {
+   "channel": "雷獣の檻",
+   "handle": "@raijuunoooori",
+   "group": "raiju_clips",
+   "videos": 12,
+   "shorts": 398,
+   "description": "雷獣の切り抜きチャンネルです。",
+   "median_views": 7750,
+   "p90_views": 19000,
+   "median_minutes": 89.5,
+   "videos_per_week": 0.6
+  },
+  {
+   "channel": "雷獣切り抜き侍",
+   "handle": "@raiju-zamurai",
+   "group": "raiju_clips",
+   "videos": 47,
+   "shorts": 115,
+   "description": "雷獣の切り抜きチャンネルです。\n主に雷獣サブの音侍を字幕付きで切り抜きます。\n\n【本家】\n雷獣：https://www.youtube.com/@user-raiju\n雷獣サブ：https://www.youtube.com/@user-raijusub",
+   "median_views": 4400,
+   "p90_views": 49000,
+   "median_minutes": 5.8,
+   "videos_per_week": 1.9
+  },
+  {
+   "channel": "雷獣ノート【切り抜き】",
+   "handle": "@raiju-note",
+   "group": "raiju_clips",
+   "videos": 19,
+   "shorts": 0,
+   "description": "雷獣の切り抜きチャンネルです。\n雷獣・雷獣サブの名場面を、初めて見る人にも分かるように、図と補足を足してお届けします。\n\n▼こんな動画を上げます\n・雷獣の名場面を10〜20分にまとめた切り抜き\n・話に出てくる学校・人・言葉を、図と「※」で補足\n・チャンネル主のひとこと（雷獣が好きで見ているファンの感想です）\n\n▼お断り\n・非公式のファンによる切り抜きです。雷獣の公認ではありません。\n・元動画は各動画の概要欄に題名・リンク・使った時刻を載せています。\n・画面の図や補足は、このチャンネルが足したものです。出演者の発言ではありません。\n\n▼本家\n雷獣：https://www.youtube.com/@user-raiju\n雷獣サブ：https://www.youtube.com/@user-raijusub"
+  },
+  {
+   "channel": "【公認】雷獣カットイン",
+   "handle": "@雷獣カットイン",
+   "group": "raiju_clips",
+   "videos": 0,
+   "shorts": 225,
+   "description": "雷獣の切り抜きです。https://youtube.com/@user-raiju?si=zMmRRb8b5wkar2lR"
+  }
+ ],
+ "focus_group": "raiju_clips",
+ "focus": {
+  "n_videos": 707,
+  "duration": {
+   "<1m": {
+    "n": 12,
+    "median_lift": 1.09,
+    "hit_rate": 0.25,
+    "flop_rate": 0.083
+   },
+   "1-3m": {
+    "n": 126,
+    "median_lift": 0.86,
+    "hit_rate": 0.214,
+    "flop_rate": 0.302
+   },
+   "3-8m": {
+    "n": 164,
+    "median_lift": 0.63,
+    "hit_rate": 0.226,
+    "flop_rate": 0.409
+   },
+   "8-12m": {
+    "n": 186,
+    "median_lift": 1.04,
+    "hit_rate": 0.22,
+    "flop_rate": 0.263
+   },
+   "12-20m": {
+    "n": 140,
+    "median_lift": 1.34,
+    "hit_rate": 0.4,
+    "flop_rate": 0.243
+   },
+   "20-40m": {
+    "n": 62,
+    "median_lift": 1.35,
+    "hit_rate": 0.387,
+    "flop_rate": 0.129
+   },
+   "40m+": {
+    "n": 17,
+    "median_lift": 1.25,
+    "hit_rate": 0.412,
+    "flop_rate": 0.059
+   }
+  },
+  "title_features": {
+   "edgy_word": {
+    "n": 14,
+    "median_lift": 1.7,
+    "hit_rate": 0.357,
+    "flop_rate": 0.143,
+    "median_lift_without": 1.0,
+    "advantage": 1.7
+   },
+   "school_brand": {
+    "n": 135,
+    "median_lift": 1.55,
+    "hit_rate": 0.407,
+    "flop_rate": 0.244,
+    "median_lift_without": 0.95,
+    "advantage": 1.63
+   },
+   "series_part": {
+    "n": 69,
+    "median_lift": 1.45,
+    "hit_rate": 0.362,
+    "flop_rate": 0.188,
+    "median_lift_without": 0.99,
+    "advantage": 1.46
+   },
+   "www_laugh": {
+    "n": 30,
+    "median_lift": 1.12,
+    "hit_rate": 0.4,
+    "flop_rate": 0.3,
+    "median_lift_without": 1.0,
+    "advantage": 1.12
+   },
+   "compilation_shu": {
+    "n": 282,
+    "median_lift": 1.08,
+    "hit_rate": 0.28,
+    "flop_rate": 0.28,
+    "median_lift_without": 0.98,
+    "advantage": 1.1
+   },
+   "leading_hook_bracket": {
+    "n": 537,
+    "median_lift": 1.0,
+    "hit_rate": 0.277,
+    "flop_rate": 0.287,
+    "median_lift_without": 1.0,
+    "advantage": 1.0
+   },
+   "quote_in_title": {
+    "n": 91,
+    "median_lift": 1.0,
+    "hit_rate": 0.242,
+    "flop_rate": 0.374,
+    "median_lift_without": 1.0,
+    "advantage": 1.0
+   },
+   "matome_digest": {
+    "n": 30,
+    "median_lift": 1.0,
+    "hit_rate": 0.333,
+    "flop_rate": 0.3,
+    "median_lift_without": 1.0,
+    "advantage": 1.0
+   },
+   "superlative_genius": {
+    "n": 70,
+    "median_lift": 0.94,
+    "hit_rate": 0.329,
+    "flop_rate": 0.314,
+    "median_lift_without": 1.0,
+    "advantage": 0.94
+   },
+   "concrete_number": {
+    "n": 54,
+    "median_lift": 0.86,
+    "hit_rate": 0.296,
+    "flop_rate": 0.352,
+    "median_lift_without": 1.0,
+    "advantage": 0.86
+   },
+   "story_verb_ending": {
+    "n": 44,
+    "median_lift": 0.84,
+    "hit_rate": 0.273,
+    "flop_rate": 0.273,
+    "median_lift_without": 1.0,
+    "advantage": 0.84
+   },
+   "question": {
+    "n": 45,
+    "median_lift": 0.74,
+    "hit_rate": 0.222,
+    "flop_rate": 0.378,
+    "median_lift_without": 1.0,
+    "advantage": 0.74
+   },
+   "explainer": {
+    "n": 12,
+    "median_lift": 0.64,
+    "hit_rate": 0.25,
+    "flop_rate": 0.417,
+    "median_lift_without": 1.0,
+    "advantage": 0.64
+   }
+  },
+  "formats": {
+   "themed_compilation": {
+    "n": 303,
+    "median_lift": 1.08,
+    "hit_rate": 0.284,
+    "flop_rate": 0.281
+   },
+   "single_story": {
+    "n": 384,
+    "median_lift": 0.99,
+    "hit_rate": 0.271,
+    "flop_rate": 0.271
+   },
+   "explainer": {
+    "n": 6,
+    "median_lift": 0.86,
+    "hit_rate": 0.167,
+    "flop_rate": 0.333
+   },
+   "digest": {
+    "n": 13,
+    "median_lift": 0.63,
+    "hit_rate": 0.308,
+    "flop_rate": 0.462
+   },
+   "hand_drawn": {
+    "n": 1,
+    "median_lift": 0.28,
+    "hit_rate": 0.0,
+    "flop_rate": 1.0
+   }
+  },
+  "title_length": {
+   "<=15": {
+    "n": 102,
+    "median_lift": 0.92,
+    "hit_rate": 0.196,
+    "flop_rate": 0.255
+   },
+   "16-25": {
+    "n": 283,
+    "median_lift": 1.09,
+    "hit_rate": 0.318,
+    "flop_rate": 0.258
+   },
+   "26-40": {
+    "n": 240,
+    "median_lift": 0.91,
+    "hit_rate": 0.267,
+    "flop_rate": 0.325
+   },
+   "41+": {
+    "n": 82,
+    "median_lift": 0.99,
+    "hit_rate": 0.256,
+    "flop_rate": 0.256
+   }
+  },
+  "cast": {
+   "加藤清五郎": {
+    "n": 8,
+    "median_lift": 2.47,
+    "hit_rate": 0.625,
+    "flop_rate": 0.0
+   },
+   "清五郎": {
+    "n": 8,
+    "median_lift": 2.47,
+    "hit_rate": 0.625,
+    "flop_rate": 0.0
+   },
+   "しがない数学徒": {
+    "n": 23,
+    "median_lift": 2.04,
+    "hit_rate": 0.522,
+    "flop_rate": 0.043
+   },
+   "数学徒": {
+    "n": 26,
+    "median_lift": 1.92,
+    "hit_rate": 0.462,
+    "flop_rate": 0.077
+   },
+   "喋ってなんぼ駒井": {
+    "n": 6,
+    "median_lift": 1.64,
+    "hit_rate": 0.5,
+    "flop_rate": 0.167
+   },
+   "アイデア官僚": {
+    "n": 52,
+    "median_lift": 1.48,
+    "hit_rate": 0.385,
+    "flop_rate": 0.135
+   },
+   "今井チャンネル": {
+    "n": 85,
+    "median_lift": 1.09,
+    "hit_rate": 0.235,
+    "flop_rate": 0.153
+   },
+   "ベテランち": {
+    "n": 324,
+    "median_lift": 1.0,
+    "hit_rate": 0.259,
+    "flop_rate": 0.25
+   },
+   "かべ": {
+    "n": 240,
+    "median_lift": 1.0,
+    "hit_rate": 0.233,
+    "flop_rate": 0.237
+   },
+   "駒井": {
+    "n": 55,
+    "median_lift": 1.0,
+    "hit_rate": 0.236,
+    "flop_rate": 0.255
+   },
+   "今井": {
+    "n": 111,
+    "median_lift": 1.0,
+    "hit_rate": 0.207,
+    "flop_rate": 0.225
+   },
+   "ナツミート": {
+    "n": 18,
+    "median_lift": 0.87,
+    "hit_rate": 0.389,
+    "flop_rate": 0.222
+   },
+   "永遠": {
+    "n": 104,
+    "median_lift": 0.79,
+    "hit_rate": 0.192,
+    "flop_rate": 0.385
+   }
+  },
+  "hook_brackets_top": [
+   {
+    "hook": "神童",
+    "lift": 30.6
+   },
+   {
+    "hook": "天才",
+    "lift": 30.5
+   },
+   {
+    "hook": "恐怖",
+    "lift": 29.4
+   },
+   {
+    "hook": "鬼才",
+    "lift": 22.5
+   },
+   {
+    "hook": "元相方",
+    "lift": 14.5
+   },
+   {
+    "hook": "灘ゆえに",
+    "lift": 13.4
+   },
+   {
+    "hook": "受験生必見",
+    "lift": 12.7
+   },
+   {
+    "hook": "突先",
+    "lift": 11.7
+   },
+   {
+    "hook": "失言",
+    "lift": 11.1
+   },
+   {
+    "hook": "持論あり",
+    "lift": 10.8
+   },
+   {
+    "hook": "哲学",
+    "lift": 10.7
+   },
+   {
+    "hook": "初恋の沼",
+    "lift": 9.1
+   },
+   {
+    "hook": "ダイジェスト版",
+    "lift": 8.6
+   },
+   {
+    "hook": "アイデア",
+    "lift": 7.3
+   },
+   {
+    "hook": "伝説の奇行",
+    "lift": 7.0
+   },
+   {
+    "hook": "面白医大生",
+    "lift": 6.8
+   },
+   {
+    "hook": "だるい",
+    "lift": 6.5
+   },
+   {
+    "hook": "悲報",
+    "lift": 6.5
+   },
+   {
+    "hook": "無茶苦茶",
+    "lift": 6.1
+   },
+   {
+    "hook": "ベテランち",
+    "lift": 6.0
+   },
+   {
+    "hook": "親友",
+    "lift": 5.7
+   },
+   {
+    "hook": "超エリート",
+    "lift": 5.6
+   },
+   {
+    "hook": "儚い女",
+    "lift": 5.3
+   },
+   {
+    "hook": "LINE暴露",
+    "lift": 5.0
+   },
+   {
+    "hook": "天然",
+    "lift": 4.8
+   }
+  ],
+  "top_videos": [
+   {
+    "channel": "【公認】雷獣切り抜きch",
+    "title": "東大生、水上颯を語る　#ベテランち #阿修羅",
+    "views": 916000,
+    "minutes": 3.1,
+    "lift": 105.9,
+    "format": "single_story",
+    "video_id": "vURuQNaH6TU"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【灘ゆえに】一橋大学を舐めてる発言集【雷獣切り抜き】",
+    "views": 684000,
+    "minutes": 14.9,
+    "lift": 13.4,
+    "format": "themed_compilation",
+    "video_id": "_XE_Nbva8Ns"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【雷獣】過去最高難度の東大数学2026を灘卒3人で解く【ベテランち　かべ　加藤清五郎】",
+    "views": 681000,
+    "minutes": 18.8,
+    "lift": 14.5,
+    "format": "single_story",
+    "video_id": "dwP5qciEORc"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【突先】東大理三首席のK集【雷獣切り抜き】",
+    "views": 599000,
+    "minutes": 16.8,
+    "lift": 11.7,
+    "format": "themed_compilation",
+    "video_id": "_TW57gsDe_g"
+   },
+   {
+    "channel": "雷獣相関図【雷獣切り抜き】",
+    "title": "センター世代のしがない数学徒が初の共テ模試で合計882点を取る【雷獣切り抜き】",
+    "views": 598000,
+    "minutes": 14.6,
+    "lift": 5.7,
+    "format": "single_story",
+    "video_id": "hs8JxkbmTxs"
+   },
+   {
+    "channel": "【公認】雷獣切り抜きch",
+    "title": "阿修羅さんが東大文系首席にならない理由　#ベテランち #阿修羅 #東大生 #受験",
+    "views": 550000,
+    "minutes": 1.9,
+    "lift": 63.6,
+    "format": "single_story",
+    "video_id": "v8woB_DEMFk"
+   },
+   {
+    "channel": "雷獣ライジングcut",
+    "title": "今年の東大理三首席候補が熱すぎる #雷獣　#しがない数学徒　#ベテランち",
+    "views": 542000,
+    "minutes": 14.7,
+    "lift": 27.1,
+    "format": "single_story",
+    "video_id": "JlhypwtnwfQ"
+   },
+   {
+    "channel": "イナズマテン【雷獣切り抜き】",
+    "title": "【天才】日本一の進学校、灘高校の共通テスト得点集【雷獣】",
+    "views": 476000,
+    "minutes": 15.2,
+    "lift": 60.3,
+    "format": "themed_compilation",
+    "video_id": "RxgDmjAHwBc"
+   },
+   {
+    "channel": "雷獣相関図【雷獣切り抜き】",
+    "title": "【称号奪還】自称バチバチ天才のかべが本当に天才だと証明した集【雷獣切り抜き】",
+    "views": 420000,
+    "minutes": 19.6,
+    "lift": 4.0,
+    "format": "themed_compilation",
+    "video_id": "yDvBB06rhQg"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【雷獣】彼氏がいたことない女性は男性から見てどんな印象？【ベテランち　かべ　永遠】",
+    "views": 404000,
+    "minutes": 9.2,
+    "lift": 8.6,
+    "format": "single_story",
+    "video_id": "-w2iyxmFhro"
+   },
+   {
+    "channel": "雷獣永遠の復活を願うch【雷獣切り抜き】",
+    "title": "【恐怖】雷獣永遠のモラルハラスメント集【雷獣切り抜き】",
+    "views": 397000,
+    "minutes": 5.6,
+    "lift": 29.4,
+    "format": "themed_compilation",
+    "video_id": "J2tIvw5cYpc"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【雷獣】アイデア官僚とラーメンを食べに行く永遠　アイデア官僚の知られざる一面が発覚【ベテランち　かべ　永遠　灘】",
+    "views": 379000,
+    "minutes": 14.7,
+    "lift": 8.1,
+    "format": "single_story",
+    "video_id": "zCKEk8oWTns"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【アイデア】官僚すぎる発言集【雷獣切り抜き】",
+    "views": 371000,
+    "minutes": 9.2,
+    "lift": 7.3,
+    "format": "themed_compilation",
+    "video_id": "EJ1tOCTotNY"
+   },
+   {
+    "channel": "雷獣たちのいるところ【公認切り抜き】",
+    "title": "【雷獣】かべさんって数学苦手なの？？【ベテランち/今井チャンネル/かべ/切り抜き】",
+    "views": 358000,
+    "minutes": 0.6,
+    "lift": 32.5,
+    "format": "single_story",
+    "video_id": "sLc3xd1Q7og"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【ベテランち】こうちゃんの本音トークが止まらない",
+    "views": 352000,
+    "minutes": 18.9,
+    "lift": 7.5,
+    "format": "single_story",
+    "video_id": "Awthcr3c0ZQ"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【雷獣】かべ、帰省　カリスマ母,特殊な食生活,かべのセンス煩悩のルーツが明らかに【雷獣　ベテランち　かべ　永遠】",
+    "views": 345000,
+    "minutes": 23.0,
+    "lift": 7.3,
+    "format": "single_story",
+    "video_id": "sPRKhjXfnY0"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【だるい】頭が良すぎて笑えてくる加藤清五郎集【雷獣切り抜き】",
+    "views": 331000,
+    "minutes": 17.1,
+    "lift": 6.5,
+    "format": "themed_compilation",
+    "video_id": "me9J29yBq2Y"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "リプレイ回数が最も多いシーン集 part1【雷獣切り抜き】",
+    "views": 294000,
+    "minutes": 17.4,
+    "lift": 5.8,
+    "format": "themed_compilation",
+    "video_id": "JlpfkXin3M8"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【雷獣】入試当日にベテランちに絡んできたイマ東とご飯に行くベテランち【ベテランち　かべ　たむらかえ2】",
+    "views": 286000,
+    "minutes": 15.2,
+    "lift": 6.1,
+    "format": "single_story",
+    "video_id": "Ec1SejI1sVo"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【雷獣】雷獣のビジュアル担当は誰？【ベテランち　かべ　今井　アイデア官僚】",
+    "views": 282000,
+    "minutes": 8.9,
+    "lift": 6.0,
+    "format": "single_story",
+    "video_id": "g0NzKN9zjZw"
+   },
+   {
+    "channel": "雷獣ライジングcut",
+    "title": "東大理3の考える「すごい奴に共通する特徴」 #雷獣 #ベテランち",
+    "views": 278000,
+    "minutes": 10.5,
+    "lift": 13.9,
+    "format": "single_story",
+    "video_id": "ryAovz91c5s"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "ごはん大好きアイデア官僚集 part1【雷獣切り抜き】",
+    "views": 274000,
+    "minutes": 12.6,
+    "lift": 5.4,
+    "format": "themed_compilation",
+    "video_id": "8P-X6his8A8"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【ベテランち】ち◯ち◯がデカい集【雷獣切り抜き】",
+    "views": 272000,
+    "minutes": 6.8,
+    "lift": 5.3,
+    "format": "themed_compilation",
+    "video_id": "EQJqrkEAocQ"
+   },
+   {
+    "channel": "雷獣相関図【雷獣切り抜き】",
+    "title": "【東大本番352点】高1で東大数学85点取った加藤清五郎の天才集【雷獣切り抜き】",
+    "views": 265000,
+    "minutes": 23.4,
+    "lift": 2.5,
+    "format": "themed_compilation",
+    "video_id": "omnt4dP8nLQ"
+   },
+   {
+    "channel": "【公認】雷獣切り抜きch",
+    "title": "会ったことがある中で一番の天才について話す東大生　#ベテランち #阿修羅 #東大生#東大医学部",
+    "views": 255000,
+    "minutes": 1.4,
+    "lift": 29.5,
+    "format": "single_story",
+    "video_id": "PZ5SLf46MbY"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "しがない数学徒、東大実戦を受ける【ベテランち　かべ　駒井　しがない数学徒】",
+    "views": 253000,
+    "minutes": 24.1,
+    "lift": 5.4,
+    "format": "single_story",
+    "video_id": "MsBu34IKuRc"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【雷獣】生徒に告白した塾講師のLINEを見て引く雷獣【ベテランち　かべ　永遠　鉄緑会】",
+    "views": 251000,
+    "minutes": 12.2,
+    "lift": 5.3,
+    "format": "single_story",
+    "video_id": "uwNMq2dPJU8"
+   },
+   {
+    "channel": "雷獣たちのいるところ【公認切り抜き】",
+    "title": "【雷獣】かべさんはなぜ文系なのか？【ベテランち/今井チャンネル/かべ/切り抜き】",
+    "views": 250000,
+    "minutes": 1.0,
+    "lift": 22.7,
+    "format": "single_story",
+    "video_id": "BjmpWrMdIdA"
+   },
+   {
+    "channel": "イナズマテン【雷獣切り抜き】",
+    "title": "【神童】灘校の天才、加藤清五郎まとめ【雷獣切り抜き】",
+    "views": 242000,
+    "minutes": 30.6,
+    "lift": 30.6,
+    "format": "themed_compilation",
+    "video_id": "Z9RLApCxAZY"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "リプレイ回数が最も多いシーン集 part2【雷獣切り抜き】",
+    "views": 238000,
+    "minutes": 15.7,
+    "lift": 4.7,
+    "format": "themed_compilation",
+    "video_id": "HmfBAiamUic"
+   },
+   {
+    "channel": "雷獣による圧政 切り抜き",
+    "title": "【哲学】ベテランちの「しんどい方行こう」が熱すぎる集【雷獣切り抜き】",
+    "views": 236000,
+    "minutes": 10.6,
+    "lift": 10.7,
+    "format": "themed_compilation",
+    "video_id": "36DWGhU-u7I"
+   },
+   {
+    "channel": "雷獣相関図【雷獣切り抜き】",
+    "title": "6点差で落ちたベテランちが浪人して東大理三に7.6点差で合格する【雷獣切り抜き】",
+    "views": 227000,
+    "minutes": 26.9,
+    "lift": 2.2,
+    "format": "single_story",
+    "video_id": "6FisZIg6frI"
+   },
+   {
+    "channel": "雷獣相関図【雷獣切り抜き】",
+    "title": "東大プレの物理で1240人中4位を取るしがない数学徒【雷獣切り抜き】",
+    "views": 224000,
+    "minutes": 10.4,
+    "lift": 2.1,
+    "format": "single_story",
+    "video_id": "JlFIbmxm0fk"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【永遠】活動休止中の病院での研修を語る【ベテランち　かべ　雷獣】",
+    "views": 220000,
+    "minutes": 12.1,
+    "lift": 4.7,
+    "format": "single_story",
+    "video_id": "gOoQI2i7L5k"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【ベテちょ】れなちょに振り回されるベテランち集【雷獣切り抜き】",
+    "views": 216000,
+    "minutes": 13.8,
+    "lift": 4.2,
+    "format": "themed_compilation",
+    "video_id": "EYX4uN4IIVo"
+   },
+   {
+    "channel": "雷獣相関図【雷獣切り抜き】",
+    "title": "【理三首席Kくん】永遠・ベテランち・駒井・ネギが語る、小学生から首席合格までの伝説【雷獣切り抜き】",
+    "views": 212000,
+    "minutes": 17.8,
+    "lift": 2.0,
+    "format": "single_story",
+    "video_id": "jKSIHgK_lQ0"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【晩節を汚すようなコンテンツ】言い過ぎ集 part2【雷獣切り抜き】",
+    "views": 206000,
+    "minutes": 8.6,
+    "lift": 4.0,
+    "format": "themed_compilation",
+    "video_id": "FpKJ720e3JI"
+   },
+   {
+    "channel": "雷獣による圧政 切り抜き",
+    "title": "【初恋の沼】灘卒ホチを狂わせた「朱色」のエピソード集【雷獣切り抜き】",
+    "views": 201000,
+    "minutes": 15.8,
+    "lift": 9.1,
+    "format": "themed_compilation",
+    "video_id": "t-_UC3l_TgI"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "ただただ面白い今井集【雷獣切り抜き】",
+    "views": 194000,
+    "minutes": 16.2,
+    "lift": 3.8,
+    "format": "themed_compilation",
+    "video_id": "ttZjQ780mL8"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【カリスマ】鉄緑会 数学の名物講師T集【雷獣切り抜き】",
+    "views": 192000,
+    "minutes": 31.4,
+    "lift": 3.8,
+    "format": "themed_compilation",
+    "video_id": "Tm2fIViKMOg"
+   }
+  ],
+  "flops": [
+   {
+    "channel": "イナズマテン【雷獣切り抜き】",
+    "title": "【入試当日】東大入試に遅刻した受験生は走るのか⁉︎【雷獣】",
+    "views": 151,
+    "minutes": 2.7,
+    "lift": 0.02,
+    "format": "single_story"
+   },
+   {
+    "channel": "切り抜いてなんぼ雷獣【雷獣切り抜き】",
+    "title": "【タスマニア】歌うベテランち集【雷獣切り抜き】",
+    "views": 413,
+    "minutes": 6.7,
+    "lift": 0.02,
+    "format": "themed_compilation"
+   },
+   {
+    "channel": "雷獣切り抜き侍",
+    "title": "【懐古】雷獣の2026年を月毎に振り返る【雷獣切り抜き】",
+    "views": 151,
+    "minutes": 4.0,
+    "lift": 0.03,
+    "format": "single_story"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【雷獣】音侍の目標【ベテランち　かべ　永遠】",
+    "views": 1700,
+    "minutes": 3.4,
+    "lift": 0.04,
+    "format": "single_story"
+   },
+   {
+    "channel": "雷獣ライジングcut",
+    "title": "今井チャンネル。ずっと待ってる。",
+    "views": 760,
+    "minutes": 4.3,
+    "lift": 0.04,
+    "format": "single_story"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "ダウ90000の演劇公演「ロマンス」を見たベテランち・かべ【雷獣切り抜き】",
+    "views": 2600,
+    "minutes": 6.8,
+    "lift": 0.05,
+    "format": "single_story"
+   },
+   {
+    "channel": "切り抜いてなんぼ雷獣【雷獣切り抜き】",
+    "title": "【大惨事】今井、おし〇こが顔面にかかってしまう【雷獣切り抜き】",
+    "views": 1100,
+    "minutes": 3.4,
+    "lift": 0.06,
+    "format": "single_story"
+   },
+   {
+    "channel": "雷獣による圧政 切り抜き",
+    "title": "【熱量】雷獣の「鋼の錬金術師」語りが止まらない集【雷獣切り抜き】",
+    "views": 1300,
+    "minutes": 11.6,
+    "lift": 0.06,
+    "format": "themed_compilation"
+   },
+   {
+    "channel": "雷獣切り抜き侍",
+    "title": "【爆笑】かべが出会った大阪のおばちゃん【雷獣切り抜き】",
+    "views": 277,
+    "minutes": 3.3,
+    "lift": 0.06,
+    "format": "single_story"
+   },
+   {
+    "channel": "雷獣たちのいるところ【公認切り抜き】",
+    "title": "雷獣ポーズがダサすぎると異を唱える永遠【ベテランち/かべ/今井/切り抜き】",
+    "views": 742,
+    "minutes": 2.7,
+    "lift": 0.07,
+    "format": "single_story"
+   },
+   {
+    "channel": "切り抜いてなんぼ雷獣【雷獣切り抜き】",
+    "title": "ナツミートの奇行＆爆笑名言集まとめ【雷獣切り抜き】",
+    "views": 1500,
+    "minutes": 12.2,
+    "lift": 0.07,
+    "format": "themed_compilation"
+   },
+   {
+    "channel": "イナズマテン【雷獣切り抜き】",
+    "title": "【灘校】受けたら受かる東大理三【雷獣切り抜き】",
+    "views": 622,
+    "minutes": 9.1,
+    "lift": 0.08,
+    "format": "single_story"
+   },
+   {
+    "channel": "イナズマテン【雷獣切り抜き】",
+    "title": "【5留】東大医学部ベテランちがアンチを論破！？【雷獣】",
+    "views": 665,
+    "minutes": 3.0,
+    "lift": 0.08,
+    "format": "single_story"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "歌うナツミート集【雷獣切り抜き】",
+    "views": 4300,
+    "minutes": 2.5,
+    "lift": 0.08,
+    "format": "themed_compilation"
+   },
+   {
+    "channel": "【公認】雷獣切り抜きch",
+    "title": "【ベテランち】浮気がバレたくない塾講視聴者の彼女が実は○○！？　#ベテランち #切り抜き",
+    "views": 750,
+    "minutes": 17.0,
+    "lift": 0.09,
+    "format": "single_story"
+   },
+   {
+    "channel": "雷獣の小部屋",
+    "title": "【かべ】今井からのイタズラ電話に対してやり返した話【ベテランち　雷獣　永遠】",
+    "views": 4100,
+    "minutes": 2.6,
+    "lift": 0.09,
+    "format": "single_story"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "令和ロマンのマネージャー駒井とTHE SECONDの感想を語る【雷獣切り抜き】",
+    "views": 4700,
+    "minutes": 6.9,
+    "lift": 0.09,
+    "format": "single_story"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【IOK】かべは一橋大学から嫌われてる？【雷獣切り抜き】",
+    "views": 4800,
+    "minutes": 7.1,
+    "lift": 0.09,
+    "format": "single_story"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "【大便ブラウン】FRUITS ZIPPER/CUTIE STREETに入りたいベテランち集【雷獣切り抜き】",
+    "views": 4900,
+    "minutes": 2.8,
+    "lift": 0.1,
+    "format": "themed_compilation"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "元編集スタッフ山崎、ダウ90000蓮見に嫌われる！？【雷獣切り抜き】",
+    "views": 5300,
+    "minutes": 2.7,
+    "lift": 0.1,
+    "format": "single_story"
+   },
+   {
+    "channel": "イナズマテン【雷獣切り抜き】",
+    "title": "【雷獣】東大に二度落ちた漢、永遠の熱唱集",
+    "views": 821,
+    "minutes": 4.0,
+    "lift": 0.1,
+    "format": "themed_compilation"
+   },
+   {
+    "channel": "雷獣切り抜き侍",
+    "title": "【伏線】笑える怪談【雷獣切り抜き】",
+    "views": 459,
+    "minutes": 7.0,
+    "lift": 0.1,
+    "format": "single_story"
+   },
+   {
+    "channel": "雷獣による圧政 切り抜き",
+    "title": "【完コピ】ベテランちがスカイピースの「美味しいヤミー感謝感謝」を使いこなす集【雷獣切り抜き】",
+    "views": 2300,
+    "minutes": 8.8,
+    "lift": 0.1,
+    "format": "themed_compilation"
+   },
+   {
+    "channel": "雷獣相関図【雷獣切り抜き】",
+    "title": "「1人だけ賢いやつがいて」少数決の必勝法を見破ったXの動き【ライアーゲーム】図で解説【雷獣切り抜き】",
+    "views": 11000,
+    "minutes": 31.9,
+    "lift": 0.1,
+    "format": "explainer"
+   },
+   {
+    "channel": "グミザワガムト",
+    "title": "ダウ90000中島に心揺らぐベテランち【雷獣切り抜き】",
+    "views": 5600,
+    "minutes": 3.9,
+    "lift": 0.11,
+    "format": "single_story"
+   }
+  ]
+ },
+ "benchmark": {
+  "n_videos": 3052,
+  "duration": {
+   "<1m": {
+    "n": 64,
+    "median_lift": 0.38,
+    "hit_rate": 0.109,
+    "flop_rate": 0.547
+   },
+   "1-3m": {
+    "n": 264,
+    "median_lift": 0.69,
+    "hit_rate": 0.167,
+    "flop_rate": 0.413
+   },
+   "3-8m": {
+    "n": 150,
+    "median_lift": 0.64,
+    "hit_rate": 0.053,
+    "flop_rate": 0.407
+   },
+   "8-12m": {
+    "n": 365,
+    "median_lift": 0.8,
+    "hit_rate": 0.173,
+    "flop_rate": 0.337
+   },
+   "12-20m": {
+    "n": 1033,
+    "median_lift": 1.07,
+    "hit_rate": 0.273,
+    "flop_rate": 0.211
+   },
+   "20-40m": {
+    "n": 571,
+    "median_lift": 1.15,
+    "hit_rate": 0.263,
+    "flop_rate": 0.145
+   },
+   "40m+": {
+    "n": 605,
+    "median_lift": 1.03,
+    "hit_rate": 0.134,
+    "flop_rate": 0.074
+   }
+  },
+  "title_features": {
+   "compilation_shu": {
+    "n": 11,
+    "median_lift": 2.51,
+    "hit_rate": 0.727,
+    "flop_rate": 0.091,
+    "median_lift_without": 1.0,
+    "advantage": 2.51
+   },
+   "matome_digest": {
+    "n": 849,
+    "median_lift": 1.08,
+    "hit_rate": 0.163,
+    "flop_rate": 0.061,
+    "median_lift_without": 0.93,
+    "advantage": 1.16
+   },
+   "superlative_genius": {
+    "n": 391,
+    "median_lift": 1.05,
+    "hit_rate": 0.266,
+    "flop_rate": 0.258,
+    "median_lift_without": 1.0,
+    "advantage": 1.05
+   },
+   "edgy_word": {
+    "n": 124,
+    "median_lift": 1.02,
+    "hit_rate": 0.298,
+    "flop_rate": 0.306,
+    "median_lift_without": 1.0,
+    "advantage": 1.02
+   },
+   "concrete_number": {
+    "n": 397,
+    "median_lift": 1.01,
+    "hit_rate": 0.204,
+    "flop_rate": 0.194,
+    "median_lift_without": 1.0,
+    "advantage": 1.01
+   },
+   "hand_drawn": {
+    "n": 254,
+    "median_lift": 1.0,
+    "hit_rate": 0.24,
+    "flop_rate": 0.28,
+    "median_lift_without": 1.0,
+    "advantage": 1.0
+   },
+   "leading_hook_bracket": {
+    "n": 1190,
+    "median_lift": 0.97,
+    "hit_rate": 0.238,
+    "flop_rate": 0.266,
+    "median_lift_without": 1.0,
+    "advantage": 0.97
+   },
+   "www_laugh": {
+    "n": 162,
+    "median_lift": 0.93,
+    "hit_rate": 0.117,
+    "flop_rate": 0.216,
+    "median_lift_without": 1.0,
+    "advantage": 0.93
+   },
+   "quote_in_title": {
+    "n": 1048,
+    "median_lift": 0.9,
+    "hit_rate": 0.174,
+    "flop_rate": 0.184,
+    "median_lift_without": 1.05,
+    "advantage": 0.86
+   },
+   "explainer": {
+    "n": 126,
+    "median_lift": 0.86,
+    "hit_rate": 0.254,
+    "flop_rate": 0.341,
+    "median_lift_without": 1.0,
+    "advantage": 0.86
+   },
+   "question": {
+    "n": 226,
+    "median_lift": 0.85,
+    "hit_rate": 0.217,
+    "flop_rate": 0.341,
+    "median_lift_without": 1.0,
+    "advantage": 0.85
+   },
+   "series_part": {
+    "n": 20,
+    "median_lift": 0.82,
+    "hit_rate": 0.05,
+    "flop_rate": 0.3,
+    "median_lift_without": 1.0,
+    "advantage": 0.82
+   },
+   "story_verb_ending": {
+    "n": 39,
+    "median_lift": 0.75,
+    "hit_rate": 0.077,
+    "flop_rate": 0.333,
+    "median_lift_without": 1.0,
+    "advantage": 0.75
+   }
+  },
+  "formats": {
+   "themed_compilation": {
+    "n": 459,
+    "median_lift": 1.13,
+    "hit_rate": 0.214,
+    "flop_rate": 0.094
+   },
+   "hand_drawn": {
+    "n": 254,
+    "median_lift": 1.0,
+    "hit_rate": 0.24,
+    "flop_rate": 0.28
+   },
+   "digest": {
+    "n": 386,
+    "median_lift": 1.0,
+    "hit_rate": 0.091,
+    "flop_rate": 0.026
+   },
+   "single_story": {
+    "n": 1895,
+    "median_lift": 0.93,
+    "hit_rate": 0.225,
+    "flop_rate": 0.278
+   },
+   "explainer": {
+    "n": 58,
+    "median_lift": 0.79,
+    "hit_rate": 0.259,
+    "flop_rate": 0.397
+   }
+  },
+  "title_length": {
+   "<=15": {
+    "n": 83,
+    "median_lift": 1.07,
+    "hit_rate": 0.313,
+    "flop_rate": 0.289
+   },
+   "16-25": {
+    "n": 267,
+    "median_lift": 0.87,
+    "hit_rate": 0.18,
+    "flop_rate": 0.318
+   },
+   "26-40": {
+    "n": 1002,
+    "median_lift": 0.95,
+    "hit_rate": 0.174,
+    "flop_rate": 0.235
+   },
+   "41+": {
+    "n": 1700,
+    "median_lift": 1.04,
+    "hit_rate": 0.228,
+    "flop_rate": 0.194
+   }
+  }
+ }
+}

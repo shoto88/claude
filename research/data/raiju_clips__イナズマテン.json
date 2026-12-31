@@ -1,0 +1,972 @@
+{
+ "ref": "UCPglCeGUMT0wX6CJ4Qn1cAQ",
+ "collected_at": 1798712071,
+ "videos": [
+  {
+   "id": "GUNuXNvRdxY",
+   "title": "しがない数学徒医学部再受験の道【前半戦】",
+   "duration": 694,
+   "view_count": 29000,
+   "timestamp": 1793404800
+  },
+  {
+   "id": "iClztW50hmo",
+   "title": "【男飯】男子校、灘卒達が作る料理集【雷獣切り抜き】",
+   "duration": 2155,
+   "view_count": 1000,
+   "timestamp": 1790726400
+  },
+  {
+   "id": "uPENBsR0vaU",
+   "title": "【受験生必見】灘生が愛用した参考書集",
+   "duration": 1446,
+   "view_count": 182000,
+   "timestamp": 1788134400
+  },
+  {
+   "id": "szdeED94zWw",
+   "title": "【オタク】鉄道大好き駒井シリーズ【雷獣切り抜き】",
+   "duration": 529,
+   "view_count": 8100,
+   "timestamp": 1780185600
+  },
+  {
+   "id": "PvmkOobwc44",
+   "title": "【超エリート】元官僚がラブレターをガチ添削【雷獣切り抜き】",
+   "duration": 824,
+   "view_count": 44000,
+   "timestamp": 1780185600
+  },
+  {
+   "id": "6Nl4V44yH-Q",
+   "title": "【灘卒】現役東大合格の暗算力がレベチすぎる【雷獣切り抜き】",
+   "duration": 181,
+   "view_count": 7200,
+   "timestamp": 1777507200
+  },
+  {
+   "id": "O9SHlGhon3E",
+   "title": "教育チャンネルとは思えない発言集",
+   "duration": 670,
+   "view_count": 22000,
+   "timestamp": 1774915200
+  },
+  {
+   "id": "O95gOj_D4uY",
+   "title": "【祝合格】ベテランちCBTシリーズ総集編【雷獣切り抜き】",
+   "duration": 2216,
+   "view_count": 13000,
+   "timestamp": 1774915200
+  },
+  {
+   "id": "GSQaE9sNw3A",
+   "title": "【ｷﾋﾞｼｲ】雷獣、真空ジェシカ・川北集【カナメストーン、大鶴肥満】",
+   "duration": 208,
+   "view_count": 983,
+   "timestamp": 1772236800
+  },
+  {
+   "id": "dEb0V-qe-mI",
+   "title": "東大入試当日企画集【雷獣切り抜き】",
+   "duration": 2039,
+   "view_count": 1300,
+   "timestamp": 1772236800
+  },
+  {
+   "id": "Lk9ZIknzD9c",
+   "title": "【高学歴】難関大合格者、共通テスト後の二次試験対策まとめ",
+   "duration": 796,
+   "view_count": 20000,
+   "timestamp": 1769817600
+  },
+  {
+   "id": "foIzGPn46aw",
+   "title": "【東大受験】駿台の四天王、授業切りのイッシキ【雷獣切り抜き】",
+   "duration": 175,
+   "view_count": 14000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "AoHmsyyw2pw",
+   "title": "【東大理三】ベテランちのイラスト集【雷獣切り抜き】",
+   "duration": 193,
+   "view_count": 2000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "Z9RLApCxAZY",
+   "title": "【神童】灘校の天才、加藤清五郎まとめ【雷獣切り抜き】",
+   "duration": 1836,
+   "view_count": 242000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "sqj7fc6W-K4",
+   "title": "【泥酔】体力お化けなのに酒が弱すぎる永遠【雷獣切り抜き】",
+   "duration": 183,
+   "view_count": 24000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "sjaOwAxwPnU",
+   "title": "【持論あり】東大医学部ベテランち、ヤニシーン【雷獣切り抜き】",
+   "duration": 1151,
+   "view_count": 85000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "V3CSe0AT6ss",
+   "title": "【歌唱あり】即興のボケがおもしろすぎるww【雷獣切り抜き】",
+   "duration": 175,
+   "view_count": 4600,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "5cwNFiluC3A",
+   "title": "【中学受験】時間を計るだけなのにカリスマすぎるとくのさん　",
+   "duration": 298,
+   "view_count": 13000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "trTRFCk9Y5M",
+   "title": "【雷獣】ど〜〜しても演者になりたい駒井まとめ【令和ロマン】",
+   "duration": 231,
+   "view_count": 3800,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "ModRkliBeZY",
+   "title": "雷獣新メンバー加入集【令和ロマン、積分サークル、いきものがかり】",
+   "duration": 885,
+   "view_count": 1600,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "zlJdaO6GlpU",
+   "title": "【鬼才】灘→東大理三ベテランの模試結果集【雷獣切り抜き】",
+   "duration": 675,
+   "view_count": 178000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "SSolnpPtUoo",
+   "title": "【神童の共通点】中学受験泣きエピソード集【雷獣切り抜き】",
+   "duration": 791,
+   "view_count": 1600,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "56EXV7kDxlc",
+   "title": "【炎上！?】雷獣ソフトテニスいじりまとめ",
+   "duration": 829,
+   "view_count": 15000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "8lnYKQHHmNo",
+   "title": "【5留】東大医学部ベテランちがアンチを論破！？【雷獣】",
+   "duration": 179,
+   "view_count": 665,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "T8s37x6WeoI",
+   "title": "【東大理三】ベテランちの大食いイキリシーンまとめ【雷獣切り抜き】",
+   "duration": 387,
+   "view_count": 30000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "YGFJChbEp7E",
+   "title": "【雷獣】東大に二度落ちた漢、永遠の熱唱集",
+   "duration": 240,
+   "view_count": 821,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "viSXT2rl8XA",
+   "title": "【雷獣】細かすぎるスポーツネタまとめ3：菊池安則、澤村拓一、パクチソン、エディメルクス、ファーガソンetc.",
+   "duration": 657,
+   "view_count": 4200,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "RxgDmjAHwBc",
+   "title": "【天才】日本一の進学校、灘高校の共通テスト得点集【雷獣】",
+   "duration": 915,
+   "view_count": 476000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "_kiiC7dvF1w",
+   "title": "【親友】ベテランちはなぜ雷獣かべを「かべす」と呼ぶのか【雷獣 ベテランち かべ】",
+   "duration": 57,
+   "view_count": 45000,
+   "timestamp": 1767139200
+  },
+  {
+   "id": "JNVRpo41QqY",
+   "title": "【音侍切り抜き】ベテランち、いだチャンネルを大絶賛【雷獣】",
+   "duration": 237,
+   "view_count": 3900,
+   "timestamp": 1735603200
+  },
+  {
+   "id": "lchH8T2wh0M",
+   "title": "【栄養抜群】最強医学生の朝食「ゲロ」シーンまとめ",
+   "duration": 384,
+   "view_count": 1300,
+   "timestamp": 1735603200
+  },
+  {
+   "id": "JaCtpP3W-Oc",
+   "title": "【雷獣】細かすぎるスポーツネタまとめ2",
+   "duration": 1681,
+   "view_count": 7700,
+   "timestamp": 1735603200
+  },
+  {
+   "id": "Q_Bq6j2QaGg",
+   "title": "【入試当日】東大入試に遅刻した受験生は走るのか⁉︎【雷獣】",
+   "duration": 161,
+   "view_count": 151,
+   "timestamp": 1735603200
+  },
+  {
+   "id": "HIAFdhw2z30",
+   "title": "【共テ首席】2浪東大理Ⅲ志望の清風南海のスター現れる【天才】",
+   "duration": 250,
+   "view_count": 2400,
+   "timestamp": 1735603200
+  },
+  {
+   "id": "DF4fplGnQsU",
+   "title": "【雷獣】細かすぎるスポーツネタまとめ",
+   "duration": 1058,
+   "view_count": 10000,
+   "timestamp": 1735603200
+  },
+  {
+   "id": "S99o3keb7-I",
+   "title": "【灘校】受けたら受かる東大理三【雷獣切り抜き】",
+   "duration": 544,
+   "view_count": 622,
+   "timestamp": 1735603200
+  }
+ ],
+ "shorts": [
+  {
+   "id": "mdzgrQuB9pc",
+   "title": "高学歴にしかわからない？ #雷獣 #フリップネタ #お笑い #日本史 #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "EFH78fFyrBw",
+   "title": "天才の頂点、灘校 #雷獣 #かべ #中学受験 #算数 #高学歴 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "wwLrZURhZxU",
+   "title": "高学歴のオタサーの姫 #雷獣 #ベテランち #かべ #京大医学部 # #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "lfL7iPilLMw",
+   "title": "高学歴の陰キャあるある #雷獣 #ベテランち #かべ #しがない数学徒 #川上拓朗 #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "YlZD4CxpxTI",
+   "title": "灘卒が医学部再受験 #雷獣 #しがない数学徒 #ベテランち #灘校 #私立医学部",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "cSMFh6CzIC8",
+   "title": "理系の本当の天才 #雷獣 #ベテランち #かべ #今井チャンネル #東大生 #大学受験 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "gE_UmJHAy6Q",
+   "title": "カンニングするガチ高学歴 #雷獣 # #ベテランち #しがない数学徒 #アイデア官僚 #かべ #喋ってなんぼ駒井 #中学受験 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "7b5Fe7nPFb4",
+   "title": "東大受験の守り神 #雷獣 #東京大学 #東大医学部 #大学受験 #灘校 # #ベテランち #かべ #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "FTwDJdcE_II",
+   "title": "高学歴達の遊び #雷獣 #お笑い #大喜利 #ベテランち #かべ #しがない数学徒 #メラニーと僕 #英語 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "Vr2ScErV9kA",
+   "title": "東京大学理科一類の合格点数 #雷獣 #大学受験 #東大生 #東大医学部 #ベテランち #かべ #アイデア官僚 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "OZOULvo6lDc",
+   "title": "VTuberの裏側がやばすぎる #雷獣 #vtuber #キルシュトルテ #ベテランち #暴露 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "fTZJ4-AZzE4",
+   "title": "日本一の頭脳 #雷獣 #灘校 #中学入試 #中学受験 #算数 #天才 #ベテランち #かべ #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "6w-sczd-D2Q",
+   "title": "灘卒4浪の現在地 #雷獣 #灘校 #浪人 #都立大学 #ナツミート #ベテランち #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "af3iBnCFhEc",
+   "title": "高学歴より本気の大学あるある #雷獣 #ベテランち #あるある #留年 #切り抜き動画 #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "aZ2hE_PR6c4",
+   "title": "現役東大合格 #雷獣 #東大生 #受験 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "LlLmtcWhCUg",
+   "title": "目指せQuizKnock #雷獣 #喋ってなんぼ駒井 #quizknock #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "D2ahqnAlx2c",
+   "title": "天才　#雷獣 #ベテランち #アイデア官僚 #かべ #東大王 #高学歴 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "qi47kXKp7U8",
+   "title": "過酷な官僚のリアル　#雷獣 #ベテランち #アイデア官僚 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "1QgQCMnWeAk",
+   "title": "東京医科歯科大学医学部医学科　#雷獣 #ベテランち #かべ #しがない数学徒 #ナツミート #大学受験 #高学歴 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "AUmTwO65MAI",
+   "title": "天才による分かりやすぎる授業　#雷獣 #ベテランち #かべ #綾瀬ちい #高校数学 #ベクトル #東大 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "SkZlmTh-QE4",
+   "title": "ノー勉一橋大学合格　#雷獣 #かべ #ベテランち #灘校 #大学受験 #高校数学",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "0WimjC4L-AI",
+   "title": "大鶴肥満の過去 #雷獣 #ベテランち #かべ #大鶴肥満 #ママタルト #m1グランプリ #お笑い芸人 #教育 #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "_Yk8cLdOB7k",
+   "title": "日本一厳しい環境、防衛大　#雷獣 #ベテランち #かべ #アイデア官僚 #防衛大学校 #自衛隊 #令和の虎 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "-hfgTme4ywE",
+   "title": "実家太すぎてすき家は○○ #雷獣  #ベテランち #かべ #喋ってなんぼ駒井 #たむらかえ #灘校 #切り抜き 切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "K12GTnX0TIc",
+   "title": "灘1位が慶應医学部を語る　#雷獣 #ベテランち #かべ #大学受験 #医学部 #慶應 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "9x14WhPh0oE",
+   "title": "ラランド・ニシダの嘘を暴く　#雷獣 #ベテランち #かべ #ラランド #ニシダ #お笑い #大学受験 #早稲田 #上智大学 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "4sRUF_dCasc",
+   "title": "東大受験生面白すぎる　#雷獣 #かべ #喋ってなんぼ駒井 #アイデア官僚 #東大 #受験 #数学 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "NxLrrkFtkLo",
+   "title": "東大医学部をやめさせられる貴重シーン　#雷獣 #ベテランち #東大医学部 #かべ #アイデア官僚 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "D3FfZE3ma2s",
+   "title": "アニメオタクが自衛隊に？　#雷獣 #ベテランち #自衛隊 #防衛大学校 #オタク #かべ #アイデア官僚 #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "NhG3edriqcU",
+   "title": "東大医学部による勉強のコツ　#雷獣 #ベテランち #東大医学部 #暗記 #勉強法 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "9YBf8CX1Gfk",
+   "title": "【雷獣】学歴厨の育て方 #ベテランち #かべ #子育て #育児 #東大 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "JDAgcDoSGuY",
+   "title": "灘卒ノー勉共テ満点チャレンジ #雷獣 #ベテランち #共通テスト #大学受験 #東大 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "0EaJoDPs4gE",
+   "title": "【元QuizKnock】こうちゃんっておもしろい？ #雷獣 #ベテランち #かべ #こうちゃん #quizknock #伊沢拓司 #灘校 #東大 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "oZQ8CHTCYjg",
+   "title": "この後、5留しました #雷獣 #ベテランち #医学部 #東大 #東大医学部 #なでしこジャパン #灘校 #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "fBA8iwI8V9M",
+   "title": "【東大受験】受験生を当日にガチで論破してみた【雷獣切り抜き】　#雷獣 #ベテランち #かべ #東大 #受験 #大学受験 #東京大学 #灘校 #論破",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "YeAKYnWyHiw",
+   "title": "【京大医学部】熱血な家庭教師　#雷獣 #ベテランち #家庭教師 #中学受験 #算数 #灘中算数 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "ZC1AlsgWSuM",
+   "title": "【東大受験】ギャル浪人生登場　#雷獣 #ベテランち #かべ #東大 #大学受験 #浪人生 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "uT2sbBGANRY",
+   "title": "【鉄緑会】天才講師のお話　#雷獣 #ベテランち #かべ #大学受験 #鉄緑会 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "e9LO0pk08FM",
+   "title": "【糧塾】真っ直ぐすぎる東大受験生【雷獣切り抜き】　#雷獣 #ベテランち #かべ #糧塾 #東大 #大学受験 #受験 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "4IOWeF2nU-E",
+   "title": "【政治】思想強めのペット🐕　#雷獣 #お笑い #ベテランち #かべ #政治 #石丸伸二 #灘校 #ペット #癒し動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "4PKDujqIu4k",
+   "title": "【浪人】駿台の先生がヤバすぎる【雷獣切り抜き】　#雷獣 #ベテランち #かべ #たむらかえ #大学受験 #東大 #駿台 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "XIyouHOKXXU",
+   "title": "数学が苦手すぎる東大受験生　#雷獣 #ベテランち #かべ #東大 #大学受験 #受験 #糧塾 #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "ToRNOLD1h50",
+   "title": "【放送事故】ベテランち、永遠に大激怒　#雷獣 #ベテランち #かべ #永遠 #100万円 #クイズ #灘校 #お笑い #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "GnE-SlgUy34",
+   "title": "【令和ロマン】駒井の癖が強すぎるww #雷獣 #ベテランち #かべ #喋ってなんぼ駒井 #令和ロマン #高比良くるま #m1グランプリ #お笑い #灘校 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "NKuuPgWYc-E",
+   "title": "【英才教育】灘中合格、厳しすぎる小学校　#雷獣 #ベテランち #かべ #ナツミート #灘校 #灘中合格 #中学受験 #小学校 #英才教育 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "pXCkXDUXkxU",
+   "title": "【受験生必見】定期テストは意味ない？　#雷獣 #ベテランち #かべ #永遠 #大学受験 #受験 #勉強法 #灘校 #東大 #医学部 #定期テスト #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "SI1clD7jN7A",
+   "title": "【しがない数学徒】岡山はヤンキーだらけ？　#雷獣 #ベテランち #かべ #しがない数学徒 #灘校 #灘中合格 #岡山県 #ヤンキー #お笑い #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "B03wkAMmxGU",
+   "title": "【雷獣かべ】無職の貯金がやばい... #雷獣 #ベテランち #かべ #退職 #無職 #貯金 #高学歴 #灘校 #一橋大学 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "2jzNru7p5GM",
+   "title": "【東大理3】ベテランちADHD発動シーン #雷獣 #ベテランち #かべ #adhd #東大 #東大理三 #灘校 #灘",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "9cvu4ANjA4Y",
+   "title": "【雷獣】灘高校の天才兄弟 #雷獣 #ベテランち #灘校 #東大 #東大理三 #天才 #高学歴 #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "AB8_7UlR0NM",
+   "title": "受けたら受かる東京大学　#雷獣 #大学受験 #東大 #東大理三 #医学部 #一橋大学 #ベテランち #かべ #永遠　#灘校 #灘",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "wp2Y8FWzIak",
+   "title": "【雷獣】かべの天才的ツッコミ　#雷獣 #かべ #ベテランち #永遠 #お笑い #ツッコミ #灘校 #灘 #高学歴 #天才",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "E01z3Q23ZRw",
+   "title": "灘校あるある【雷獣切り抜き】　#雷獣 #お笑い #あるある #灘校 #灘 #ベテランち #かべ #永遠 #政治 #選挙 #切り抜き動画 #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "pO9eMi5NGoE",
+   "title": "【雷獣】ビリビリ　#雷獣 #永遠 #ベテランち #灘 #灘校 #雷",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "RY5P8V2ZTt4",
+   "title": "【バチバチ天才】雷獣かべ個人チャンネル開設　#かべ #ベテランち #灘 #雷獣 #わかってtv #ふーみん #びーやま #天才 #高学歴 #灘校 #切り抜き動画 #一橋大学 #個人チャンネル",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "zKhlM3DZzrU",
+   "title": "川上拓朗、林修に気に入られる　#雷獣 #クイズノック #quizknock #かべ #ベテランち #あるある #灘 #灘校 #切り抜き動画 #東大　#東進",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "3gaD3LJ_nHE",
+   "title": "天才、初めての挫折　#雷獣 #かべ #ベテランち #永遠 #灘 #灘校 #灘中 #日能研 #天才 #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "Eks_fna6AME",
+   "title": "#わかってtv #高田ふーみん #ふーみん #wakattetv #野球部 #阪神タイガース #近本光司 #淡路島 #学歴厨 #かべ #ベテランち #雷獣 #お笑い #灘 #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "uoe5GQc6LNo",
+   "title": "人間失格　#一橋大学 #失敗 #しくじり先生 #雷獣 #かべ #ベテランち #ボルケーノ #灘 #灘校 #高学歴 #お笑い #切り抜き動画",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "ahYcoEg-h-k",
+   "title": "灘高校の保護者面談 #雷獣 #かべ #ベテランち #雷獣永遠 #受験 #大学受験 #一橋大学 #灘 #灘校 #高学歴 #落ちこぼれ",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "2G7aPqhdjoI",
+   "title": "灘卒高学歴の重い言葉　#雷獣 #ベテランち #雷獣永遠 #かべ #人生 #しくじり先生 #教訓 #名言 #灘 #灘校 #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "Y50VXM4VfUA",
+   "title": "【天才】小学生の天才的な作文　#雷獣 #ベテランち #かべ #雷獣永遠 #morgen #モルゲン #作文 #読書感想文 #灘 #灘中 #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "WtKuqmgbcrs",
+   "title": "【高学歴ニート】お笑いサークルに入るな　#雷獣 #ベテランち #かべ #無職 #ニート #退職 #お笑い #灘 #灘校 #一橋大学",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "nwjgR8b1iVQ",
+   "title": "【高学歴】賢くて面白い奴〜　#雷獣 #お笑い #ベテランち #かべ #雷獣永遠 #ヨビノリ #大喜利 #高学歴 #東大 #灘 #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "Lp04tBwAxU0",
+   "title": "今まで会ったことがある大物有名人は？　#雷獣 #ベテランち #かべ 雷獣永遠 #有名人 #灘 #灘校 #サッカー日本代表",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "MYaRJIMjQ3A",
+   "title": "灘卒雷獣、新メンバー採用！？　#雷獣 #お笑い #ベテランち #かべ #雷獣永遠 #ボルケーノ #山下 #ゴルフ #一橋大学 #灘 #灘校",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "PbnnlB2h_hU",
+   "title": "笑うの結構知性いるからね　#雷獣 #お笑い #ベテランち #かべ #灘 #雷獣永遠 #ヨビノリ #高学歴 #東大",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "5zu8eoLf0Zo",
+   "title": "家庭教師するのやめな〜　#雷獣 #ベテランち #かべ #家庭教師 #高学歴 #バイト　#大学生 #灘 #あるある #東大 #社会人",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "ULUOMINki_g",
+   "title": "東大医学部頭悪い　#雷獣 #ベテランち #お笑い #かべ #灘 #終わった人 #高学歴 #東大医学部 #東大 #東京大学",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "Pte7F7bcjls",
+   "title": "元クイズノック川上、灘との出会い　#雷獣 #ベテランち #かべ #雷獣永遠 #川上拓朗 #quizknock #灘",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "6RBgNVNqJb8",
+   "title": "親は国会議員　#雷獣 #ベテランち #かべ #ナツミート #国会議員 #浪人生 #大学受験 #受験 #東大",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "D9P6QETOXd0",
+   "title": "関東人はノリ悪い？　#雷獣 #ベテランち #お笑い #かべ #灘 #あるある #高学歴 #切り抜き動画 #東大 #一橋大学 #関西弁",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "kLBmbohDl3Q",
+   "title": "【二浪理科大】灘中入試エピソードがおもしろすぎたw #雷獣 #灘 #灘中 #ベテランち #雷獣永遠",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "1sbphBGgUFc",
+   "title": "結局この後、インタビューせずに帰ってます。　#東大 #ベテランち #受験 #大学受験 #雷獣 #雷獣永遠 #糧塾",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "xpnaWMmA6m8",
+   "title": "【受験当日】東大志望の三浪筑駒　#雷獣 #東大 #東京大学 #大学受験 #受験 #浪人生 #ベテランち #かべ #雷獣永遠 #灘校生 #灘高校 #灘 #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "_Q7MV-p32aY",
+   "title": "不謹慎、下ネタ炎上しません　#雷獣 #炎上 #広瀬すず #照明 #雷獣永遠 #ベテランち #ナツミート #かべ #灘校生 #灘 #高学歴 #東大",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "YfhQG_XkUn0",
+   "title": "【高学歴無職】一橋卒エリートが退職しニートに　#雷獣 #ベテランち #かべ #アイデア官僚 #灘 #灘高校 #一橋大学 #会社員 #ニート #無職",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "d-xje9jIhSo",
+   "title": "灘校あるある、早く言いたい　#あるある #東大 #切り抜き #天才 #医学部 #雷獣 #かべ #ベテランち #雷獣永遠 #灘校生 #灘高校 #灘",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "3aEcA2_zWdQ",
+   "title": "【お笑い】人生で一番ウケたボケは？　#雷獣 #お笑い #大喜利 #ボケ #漫才 #m1グランプリ #かべ #ベテランち #雷獣永遠 #灘 #灘校生 #灘高校 #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "HEKNdKSl2wU",
+   "title": "勉強しすぎてポケモン1匹も知らん奴　#雷獣 #ベテランち #かべ #今井チャンネル #ポケモン #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "2Sb_Omq-19I",
+   "title": "【発想の天才】灘卒がメエ語を解読！！　#雷獣 #言語学 #天才 #高学歴 #ベテランち #今井チャンネル #かべ #灘高校 #灘 #灘校生",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "oNjvJH3zqmU",
+   "title": "【天才】灘卒医学部の算数マスター　#雷獣 #雷獣永遠 #算数 #相対性理論 #ヨビノリ #アインシュタイン #ベテランち #かべ #灘 #灘校生",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "Rp77_sKy5HM",
+   "title": "【鉄緑会】カリスマ講師の例えが面白すぎるww #鉄緑会 #数学 #大学受験 #受験 #予備校 #雷獣 #かべ #雷獣永遠 #ベテランち #灘高校 #灘 #灘校生",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "V75Kc47wtNs",
+   "title": "【高学歴】灘中トップ→京医が人生で最初に話した言葉とは【雷獣】　#雷獣 #京大 #京大医学部 #京都大学 #高学歴 #かべ #ベテランち #今井チャンネル #灘高校 #灘校生",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "88XWLHfK6qM",
+   "title": "【官僚】官僚に最も必要なのは学力ではない！？【雷獣】　#雷獣 #ベテランち #かべ #アイデア官僚 #灘校生 #高学歴 #官僚 #灘 #人生ゲーム",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "2vmLTvrkJJM",
+   "title": "【官僚ブチギレ】灘卒のエリートが犯罪？　#かべ #ベテランち #雷獣永遠 #雷獣 #灘校 #犯罪 #美容 #整形 #官僚 #アイデア官僚",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "UrB7v9YaAVM",
+   "title": "【高田ふーみん】学生時代の恋愛がキモすぎた【雷獣、wakatte.TV】 #雷獣 #わかってtv #wakattetv #ベテランち #かべ #高田ふーみん #ふーみん #高学歴 #学歴厨",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "xhEGfXyqveU",
+   "title": "【雷獣】千葉大医学部生のソフトテニス姿がダサすぎる　#雷獣 #ベテランち #永遠 #千葉大学 #医学部 #高学歴 #ソフトテニス #蛙化現象",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "-NDWATTdS8U",
+   "title": "40万の服をPayPayで払うww #雷獣 #ベテランち #雷獣永遠 #服 #マルジェラ #医学部 #糧塾",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "0TzZv3sWE2o",
+   "title": "【サイコパス】落ち込んだ友達にナチュラルにトドメを刺すww【雷獣】　#ベテランち #灘 #灘校生 #東大 #雷獣 #かべ #今井チャンネル #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "PWahuRBC1X4",
+   "title": "【ブチギレ】理3志望浪人生、予備校講師を怒らせる【雷獣】　#ベテランち #灘 #雷獣 #大学受験 #受験 #東大 #東京大学 #駿台 #浪人生 #予備校 #現代文 #かべ #永遠 #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "5ZkxRYYubD8",
+   "title": "【天才兄弟】双子を使って対照実験！？【雷獣】　#天才 #双子 #実験 #恋愛 #灘 #雷獣 #ベテランち #かべ #灘校 #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "PXV9_Ik7ucw",
+   "title": "【受験生必見】灘卒が教える受験必勝マインド【雷獣】　#大学受験 #受験 #受験生 #灘 #東大 #一橋大学 #灘 #雷獣 #ベテランち #かべ",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "mVGevFSipI4",
+   "title": "【天才】バチバチ天才、灘中入試を秒殺【雷獣】　#雷獣 #かべ #灘 #入試 #高学歴 #ベテランち",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "6QGBQ3cvqv8",
+   "title": "【令和ロマン】M1ネタ、最強の名字の渡邉は灘では通用しない？？ #ベテランち #お笑い #令和ロマン #くるま #m1グランプリ",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "tzijc932yeA",
+   "title": "【灘校】ベテランち、掃除の時間にふざけて先生ブチギレ【雷獣】　#雷獣 #ベテランち #灘 #東大 #説教 #掃除",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "50UnP2hNF0Q",
+   "title": "【鉄緑会】日本一の塾、鉄緑会は黒板のかわりに◯◯を使う‼︎【雷獣】　#雷獣 #東大 #京大 #鉄緑会 #ベテランち #かべ #永遠 #灘 #高学歴",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "m3i73LDeGIo",
+   "title": "【高学歴】灘卒慶應医学部生が精子を提供しまくる！？【雷獣】　#ベテランち #かべ #灘 #雷獣 #慶應 #医学部 #バイト",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "Xw_bqiVCrMM",
+   "title": "天才灘校生現れる【雷獣】",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "tLwE7lQCITo",
+   "title": "一橋卒エリートが無職に⁉︎ #一橋大学 #エリート #サラリーマン #大手企業 #無職 #ニート #雷獣 #かべ #ベテランち",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  },
+  {
+   "id": "GLifoO9IKyQ",
+   "title": "東大理3の模試 #東大生 #東大理三 #灘 #高学歴 #受験 #模試 #大学受験 #ベテランち #東京大学",
+   "duration": null,
+   "view_count": null,
+   "timestamp": null
+  }
+ ],
+ "channel": "イナズマテン【雷獣切り抜き】",
+ "channel_id": "UCPglCeGUMT0wX6CJ4Qn1cAQ",
+ "handle": "@イナズマテン",
+ "description": "灘卒YouTuber「雷獣」の公認切り抜きアカウントです。",
+ "group": "raiju_clips"
+}

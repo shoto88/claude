@@ -1,0 +1,40 @@
+# Channels surveyed for the "essence" analysis. Group names are free-form.
+# `source_*` groups are original creators (the supply of clip material);
+# other groups are clip channels whose packaging we learn from.
+
+source_raiju:
+  - "@user-raiju"
+  - "@user-raijusub"
+
+raiju_clips:
+  - "@gumizawa.gamuto"            # グミザワガムト (largest, themed compilations)
+  - "UCMM4tS5FN11B0QKdKyuSjoA"    # 雷獣たちのいるところ【公認切り抜き】
+  - "UCj4vw2O_1FynWvUggn1Mp3Q"    # 雷獣ノート【切り抜き】
+  - "UCqg4uot522BVRsc5laamR3w"    # 雷獣による圧政 切り抜き
+  - "@raiju_sokanzu"              # 雷獣相関図
+  - "@kirinuki_rai"               # らいさか (hand-drawn)
+  - "UCKYbJImygUu3pha3q70X-Lg"    # 雷獣切り抜き侍
+  - "UCZCNnymFX4pA6--0r1pbQ0g"    # 切り抜いてなんぼ雷獣
+  - "UCSmVTMLPvMumEoMTDCVv7vw"    # 雷獣ライジングcut
+  - "@raiju.kirinuki"             # 【公認】雷獣切り抜きch
+  - "UCBt1d33AmeRlbb-y18a3wwg"    # 雷獣永遠の復活を願うch
+  - "UCPglCeGUMT0wX6CJ4Qn1cAQ"    # イナズマテン
+  - "UCCEAwBGm7h_XjSGkVsDf-gw"    # 【公認】雷獣カットイン
+  - "@raijuunoooori"              # 雷獣の檻
+  - "@eeeamm"                     # 雷獣の小部屋
+
+benchmark_talk:
+  - "UCavkCvmXK2FfPOelQVKevUw"    # ひろゆき切り抜きちゃんねる
+  - "UCMcPUQ32zjHF_pkfn_24LkQ"    # ひろゆきのマインド
+  - "UCVkVl4K1SbgS6nzuB6uT85A"    # サイコパスおじさん【岡田斗司夫 切り抜き】
+  - "UC7fM_YHze001lypisrxxBRg"    # 令和の虎サクッとウォッチ
+
+benchmark_comedy_stream:
+  - "UCGz3BqY4vDqT8dTD7_VGbmg"    # 粗品切り抜き部屋【公認】
+  - "UCH-lygWpHodDff3iQurnWnQ"    # 加藤純一切り抜き集
+  - "UCZetZElUvdElPrcstRjl9DA"    # 加藤純一ロードショー
+
+benchmark_vtuber:
+  - "UCpauj0D8-X-8yzrF90sFHZQ"    # せん【ホロライブ切り抜き】
+  - "UC8mMANcQmh1wGKF0rjtmmSA"    # チキン南蛮 (にじさんじ)
+  - "UCKgYyJ-Mbe56fULnPi0yt2Q"    # うみにゃん【手描きホロライブ】
