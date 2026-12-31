@@ -59,15 +59,21 @@ def test_moment_runs_from_setup_to_the_end_of_the_laugh(source, playbook):
     assert "模試" in m.tags
 
 
-def test_off_topic_laughter_scores_below_core_topic_laughter(source, playbook):
+def test_off_topic_digression_is_penalised(source, playbook):
     utterances = talk([
         [("模試の偏差値が82でした。", 4.0), ("体温なら倒れてる。", 3.0), "LAUGH"],
-        [("昨日はカラオケに行きました。", 4.0), ("カラオケで何を歌ったの。", 3.0), "LAUGH"],
+        [("模試のあとカラオケに行きました。", 4.0), ("カラオケで何を歌ったの。", 3.0), "LAUGH"],
     ], start=5.0)
-    moments = detect_moments("v", 50.0, utterances, {}, source, playbook)
-    on_topic = next(m for m in moments if "模試" in m.text)
-    off_topic = [m for m in moments if "カラオケ" in m.text]
-    assert all(on_topic.score > m.score for m in off_topic)
+    neutral = source.model_copy(update={"off_topics": []})
+
+    def scores(src):
+        moments = detect_moments("v", 50.0, utterances, {}, src, playbook)
+        return {("カラオケ" in m.text): m.score for m in moments}
+
+    before, after = scores(neutral), scores(source)
+    assert after[True] < before[True] * 0.7, "the karaoke bit loses most of its score"
+    assert abs(after[False] - before[False]) < 0.05, "the on-topic bit is untouched"
+    assert after[False] > after[True]
 
 
 def test_replay_heatmap_and_comment_timestamps_raise_a_moment(source, playbook):
