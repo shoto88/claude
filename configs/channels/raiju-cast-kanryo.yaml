@@ -1,0 +1,77 @@
+id: raiju-cast-kanryo
+name: アイデア官僚だけ見たい【雷獣切り抜き】
+concept: アイデア官僚が主役の場面だけを追いかける
+source_ids:
+- raiju
+archetype: cast_focus
+formats:
+- themed_compilation
+- single_story
+- short
+themes:
+- id: best
+  title_core: アイデア官僚の名場面集
+  keywords: []
+  any_cast:
+  - アイデア官僚
+  require_laughter: false
+  min_moments: 6
+  description: ''
+- id: laugh
+  title_core: アイデア官僚で笑った場面集
+  keywords: []
+  any_cast:
+  - アイデア官僚
+  require_laughter: true
+  min_moments: 6
+  description: ''
+auto_themes: true
+focus_cast:
+- アイデア官僚
+long_target_minutes:
+- 12.0
+- 20.0
+short_target_seconds:
+- 25.0
+- 58.0
+style:
+  font: ReggaeOne-Regular
+  telop_color: '#FFF1C1'
+  telop_outline: '#000000'
+  accent_color: '#FFB400'
+  emphasis_color: '#B5179E'
+  thumb_layout: bottom_band
+  telop_size: 76
+  show_source_label: true
+schedule:
+  long_per_week: 3
+  shorts_per_week: 5
+  publish_hour_jst: 7
+  publish_days:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+youtube:
+  token_file: secrets/raiju-cast-kanryo.token.json
+  privacy: private
+  category_id: '24'
+  made_for_kids: false
+  monetized: false
+about: 'アイデア官僚が主役の場面だけを追いかける。
+
+
+  雷獣の非公式ファン切り抜きチャンネルです。
+
+  出典はすべての動画の概要欄に記載しています。
+
+  このチャンネルは収益化していません。（収益化する際は事前に雷獣へ連絡します）
+
+  権利者の方からのご連絡には速やかに対応します。'
+hashtags:
+- '#雷獣'
+- '#雷獣切り抜き'
+viewer_note: アイデア官僚の発言・エピソードを中心にまとめています。

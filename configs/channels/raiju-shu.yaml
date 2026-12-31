@@ -1,0 +1,107 @@
+id: raiju-shu
+name: 雷獣の〇〇集【切り抜き】
+concept: 雷獣の全アーカイブから、同じテーマの場面だけを集めた「〇〇集」シリーズ
+source_ids:
+- raiju
+archetype: theme_shu
+formats:
+- themed_compilation
+- short
+themes:
+- id: topic-0
+  title_core: 灘の話が強すぎる集
+  keywords:
+  - 灘
+  any_cast: []
+  require_laughter: false
+  min_moments: 6
+  description: ''
+- id: topic-1
+  title_core: 東大の話が強すぎる集
+  keywords:
+  - 東大
+  any_cast: []
+  require_laughter: false
+  min_moments: 6
+  description: ''
+- id: topic-2
+  title_core: 理三の話が強すぎる集
+  keywords:
+  - 理三
+  any_cast: []
+  require_laughter: false
+  min_moments: 6
+  description: ''
+- id: topic-3
+  title_core: 一橋の話が強すぎる集
+  keywords:
+  - 一橋
+  any_cast: []
+  require_laughter: false
+  min_moments: 6
+  description: ''
+- id: topic-4
+  title_core: 京大の話が強すぎる集
+  keywords:
+  - 京大
+  any_cast: []
+  require_laughter: false
+  min_moments: 6
+  description: ''
+- id: topic-5
+  title_core: 鉄緑の話が強すぎる集
+  keywords:
+  - 鉄緑
+  any_cast: []
+  require_laughter: false
+  min_moments: 6
+  description: ''
+auto_themes: true
+focus_cast: []
+long_target_minutes:
+- 12.0
+- 20.0
+short_target_seconds:
+- 25.0
+- 58.0
+style:
+  font: ZenKakuGothicNew-Black
+  telop_color: '#FFFFFF'
+  telop_outline: '#000000'
+  accent_color: '#FFE600'
+  emphasis_color: '#FF3B30'
+  thumb_layout: bottom_band
+  telop_size: 76
+  show_source_label: true
+schedule:
+  long_per_week: 3
+  shorts_per_week: 5
+  publish_hour_jst: 19
+  publish_days:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+youtube:
+  token_file: secrets/raiju-shu.token.json
+  privacy: private
+  category_id: '24'
+  made_for_kids: false
+  monetized: false
+about: '雷獣の全アーカイブから、同じテーマの場面だけを集めた「〇〇集」シリーズ。
+
+
+  雷獣の非公式ファン切り抜きチャンネルです。
+
+  出典はすべての動画の概要欄に記載しています。
+
+  このチャンネルは収益化していません。（収益化する際は事前に雷獣へ連絡します）
+
+  権利者の方からのご連絡には速やかに対応します。'
+hashtags:
+- '#雷獣'
+- '#雷獣切り抜き'
+viewer_note: テーマごとに、別々の回の場面を集めています。

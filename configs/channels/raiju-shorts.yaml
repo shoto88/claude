@@ -1,0 +1,58 @@
+id: raiju-shorts
+name: 1分で雷獣【切り抜き】
+concept: 縦型ショート専門。1本1ネタ、最初の2秒でオチの一言を見せる
+source_ids:
+- raiju
+archetype: shorts
+formats:
+- short
+themes: []
+auto_themes: true
+focus_cast: []
+long_target_minutes:
+- 12.0
+- 20.0
+short_target_seconds:
+- 25.0
+- 58.0
+style:
+  font: PottaOne-Regular
+  telop_color: '#FFFFFF'
+  telop_outline: '#000000'
+  accent_color: '#FFFFFF'
+  emphasis_color: '#E60033'
+  thumb_layout: top_label_bottom_punch
+  telop_size: 76
+  show_source_label: true
+schedule:
+  long_per_week: 0
+  shorts_per_week: 14
+  publish_hour_jst: 17
+  publish_days:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+youtube:
+  token_file: secrets/raiju-shorts.token.json
+  privacy: private
+  category_id: '24'
+  made_for_kids: false
+  monetized: false
+about: '縦型ショート専門。1本1ネタ、最初の2秒でオチの一言を見せる。
+
+
+  雷獣の非公式ファン切り抜きチャンネルです。
+
+  出典はすべての動画の概要欄に記載しています。
+
+  このチャンネルは収益化していません。（収益化する際は事前に雷獣へ連絡します）
+
+  権利者の方からのご連絡には速やかに対応します。'
+hashtags:
+- '#雷獣'
+- '#雷獣切り抜き'
+viewer_note: 1本1ネタのショートです。続きは元動画でどうぞ。
