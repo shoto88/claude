@@ -50,7 +50,7 @@ YouTube 側に API がないもの、判断が要るものだけが残る。
 |---|---|
 | 最初に 1 回 | Google Cloud で YouTube Data API v3 と YouTube Analytics API を有効にし、OAuth クライアント（デスクトップ アプリ）の JSON を `secrets/client_secret.json` に置く |
 | チャンネルごとに 1 回 | YouTube でチャンネルを作る（名前と概要は `configs/channels/<id>.yaml` にある）。電話番号認証。`kirinuki auth <id>` で認可 |
-| 元動画の取得 | データセンターの IP からは YouTube が匿名ダウンロードを拒否する。自宅回線で動かすか、`KIRINUKI_COOKIES=cookies.txt` を渡す |
+| 元動画の取得 | データセンターの IP からは YouTube が匿名ダウンロードを拒否する。自宅回線で動かすか、`KIRINUKI_COOKIES` に cookies.txt のパスを、または `KIRINUKI_COOKIES_TXT` にその中身（そのまま、または base64）を渡す |
 | 任意 | LLM を使う場合は `KIRINUKI_LLM_BASE_URL`, `KIRINUKI_LLM_API_KEY`, `KIRINUKI_LLM_MODEL`（OpenAI 互換）。なくても動く |
 | 収益化の前 | `kirinuki monetization <id>` が「要対応」を出したら、配信者に連絡する（下記） |
 

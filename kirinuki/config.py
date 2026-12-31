@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import base64
+import binascii
 import os
 from pathlib import Path
 from typing import Literal
@@ -182,7 +184,7 @@ class Settings(BaseModel):
     def load(cls, root: Path | None = None) -> Settings:
         root = Path(root or ROOT)
         env = os.environ
-        cookies = env.get("KIRINUKI_COOKIES")
+        cookies = env.get("KIRINUKI_COOKIES") or _cookies_from_env(root)
         return cls(
             root=root,
             work_dir=Path(env.get("KIRINUKI_WORK", root / "work")),
@@ -194,6 +196,30 @@ class Settings(BaseModel):
             llm_api_key=env.get("KIRINUKI_LLM_API_KEY"),
             llm_model=env.get("KIRINUKI_LLM_MODEL"),
         )
+
+
+def _cookies_from_env(root: Path) -> str | None:
+    """A secret store holds values, not files: `KIRINUKI_COOKIES_TXT` carries the
+    contents of a Netscape cookies.txt, as is or base64-encoded (which survives
+    stores that mangle tabs and newlines). It is written to secrets/ for yt-dlp."""
+    raw = os.environ.get("KIRINUKI_COOKIES_TXT", "").strip()
+    if not raw:
+        return None
+    if "\t" not in raw:
+        try:
+            raw = base64.b64decode(raw, validate=True).decode()
+        except (binascii.Error, UnicodeDecodeError) as exc:
+            raise ValueError(
+                "KIRINUKI_COOKIES_TXT is neither a cookies.txt (tab-separated) nor its "
+                "base64 encoding.") from exc
+    text = raw.replace("\r\n", "\n").strip()
+    if not text.startswith("#"):
+        text = "# Netscape HTTP Cookie File\n" + text
+    path = root / "secrets" / "cookies.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text + "\n")
+    path.chmod(0o600)
+    return str(path)
 
 
 def _read_yaml(path: Path) -> dict:

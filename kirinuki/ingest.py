@@ -78,7 +78,8 @@ def fetch(db: DB, settings: Settings, video_id: str, with_comments: bool = True)
         hint = ""
         if "not a bot" in err[0] or "Sign in" in err[0]:
             hint = (" — YouTube blocks anonymous downloads from datacenter IPs. Run on a "
-                    "residential connection or set KIRINUKI_COOKIES to a cookies.txt file.")
+                    "residential connection, or set KIRINUKI_COOKIES to a cookies.txt path "
+                    "or KIRINUKI_COOKIES_TXT to its contents.")
         db.set_video(video_id, status="fetch_failed", error=err[0][:400] + hint)
         raise RuntimeError(err[0] + hint)
     info_path = folder / f"{video_id}.info.json"

@@ -128,3 +128,29 @@ def test_package_must_credit_every_source_and_add_value(db, channel, source, pla
     untagged = dict(meta, title="模試の感覚がおかしい集")
     assert "title_suffix" in {i.code for i in blocking(check_package(sources, channel, untagged,
                                                                      playbook))}
+
+
+def test_cookies_can_come_from_a_secret_value(tmp_path, monkeypatch):
+    import base64
+
+    from kirinuki.config import Settings
+
+    line = ".youtube.com\tTRUE\t/\tTRUE\t1893456000\tSID\tabc"
+    monkeypatch.delenv("KIRINUKI_COOKIES", raising=False)
+    for value in (line, base64.b64encode(f"# Netscape HTTP Cookie File\n{line}\n".encode()).decode()):
+        monkeypatch.setenv("KIRINUKI_COOKIES_TXT", value)
+        path = Settings.load(tmp_path).cookies_file
+        assert path == tmp_path / "secrets" / "cookies.txt"
+        assert path.read_text() == f"# Netscape HTTP Cookie File\n{line}\n"
+        assert path.stat().st_mode & 0o777 == 0o600
+
+    monkeypatch.setenv("KIRINUKI_COOKIES_TXT", "not a cookie file")
+    try:
+        Settings.load(tmp_path)
+    except ValueError as exc:
+        assert "KIRINUKI_COOKIES_TXT" in str(exc)
+    else:
+        raise AssertionError("a malformed secret must not be passed to yt-dlp")
+
+    monkeypatch.delenv("KIRINUKI_COOKIES_TXT")
+    assert Settings.load(tmp_path).cookies_file is None
