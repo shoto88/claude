@@ -63,6 +63,7 @@ def research_collect(limit: int = typer.Option(400, help="Videos per channel tab
 def research_analyze(
     focus_group: str = typer.Option("raiju_clips"),
     source: str = typer.Option("raiju", help="Source whose cast names are measured."),
+    fresh: bool = typer.Option(False, help="Measure video age from today (after `research collect`)."),
 ) -> None:
     """Compute lift by length, format, title feature and cast → research/essence.json."""
     from .research.analyze import analyze
@@ -72,8 +73,11 @@ def research_analyze(
     names: list[str] = []
     for member in src.cast if src else []:
         names += [member.name, *[a for a in member.aliases if len(a) >= 3]]
-    essence = analyze(settings.root / "research" / "data", focus_group=focus_group, cast=names)
     out = settings.root / "research" / "essence.json"
+    # Re-running on the same survey data keeps its date, so the figures stay comparable.
+    previous = json.loads(out.read_text()).get("generated_at") if out.exists() and not fresh else None
+    essence = analyze(settings.root / "research" / "data", focus_group=focus_group, cast=names,
+                      now=previous, topics=src.core_topics if src else [])
     out.write_text(json.dumps(essence, ensure_ascii=False, indent=1))
     table = Table("length", "n", "median lift", "hit rate", "flop rate", title=focus_group)
     for bucket, stat in essence["focus"]["duration"].items():
@@ -81,6 +85,42 @@ def research_analyze(
                       f"{stat['hit_rate']:.0%}", f"{stat['flop_rate']:.0%}")
     console.print(table)
     console.print(f"wrote {out}")
+
+
+@research_app.command("watch")
+def research_watch(
+    channel: str = typer.Argument(..., help="Handle or URL, e.g. @raiju_sokanzu."),
+    source: str = typer.Option("raiju", help="Source whose cast and topics classify titles."),
+    limit: int = typer.Option(60, help="Newest videos to read."),
+) -> None:
+    """Re-read one clip channel and show what is gaining views since the last look."""
+    from .research.watch import watch
+
+    settings = Settings.load()
+    src = load_sources(settings).get(source)
+    cast = [n for m in (src.cast if src else []) for n in (m.name, *m.aliases) if len(n) >= 2]
+    ref = "@" + channel.rstrip("/").split("@")[-1].split("/")[0] if "@" in channel else channel
+    research = settings.root / "research"
+    report = watch(ref, research / "watch", research / "data", cast,
+                   src.core_topics if src else [], limit=limit)
+
+    since = report["days_since_previous"]
+    title = f"{report['channel']} — 直近14日 {report['uploads_last_14_days']} 本"
+    if since is not None:
+        title += f"、前回から {since} 日"
+    table = Table("日数", "分", "再生", "増加/日", "タイトル", title=title)
+    for r in report["rows"][:15]:
+        gain = "新着" if r["new"] else f"+{r['gain_per_day']:,}" if r["gain_per_day"] is not None else "-"
+        table.add_row(str(r["age_days"]), str(r["minutes"]), f"{r['views']:,}", gain, r["title"][:44])
+    console.print(table)
+    pat = report["patterns"]
+    for heading, key in (("タイトルの型", "by_title"), ("書き出し", "by_opening"), ("長さ", "by_length")):
+        t = Table(heading, "本数", "再生中央値", "チャンネル中央値比",
+                  title=f"{heading}（公開3日以上の {pat['n']} 本、中央値 {pat['median_views']:,}）")
+        for row in pat[key]:
+            t.add_row(row["label"], str(row["n"]), f"{row['median_views']:,}", f"{row['lift']}x")
+        console.print(t)
+    console.print(f"wrote {report['path']}")
 
 
 # -- setup --------------------------------------------------------------------

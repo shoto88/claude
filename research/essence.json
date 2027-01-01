@@ -372,6 +372,44 @@
     "flop_rate": 0.059
    }
   },
+  "title_pattern": {
+   "人物 × 題材 × 数字": {
+    "n": 17,
+    "median_lift": 2.13,
+    "hit_rate": 0.529,
+    "flop_rate": 0.235
+   },
+   "題材あり・数字なし": {
+    "n": 184,
+    "median_lift": 1.36,
+    "hit_rate": 0.386,
+    "flop_rate": 0.217
+   },
+   "題材 × 数字": {
+    "n": 6,
+    "median_lift": 1.3,
+    "hit_rate": 0.167,
+    "flop_rate": 0.167
+   },
+   "ダイジェスト・まとめ": {
+    "n": 38,
+    "median_lift": 0.91,
+    "hit_rate": 0.263,
+    "flop_rate": 0.316
+   },
+   "その他": {
+    "n": 430,
+    "median_lift": 0.9,
+    "hit_rate": 0.226,
+    "flop_rate": 0.293
+   },
+   "数字のみ（題材なし）": {
+    "n": 32,
+    "median_lift": 0.61,
+    "hit_rate": 0.219,
+    "flop_rate": 0.469
+   }
+  },
   "title_features": {
    "edgy_word": {
     "n": 14,

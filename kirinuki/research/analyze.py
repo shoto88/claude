@@ -161,7 +161,10 @@ def analyze(
     focus_group: str = "raiju_clips",
     cast: list[str] | None = None,
     now: float | None = None,
+    topics: list[str] | None = None,
 ) -> dict:
+    from .watch import classify_title
+
     rows, channels = load_rows(data_dir, now=now)
     clip_rows = [r for r in rows if not r.group.startswith("source_")]
     focus = [r for r in clip_rows if r.group == focus_group]
@@ -204,6 +207,13 @@ def analyze(
             key = "<=15" if n <= 15 else "16-25" if n <= 25 else "26-40" if n <= 40 else "41+"
             buckets[key].append(r.lift)
         return {k: _stat(buckets.get(k, [])) for k in ("<=15", "16-25", "26-40", "41+")}
+
+    def by_title_pattern(rs: list[Row]) -> dict:
+        """Who + what was measured + the figure, against titles missing one of them."""
+        groups: dict[str, list[float]] = defaultdict(list)
+        for r in rs:
+            groups[classify_title(r.title, cast or [], topics or [])].append(r.lift)
+        return {k: _stat(v) for k, v in sorted(groups.items(), key=lambda kv: -st.median(kv[1]))}
 
     cast_stats = {}
     for name in cast or []:
@@ -260,6 +270,7 @@ def analyze(
         "focus": {
             "n_videos": len(focus),
             "duration": by_duration(focus),
+            "title_pattern": by_title_pattern(focus),
             "title_features": by_feature(focus),
             "formats": by_format(focus),
             "title_length": title_length(focus),
