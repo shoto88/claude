@@ -1,6 +1,6 @@
 id: raiju-cast-shigasu
 name: しがない数学徒だけ見たい【雷獣切り抜き】
-concept: しがない数学徒が主役の場面だけを追いかける
+concept: しがない数学徒が主役。点数や順位など具体的な数字が出る場面を軸に、人物の物語として見せる
 source_ids:
 - raiju
 archetype: cast_focus
@@ -9,6 +9,15 @@ formats:
 - single_story
 - short
 themes:
+- id: genius
+  title_core: しがない数学徒の天才集
+  keywords:
+  - topic_number
+  any_cast:
+  - しがない数学徒
+  require_laughter: false
+  min_moments: 6
+  description: ''
 - id: best
   title_core: しがない数学徒の名場面集
   keywords: []
@@ -28,9 +37,10 @@ themes:
 auto_themes: true
 focus_cast:
 - しがない数学徒
+title_style: narrative
 long_target_minutes:
-- 12.0
-- 20.0
+- 18.0
+- 28.0
 short_target_seconds:
 - 25.0
 - 58.0
@@ -40,7 +50,7 @@ style:
   telop_outline: '#000000'
   accent_color: '#FF7BD5'
   emphasis_color: '#6A4CFF'
-  thumb_layout: bottom_band
+  thumb_layout: top_label_bottom_punch
   telop_size: 76
   show_source_label: true
 schedule:
@@ -61,7 +71,7 @@ youtube:
   category_id: '24'
   made_for_kids: false
   monetized: false
-about: 'しがない数学徒が主役の場面だけを追いかける。
+about: 'しがない数学徒が主役。点数や順位など具体的な数字が出る場面を軸に、人物の物語として見せる。
 
 
   雷獣の非公式ファン切り抜きチャンネルです。

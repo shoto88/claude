@@ -7,10 +7,11 @@ import pytest
 from conftest import seed_archive
 
 from kirinuki import factory as channel_factory
-from kirinuki import packaging, planner, publish
+from kirinuki import graphics, packaging, planner, publish
 from kirinuki.config import Style
 from kirinuki.db import Utterance
 from kirinuki.render import Piece
+from kirinuki.research import watch as research_watch
 from kirinuki.research.analyze import classify_format, duration_bucket, title_features
 from kirinuki.telop import ass_time, build_ass, emphasize, speech_cues, wrap
 
@@ -20,6 +21,24 @@ def test_hook_is_the_whole_punchline_or_its_longest_fitting_clause():
     assert packaging.clean_hook("82.5って、体温やったら倒れてますよ") == "体温やったら倒れてますよ"
     assert packaging.clean_hook("これはもう本当にどうしようもなく長い一言なんですけどね") == ""
     assert packaging.clean_hook(None) == ""
+
+
+def test_narrative_title_leads_with_the_figure_and_thumbnail_has_two_beats(db, channel, source,
+                                                                            playbook):
+    seed_archive(db)
+    plan = planner.plan_compilation(db, channel, channel.themes[0], {"show": source}, playbook)
+    bracket = packaging.make_copy(db, plan, channel, {"show": source}, playbook)
+    assert bracket["title"].startswith("【")
+
+    story = channel.model_copy(update={"title_style": "narrative"})
+    copy = packaging.make_copy(db, plan, story, {"show": source}, playbook)
+    hero = next(m for m in db.moments() if m.id == plan["hero_moment_id"])
+    figure = next(u.text for u in db.utterances(hero.video_id, hero.start, hero.end)
+                  if "偏差値は" in u.text).removesuffix("でした。")
+    assert copy["title"].startswith(f"{figure}。{plan['theme_title']}"), copy["title"]
+    assert "【" not in copy["title"].removesuffix(source.rules.title_suffix)
+    assert copy["thumb_top"] == figure, "top label states the fact"
+    assert copy["thumb_main"] == hero.quote, "bottom line is the reaction to it"
 
 
 def test_chapters_start_at_zero_and_respect_ten_second_minimum():
@@ -147,6 +166,11 @@ def test_channel_factory_proposes_distinct_channels(source):
     assert all("非公式" in c.about and "収益化していません" in c.about for c in channels)
     cast_channels = [c for c in channels if c.archetype == "cast_focus"]
     assert [c.focus_cast for c in cast_channels] == [["ミドリ"]], "low-lift cast gets no channel"
+    story = cast_channels[0]
+    assert story.title_style == "narrative" and story.long_target_minutes == (18.0, 28.0)
+    assert story.style.thumb_layout == "top_label_bottom_punch"
+    assert story.themes[0].title_core == "ミドリの天才集"
+    assert story.themes[0].keywords == ["topic_number"], "built from scores and ranks"
 
     more = channel_factory.propose_channels(source, 3, lift, existing={c.id: c for c in channels[:4]})
     assert not {c.id for c in more} & {c.id for c in channels[:4]}
@@ -162,3 +186,53 @@ def test_research_classifiers():
     assert features["school_brand"] and features["series_part"] and features["compilation_shu"]
     assert not features["question"]
     assert [duration_bucket(s) for s in (45, 300, 900, 3000)] == ["<1m", "3-8m", "12-20m", "40m+"]
+
+
+def test_thumbnail_lines_break_after_a_particle_not_inside_a_word_or_number():
+    assert graphics._split_two("東大プレの物理で1240人中4位", 12) == ["東大プレの物理で", "1240人中4位"]
+    assert graphics._split_two("どこが“しがない”？", 9) == ["どこが", "“しがない”？"]
+    assert graphics._split_two("合計882点", 3) == ["合計", "882点"]
+    assert graphics._split_two("一言、長い一言", 5) == ["一言、", "長い一言"]
+
+
+def test_watch_measures_growth_between_snapshots_and_what_carries_a_channel(tmp_path):
+    day = 86400
+    t0 = 1_800_000_000
+
+    def snap(at, videos):
+        return {"ref": "@rival", "handle": "@rival", "channel": "ライバル", "collected_at": at,
+                "videos": [{"id": i, "title": t, "duration": d * 60, "view_count": v,
+                            "timestamp": at - age * day} for i, t, d, v, age in videos],
+                "shorts": []}
+
+    old = [
+        ("a", "ミドリが模試で198点を取って泣くまで【テスト切り抜き】", 24, 200_000, 20),
+        ("b", "【爆笑】ミドリの雑談【テスト切り抜き】", 15, 20_000, 30),
+        ("c", "2026年の名シーン108選【テスト切り抜き】", 200, 5_000, 12),
+        ("d", "同じラーメン屋に3回並んだ話【テスト切り抜き】", 14, 10_000, 40),
+    ]
+    data_dir, watch_dir = tmp_path / "data", tmp_path / "watch"
+    data_dir.mkdir()
+    (data_dir / "rival.json").write_text(json.dumps(snap(t0, old)))
+    new = [(i, t, d, v + (40_000 if i == "a" else 0), age + 2) for i, t, d, v, age in old]
+    new.insert(0, ("e", "アオが入試で1位になるまで【テスト切り抜き】", 22, 9_000, 1))
+    report = research_watch.watch("@rival", watch_dir, data_dir, ["ミドリ", "アオ"], ["模試", "入試"],
+                                  cur=snap(t0 + 2 * day, new))
+
+    rows = {r["id"]: r for r in report["rows"]}
+    assert report["days_since_previous"] == 2.0 and report["path"].parent == watch_dir
+    assert rows["a"]["gain_per_day"] == 20_000 and rows["b"]["gain_per_day"] == 0
+    assert rows["e"]["new"] and rows["e"]["gain"] is None
+    assert report["uploads_last_14_days"] == 2
+
+    by_title = {r["label"]: r for r in report["patterns"]["by_title"]}
+    assert report["patterns"]["n"] == 4, "the day-old upload is not judged yet"
+    assert by_title["人物 × 題材 × 数字"]["median_views"] == 240_000
+    assert by_title["数字のみ（題材なし）"]["lift"] < 1 < by_title["人物 × 題材 × 数字"]["lift"]
+    assert by_title["ダイジェスト・まとめ"]["n"] == 1
+    openings = {r["label"]: r["n"] for r in report["patterns"]["by_opening"]}
+    assert openings == {"文で始まる": 3, "【】で始まる": 1}
+
+    again = research_watch.watch("@rival", watch_dir, data_dir, [], [],
+                                 cur=snap(t0 + 3 * day, new))
+    assert again["days_since_previous"] == 1.0, "compares with the latest earlier snapshot"

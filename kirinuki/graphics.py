@@ -91,8 +91,21 @@ def _split_two(text: str, max_chars: int) -> list[str]:
     mid = len(text) // 2
     for delta in range(0, mid):
         for i in (mid - delta, mid + delta):
-            if 0 < i < len(text) and text[i - 1] in "、。！？!? 」":
+            if 0 < i < len(text) and (text[i - 1] in "、。！？!? 」" or text[i] in "「『“"):
                 return [text[:i].strip(), text[i:].strip()]
+    # No punctuation: break after a particle near the middle, never inside a number.
+    for delta in range(0, max(2, mid // 2)):
+        for i in (mid - delta, mid + delta):
+            if 1 < i < len(text) - 1 and text[i - 1] in "はがをにでともの" \
+                    and text[i] not in "はがをにでともの、。」”？！":
+                return [text[:i], text[i:]]
+    if text[mid - 1].isdigit() and text[mid].isdigit():
+        start = mid
+        while start > 0 and text[start - 1].isdigit():
+            start -= 1
+        while start == 0 and mid < len(text) - 1 and text[mid].isdigit():
+            mid += 1
+        mid = start or mid
     return [text[:mid], text[mid:]]
 
 
@@ -121,11 +134,17 @@ def make_thumbnail(frame: Image.Image, main_text: str, top_text: str, style: Sty
             _draw_text(draw, (30, h - font.size - 40), top_text, font, "#FFFFFF", "#000000", 6)
     else:
         if top_text and style.thumb_layout == "top_label_bottom_punch":
-            font = _fit_font(font_file, top_text, w - 120, 76)
-            tw = font.getlength(top_text)
-            draw.rectangle((0, 0, tw + 80, font.size + 44), fill=(0, 0, 0, 200))
-            _draw_text(draw, (40, 16), top_text, font, "#FFFFFF", "#000000", 4,
-                       number_fill=style.accent_color)
+            top_lines = _split_two(top_text, 12)[:2]
+            top_fonts = [_fit_font(font_file, line, w - 120, 92 if len(top_lines) == 2 else 80)
+                         for line in top_lines]
+            box_w = max(f.getlength(line) for line, f in zip(top_lines, top_fonts, strict=True))
+            box_h = sum(f.size * 1.18 for f in top_fonts)
+            draw.rectangle((0, 0, box_w + 80, box_h + 36), fill=(0, 0, 0, 200))
+            y = 14.0
+            for line, font in zip(top_lines, top_fonts, strict=True):
+                _draw_text(draw, (40, y), line, font, "#FFFFFF", "#000000", 4,
+                           number_fill=style.accent_color)
+                y += font.size * 1.18
         elif top_text:
             font = _fit_font(font_file, top_text, w - 120, 64)
             _draw_text(draw, (40, 24), top_text, font, "#FFFFFF", "#000000", 9,

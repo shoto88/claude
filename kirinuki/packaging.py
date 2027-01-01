@@ -7,6 +7,7 @@ import re
 from .config import Channel, Playbook, Source
 from .db import DB, Moment
 from .llm import LLM, write_title
+from .signals import NUMBER
 
 PUNCT = "、。！？!?「」『』 　"
 
@@ -22,6 +23,33 @@ def clean_hook(text: str | None, max_chars: int = 12) -> str:
     clauses = [c.strip(PUNCT) for c in re.split(r"[、。！？!? ]", text)]
     fitting = [c for c in clauses if 3 <= len(c) <= max_chars]
     return max(fitting, key=len) if fitting else ""
+
+
+SPOKEN_ENDING = re.compile(r"(でした|だった|やった|です|なんですよ|ですよ|やねん|なんよ)(ね|よ|けど)?$")
+
+
+def number_fact(db: DB, moments: list[Moment], source: Source, max_chars: int = 28) -> str:
+    """The line that states the figure ("東大プレの物理で1240人中4位"), taken from
+    the first of `moments` that has one. Lines naming the source's own subject win."""
+    for m in moments:
+        best, best_rank = "", (-1, 0)
+        for u in db.utterances(m.video_id, m.start, m.end):
+            if u.kind != "speech" or not NUMBER.search(u.text):
+                continue
+            text = SPOKEN_ENDING.sub("", u.text.strip(PUNCT))
+            if len(text) > max_chars:
+                clauses = [c.strip(PUNCT) for c in re.split(r"[、。]", text)]
+                fitting = [c for c in clauses if NUMBER.search(c) and len(c) <= max_chars]
+                if not fitting:
+                    continue
+                text = SPOKEN_ENDING.sub("", max(fitting, key=len))
+            text = text.replace("、", "")
+            rank = (sum(t in text for t in source.core_topics), len(text))
+            if len(text) >= 5 and rank > best_rank:
+                best, best_rank = text, rank
+        if best:
+            return best
+    return ""
 
 
 def strip_brackets(title: str) -> str:
@@ -42,6 +70,10 @@ def make_copy(
     hook = clean_hook(quote)
     punch = quote if 0 < len(quote) <= 18 else hook
     kind = plan["kind"]
+    narrative = channel.title_style == "narrative" and kind != "short"
+    ranked = ([hero] if hero else []) + sorted(
+        (m for m in chosen if m is not hero), key=lambda m: -m.score)
+    fact = number_fact(db, ranked, source) if narrative else ""
 
     if kind == "themed_compilation":
         core = plan["theme_title"]
@@ -55,25 +87,40 @@ def make_copy(
         thumb_main = punch or core[:14]
         thumb_top = "・".join(hero.cast_names[:2]) if hero and hero.cast_names else ""
 
+    if narrative and fact:
+        # Two beats, like the strongest channels: the fact on top, the reaction below.
+        thumb_top = fact
+
     if llm:
-        draft = f"【{hook}】{core}" if hook else core
+        draft = _compose(narrative, fact, quote, hook, core)
         better = write_title(llm, source, channel, playbook, kind, draft, chosen,
-                             plan.get("theme_title"))
+                             plan.get("theme_title"), narrative=narrative)
         if better:
             if kind != "themed_compilation":
                 core = better["title_core"]
-            hook = clean_hook(better["hook"]) or hook
+            if narrative:
+                fact = better["hook"].strip(PUNCT)[:34] or fact
+            else:
+                hook = clean_hook(better["hook"]) or hook
             thumb_main = better["thumb_main"] or thumb_main
             thumb_top = better["thumb_top"] or thumb_top
 
-    title = f"【{hook}】{core}" if hook else core
+    title = _compose(narrative, fact, quote, hook, core)
     if kind == "short":
         title = (quote or hook or core)[:40]
     budget = 100 - len(suffix) - (8 if kind == "short" else 0)
     title = title[:budget] + suffix
     if kind == "short":
         title += " #shorts"
-    return {"title": title, "hook": hook, "thumb_top": thumb_top[:18], "thumb_main": thumb_main[:18]}
+    return {"title": title, "hook": hook, "thumb_top": thumb_top[:28], "thumb_main": thumb_main[:18]}
+
+
+def _compose(narrative: bool, fact: str, quote: str, hook: str, core: str) -> str:
+    if not narrative:
+        return f"【{hook}】{core}" if hook else core
+    if fact:
+        return f"{fact}。{core}"
+    return f"「{quote}」{core}" if 0 < len(quote) <= 24 else core
 
 
 def fmt_ts(seconds: float) -> str:

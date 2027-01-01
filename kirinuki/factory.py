@@ -65,15 +65,19 @@ def _cast_focus(source: Source, name: str, slug: str) -> dict:
     return {
         "slug": f"cast-{slug}",
         "name": f"{name}だけ見たい【{source.name}切り抜き】",
-        "concept": f"{name}が主役の場面だけを追いかける",
+        "concept": f"{name}が主役。点数や順位など具体的な数字が出る場面を軸に、人物の物語として見せる",
         "formats": ["themed_compilation", "single_story", "short"],
         "focus_cast": [name],
+        "title_style": "narrative",
+        "thumb_layout": "top_label_bottom_punch",
         "themes": [
+            Theme(id="genius", title_core=f"{name}の天才集", any_cast=[name],
+                  keywords=["topic_number"]),
             Theme(id="best", title_core=f"{name}の名場面集", any_cast=[name]),
             Theme(id="laugh", title_core=f"{name}で笑った場面集", any_cast=[name],
                   require_laughter=True),
         ],
-        "long": (12.0, 20.0),
+        "long": (18.0, 28.0),
         "note": f"{name}の発言・エピソードを中心にまとめています。",
     }
 
@@ -116,11 +120,13 @@ def _genius(source: Source) -> dict:
         "name": f"{source.name}の天才エピソード【切り抜き】",
         "concept": "学歴・受験・天才エピソードに絞った切り抜き",
         "formats": ["themed_compilation", "single_story"],
+        "title_style": "narrative",
+        "thumb_layout": "top_label_bottom_punch",
         "themes": [
             Theme(id=f"genius-{i}", title_core=f"{w}エピソードが異次元すぎる集", keywords=[w])
             for i, w in enumerate(words)
         ],
-        "long": (12.0, 20.0),
+        "long": (18.0, 28.0),
         "note": "受験・学歴の話題だけを集めています。",
     }
 
@@ -230,6 +236,7 @@ def propose_channels(
         while look_index < len(LOOKS) and (LOOKS[look_index][0], LOOKS[look_index][2]) in used_looks:
             look_index += 1
         font, telop, accent, emphasis, layout = LOOKS[look_index % len(LOOKS)]
+        layout = spec.get("thumb_layout", layout)
         slot = len(existing) + len(out)
         look_index += 1
         share = source.permission.revenue_share_to_source
@@ -248,6 +255,7 @@ def propose_channels(
             themes=spec["themes"],
             auto_themes=spec.get("auto_themes", True),
             focus_cast=spec.get("focus_cast", []),
+            title_style=spec.get("title_style", "hook_bracket"),
             long_target_minutes=spec["long"],
             style=Style(font=font, telop_color=telop, accent_color=accent,
                         emphasis_color=emphasis, thumb_layout=layout),

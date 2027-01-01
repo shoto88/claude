@@ -133,6 +133,7 @@ def effective_score(m: Moment) -> float:
 def write_title(
     llm: LLM, source: Source, channel: Channel, playbook: Playbook, kind: str,
     draft_title: str, moments: list[Moment], theme_title: str | None = None,
+    narrative: bool = False,
 ) -> dict | None:
     """Returns {title_core, hook, thumb_top, thumb_main} or None on failure."""
     lo, hi = playbook.title_core_chars
@@ -148,7 +149,9 @@ def write_title(
         "ルール（伸びている切り抜きの分析結果）:\n"
         f"1. title_core は{lo}〜{hi}字が目安。疑問形にしない。内容が一目で分かる具体語を使う。\n"
         "2. 数字（点数・順位・人数）や学校名など具体的な固有名詞があれば必ず入れる。\n"
-        "3. hook は冒頭の【】に入れる8字以内の引き（実際に出た発言や称号）。\n"
+        + ("3. hook はタイトル冒頭に置く1文（28字以内）。「誰が・何の試験で・何点/何位」を"
+           "実際に出た数字で書く。【】は使わない。\n" if narrative else
+           "3. hook は冒頭の【】に入れる8字以内の引き（実際に出た発言や称号）。\n") +
         "4. thumb_main はサムネ下部の大文字（10字以内、数字優先）。thumb_top は上部の補足（14字以内）。\n"
         "5. シリーズもの（〇〇集）は title_core の末尾を「集」で終える。\n\n"
         '出力形式: {"title_core": "", "hook": "", "thumb_top": "", "thumb_main": ""}'

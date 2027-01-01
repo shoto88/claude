@@ -58,6 +58,7 @@ themes:
   description: ''
 auto_themes: true
 focus_cast: []
+title_style: hook_bracket
 long_target_minutes:
 - 12.0
 - 20.0
