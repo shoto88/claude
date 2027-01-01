@@ -37,7 +37,9 @@ def detect_moments(
     lo, hi = playbook.moment_seconds
     separation = max(8.0, lo)
     ideal = lo * 1.8
-    threshold = max(np.percentile(smooth, 60), 0.4 * smooth.max())
+    # Relative to the video's own best stretch, not to a share of its runtime: an
+    # episode that is good most of the way through keeps all of its moments.
+    threshold = 0.3 * np.percentile(smooth, 99)
 
     peaks: list[int] = []
     for i in np.argsort(-smooth):
@@ -65,12 +67,16 @@ def detect_moments(
 
 
 def _anchor(events: list[Utterance], peak: float) -> tuple[float, float]:
-    """The payoff: the audience reaction nearest the peak, or the peak itself."""
-    reactions = [u for u in events if u.kind in REACTIONS and peak - 4 <= u.start <= peak + 14]
+    """The payoff: the audience reaction nearest the peak. A peak can sit on the
+    setup (a score being announced) with the reaction up to ~25 s later; with no
+    reaction at all, assume the payoff follows the peak directly."""
+    reactions = [u for u in events if u.kind in REACTIONS and peak - 4 <= u.start <= peak + 25]
     if reactions:
-        r = min(reactions, key=lambda u: abs(u.start - peak))
+        # The joke comes before the laugh, so look ahead of the peak first.
+        ahead = [u for u in reactions if u.start >= peak - 2]
+        r = ahead[0] if ahead else reactions[-1]
         return r.start, r.end
-    return float(peak), float(peak) + 3
+    return float(peak) + 4, float(peak) + 7
 
 
 def _gap_after(events: list[Utterance], t: float) -> float:
@@ -99,7 +105,7 @@ def _find_start(events: list[Utterance], anchor_start: float, end: float,
         length = end - u.start
         if u.kind == "speech" and lo <= length <= hi:
             gap = u.start - prev_end
-            cost = abs(length - ideal) / 10 - min(gap, 3.0) * 1.5
+            cost = abs(length - ideal) / 10 - min(gap, 1.5) * 1.5
             if FILLER.match(u.text.strip()):
                 cost += 0.5
             if gap >= SETUP_GAP and cost < best_cost:
@@ -169,6 +175,8 @@ def _tags(text: str, signals: dict[str, float], source: Source) -> list[str]:
         tags.append("comment_pick")
     if signals.get("number", 0) >= 0.3:
         tags.append("number")
+    if signals.get("topic_number", 0) >= 0.3:
+        tags.append("topic_number")
     return tags
 
 

@@ -29,7 +29,7 @@ def resolve_themes(channel: Channel, sources: dict[str, Source], moments: list[M
     for name in channel.focus_cast:
         add(Theme(id=f"cast-{_slug(name)}", title_core=f"{name}の名場面集", any_cast=[name]))
     tag_counts = Counter(t for m in moments for t in m.tags)
-    generic = {"laugh", "replay", "comment_pick", "number"}
+    generic = {"laugh", "replay", "comment_pick", "number", "topic_number"}
     for tag, count in tag_counts.most_common(12):
         if tag in generic or count < 6:
             continue

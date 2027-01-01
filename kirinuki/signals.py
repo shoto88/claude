@@ -19,7 +19,9 @@ from .db import Utterance
 
 NUMBER = re.compile(
     r"\d+(\.\d+)?\s*(点|位|人|問|万|億|円|歳|年|回|%|％|倍|割|時間|分|秒|番|浪|留|完)"
+    r"|偏差値\D{0,3}\d+"
 )
+TOPIC_NUMBER_WINDOW = 8.0
 COMMENT_TS = re.compile(r"(?<!\d)(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?!\d)")
 SR = 8000
 
@@ -120,7 +122,8 @@ def compute_tracks(
     tracks["comments"] = _norm(_smooth(_impulses(n, comments), back=2, forward=12))
 
     terms = [t for t in (source.core_topics + playbook.brand_terms) if t]
-    topic_events, number_events, cast_events = [], [], []
+    topic_events, number_events, cast_events, topic_number_events = [], [], [], []
+    topic_times = [u.start for u in speech if any(t in u.text for t in terms)]
     focus = set(focus_cast or [])
     alias_map = {a: m.name for m in source.cast for a in [m.name, *m.aliases]}
     for u in speech:
@@ -129,10 +132,15 @@ def compute_tracks(
             topic_events.append((u.start, min(3, hits)))
         if NUMBER.search(u.text):
             number_events.append((u.start, 1.0))
+            # "882 on the mock exam" beats "3 bowls of ramen": a figure matters when
+            # the source's own subject is what is being measured.
+            if any(abs(t - u.start) <= TOPIC_NUMBER_WINDOW for t in topic_times):
+                topic_number_events.append((u.start, 1.0))
         if focus and any(alias in u.text and alias_map[alias] in focus for alias in alias_map):
             cast_events.append((u.start, 1.0))
     tracks["core_topic"] = _norm(_smooth(_impulses(n, topic_events), back=4, forward=8))
     tracks["number"] = _norm(_smooth(_impulses(n, number_events), back=3, forward=6))
+    tracks["topic_number"] = _norm(_smooth(_impulses(n, topic_number_events), back=3, forward=8))
     tracks["cast_focus"] = _norm(_smooth(_impulses(n, cast_events), back=4, forward=8))
 
     # Banter: many short turns per 10 s means a lively exchange, not a monologue.

@@ -62,7 +62,7 @@ def test_moment_runs_from_setup_to_the_end_of_the_laugh(source, playbook):
 def test_off_topic_digression_is_penalised(source, playbook):
     utterances = talk([
         [("模試の偏差値が82でした。", 4.0), ("体温なら倒れてる。", 3.0), "LAUGH"],
-        [("模試のあとカラオケに行きました。", 4.0), ("カラオケで何を歌ったの。", 3.0), "LAUGH"],
+        [("模試のあとカラオケで95点を出しました。", 4.0), ("カラオケで何を歌ったの。", 3.0), "LAUGH"],
     ], start=5.0)
     neutral = source.model_copy(update={"off_topics": []})
 
@@ -92,3 +92,17 @@ def test_replay_heatmap_and_comment_timestamps_raise_a_moment(source, playbook):
     assert best(boosted).start <= second.start + 4 <= best(boosted).end
     assert "comment_pick" in best(boosted).tags
     assert "comment_pick" not in {t for m in base for t in m.tags}
+
+
+def test_a_figure_about_the_sources_subject_outranks_any_other_figure(source, playbook):
+    utterances = talk([
+        [("昨日ラーメンを3杯食べました。", 4.0), ("食べすぎやろ。", 2.0), "LAUGH"],
+        [("共通テスト形式の模試を受けました。", 4.0), ("合計で882点でした。", 3.0), ("え、高すぎる。", 2.0),
+         "LAUGH"],
+    ], start=5.0)
+    moments = detect_moments("v", 50.0, utterances, {}, source, playbook)
+    exam = next(m for m in moments if "882点" in m.text)
+    ramen = next(m for m in moments if "ラーメン" in m.text)
+    assert "topic_number" in exam.tags and "topic_number" not in ramen.tags
+    assert exam.score > ramen.score * 1.3
+    assert exam.text.startswith("共通テスト形式の模試"), "the setup naming the exam is kept"

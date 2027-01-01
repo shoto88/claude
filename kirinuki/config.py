@@ -128,6 +128,9 @@ class Channel(BaseModel):
     themes: list[Theme] = []
     auto_themes: bool = True
     focus_cast: list[str] = []
+    title_style: Literal["hook_bracket", "narrative"] = "hook_bracket"
+    """`hook_bracket`: 【オチ】テーマ名. `narrative`: the concrete fact first, as a
+    sentence (「東大プレの物理で1240人中4位。〇〇の天才集」), and a two-beat thumbnail."""
     long_target_minutes: tuple[float, float] = (12.0, 20.0)
     short_target_seconds: tuple[float, float] = (25.0, 58.0)
     style: Style = Style()
@@ -158,7 +161,8 @@ class Playbook(BaseModel):
     signal_weights: dict[str, float] = Field(
         default_factory=lambda: {
             "laughter": 1.0, "audio_peak": 0.6, "replay": 1.2, "comments": 0.9,
-            "core_topic": 0.8, "number": 0.4, "banter": 0.3, "cast_focus": 0.5,
+            "core_topic": 0.8, "number": 0.2, "topic_number": 0.9, "banter": 0.3,
+            "cast_focus": 0.5,
         }
     )
     off_topic_penalty: float = 0.5

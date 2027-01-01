@@ -33,7 +33,11 @@ signal_weights:
   replay: 1.2        # YouTube "most replayed" heatmap
   comments: 0.9      # timestamps viewers quote in comments
   core_topic: 0.8    # the source's winning topics
-  number: 0.4        # concrete scores, ranks, counts
+  number: 0.2        # any concrete figure
+  # A figure about the source's own subject (a score on a named exam, a rank).
+  # Titles with person + subject + number: lift 2.13 (n=17). A number with no
+  # subject: 0.61 (n=32). See research/ESSENCE.md section 8.
+  topic_number: 0.9
   banter: 0.3        # fast back-and-forth
   cast_focus: 0.5    # the channel's focus cast is involved
 
