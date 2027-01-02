@@ -101,4 +101,6 @@ def test_failure_lines_carry_no_more_than_the_reason():
     assert message.startswith("ERROR: [youtube] vid0: Sign in to confirm")
     assert "Export them again" in message
     assert ingest.explain_failure(PRIVATE)[1]
+    age = "ERROR: [youtube] vid0: Sign in to confirm your age. This video may be inappropriate\n"
+    assert ingest.explain_failure(age) == (age.strip(), True)
     assert ingest.explain_failure("")[0] == "download failed"

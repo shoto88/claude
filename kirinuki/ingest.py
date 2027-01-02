@@ -58,7 +58,7 @@ VIDEO_SPECIFIC = re.compile(
     re.I,
 )
 ACCESS_HINTS = (
-    (re.compile(r"not a bot|Sign in to confirm", re.I),
+    (re.compile(r"not a bot", re.I),
      "YouTube blocks anonymous downloads from datacenter IPs. Run on a residential "
      "connection, or set KIRINUKI_COOKIES to a cookies.txt path or KIRINUKI_COOKIES_TXT "
      "to its contents."),
