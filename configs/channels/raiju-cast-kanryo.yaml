@@ -38,6 +38,7 @@ auto_themes: true
 focus_cast:
 - アイデア官僚
 title_style: narrative
+explainers: true
 long_target_minutes:
 - 18.0
 - 28.0

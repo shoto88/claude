@@ -103,6 +103,7 @@ def _most_replayed(source: Source) -> dict:
 def _story(source: Source) -> dict:
     return {
         "slug": "story",
+        "explainers": True,
         "name": f"{source.name}を1本で【切り抜き】",
         "concept": "長い回から、話の流れが分かる山場だけをチャプター付きの1本にまとめる",
         "formats": ["single_story"],
@@ -256,6 +257,9 @@ def propose_channels(
             auto_themes=spec.get("auto_themes", True),
             focus_cast=spec.get("focus_cast", []),
             title_style=spec.get("title_style", "hook_bracket"),
+            # Channels that tell a person's story through figures are the ones
+            # where a chart or a term card helps a first-time viewer.
+            explainers=spec.get("explainers", spec.get("title_style") == "narrative"),
             long_target_minutes=spec["long"],
             style=Style(font=font, telop_color=telop, accent_color=accent,
                         emphasis_color=emphasis, thumb_layout=layout),
