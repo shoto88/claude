@@ -67,6 +67,10 @@ class Source(BaseModel):
     cast: list[CastMember] = []
     core_topics: list[str] = []
     off_topics: list[str] = []
+    explain_terms: dict[str, str] = {}
+    """Term → one or two sentences shown as an explainer card the first time the
+    term comes up. Written and checked by the operator: this is the only place
+    facts that were not said in the video enter a clip."""
     permission: Permission = Permission()
     rules: SourceRules = SourceRules()
 
@@ -131,6 +135,8 @@ class Channel(BaseModel):
     title_style: Literal["hook_bracket", "narrative"] = "hook_bracket"
     """`hook_bracket`: 【オチ】テーマ名. `narrative`: the concrete fact first, as a
     sentence (「東大プレの物理で1240人中4位。〇〇の天才集」), and a two-beat thumbnail."""
+    explainers: bool = False
+    """Insert generated explainer graphics (source footage shrinks to a wipe)."""
     long_target_minutes: tuple[float, float] = (12.0, 20.0)
     short_target_seconds: tuple[float, float] = (25.0, 58.0)
     style: Style = Style()
@@ -168,6 +174,11 @@ class Playbook(BaseModel):
     off_topic_penalty: float = 0.5
     brand_terms: list[str] = []
     min_sources_for_compilation: int = 3
+    explainer_seconds: tuple[float, float] = (4.5, 8.0)
+    explainer_min_gap: float = 12.0
+    """Seconds of plain footage between two explainers."""
+    explainer_max_share: float = 0.5
+    """Most of a segment an explainer may cover; the talk stays the main thing."""
     max_reuse_of_moment: int = 1
     """How many of our productions (across all channels) may contain the same moment."""
 

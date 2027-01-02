@@ -255,10 +255,77 @@ def render(pid: int) -> None:
     _print_meta(meta)
 
 
+@app.command("explain")
+def explain_cmd(
+    pid: int,
+    media: Path = typer.Option(None, help="Image or clip to show full-frame (made elsewhere)."),
+    segment: int = typer.Option(1, help="Which segment of the plan (1 = first)."),
+    at: float = typer.Option(None, help="Seconds into that segment where it starts."),
+    seconds: float = typer.Option(6.0, help="How long it stays up."),
+    caption: str = typer.Option("", help="Caption over the image."),
+    remove: int = typer.Option(None, help="Remove explainer number N from the list."),
+) -> None:
+    """Show the explainer graphics planned for a production; add your own image
+    or clip, or remove one. Render again afterwards."""
+    from .explain import problems
+
+    f = _factory()
+    prod = f.db.production(pid)
+    if not prod:
+        console.print(f"[red]No production #{pid}.[/red]")
+        raise typer.Exit(1)
+    plan = prod["plan"]
+    rows = [(si, seg, ex) for si, seg in enumerate(plan["segments"])
+            for ex in seg.get("explainers") or []]
+    if remove is not None:
+        if not 1 <= remove <= len(rows):
+            console.print(f"[red]No explainer {remove}; there are {len(rows)}.[/red]")
+            raise typer.Exit(1)
+        _, seg, ex = rows[remove - 1]
+        seg["explainers"].remove(ex)
+    if media is not None:
+        if plan["kind"] == "short" or at is None or not 1 <= segment <= len(plan["segments"]):
+            console.print("[red]Give --at (seconds into the segment) and a valid --segment; "
+                          "shorts have no explainers.[/red]")
+            raise typer.Exit(1)
+        seg = plan["segments"][segment - 1]
+        spec = {"kind": "media", "path": str(media), "t": round(seg["start"] + at, 2),
+                "seconds": seconds, "caption": caption, "by": "hand"}
+        wrong = problems(spec) + ([] if media.exists() or (f.settings.root / media).exists()
+                                  else [f"{media} does not exist"])
+        if wrong:
+            console.print(f"[red]{'; '.join(wrong)}[/red]")
+            raise typer.Exit(1)
+        seg["explainers"] = sorted([*(seg.get("explainers") or []), spec], key=lambda e: e["t"])
+    if remove is not None or media is not None:
+        f.db.set_production(pid, plan=plan, status="planned")
+        rows = [(si, seg, ex) for si, seg in enumerate(plan["segments"])
+                for ex in seg.get("explainers") or []]
+    table = Table("#", "場面", "開始", "秒", "種類", "内容", title=f"#{pid} の解説カット")
+    for n, (si, seg, ex) in enumerate(rows, 1):
+        detail = {
+            "score": lambda e: f"{e.get('label', '')} {e['value']} / {e['max']}点",
+            "deviation": lambda e: f"偏差値 {e['value']}",
+            "rank": lambda e: f"{e.get('label', '')} {e['of']}人中{e['rank']}位",
+            "term": lambda e: f"{e['term']}: {e['text']}",
+            "compare": lambda e: f"{e.get('title', '')}（{len(e['items'])}項目）",
+            "timeline": lambda e: f"{e.get('title', '')}（{len(e['steps'])}段）",
+            "media": lambda e: f"{e['path']} {e.get('caption', '')}",
+        }[ex["kind"]](ex)
+        table.add_row(str(n), str(si + 1), f"{ex['t'] - seg['start']:.1f}", f"{ex['seconds']:.1f}",
+                      ex["kind"], detail.strip()[:60])
+    console.print(table)
+    if not rows:
+        console.print("解説カットはありません。")
+
+
 def _print_meta(meta: dict) -> None:
     console.print(f"[bold]{meta['title']}[/bold]  {meta['duration']:.0f}s")
     console.print(f"  video     {meta['video']}")
     console.print(f"  thumbnail {meta['thumbnail']}")
+    if meta.get("explainers"):
+        console.print(f"  explainers {len(meta['explainers'])} "
+                      f"({', '.join(e['kind'] for e in meta['explainers'])})")
     for issue in meta["issues"]:
         console.print(f"  [yellow]{issue}[/yellow]")
 

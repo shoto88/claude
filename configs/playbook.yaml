@@ -45,3 +45,10 @@ off_topic_penalty: 0.5
 min_sources_for_compilation: 3
 # A moment appears in at most one long video across ALL of our channels.
 max_reuse_of_moment: 1
+
+# Explainer graphics (the footage shrinks into a wipe while a drawn figure takes
+# the frame). The talk stays the main thing: an explainer never covers the
+# reaction, and at most this share of a segment.
+explainer_seconds: [4.5, 8.0]
+explainer_min_gap: 12.0
+explainer_max_share: 0.5

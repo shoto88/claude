@@ -24,6 +24,13 @@ sources:
     core_topics:
       [灘, 東大, 理三, 一橋, 京大, 鉄緑, 模試, 共テ, 偏差値, 入試, 受験, 首席, 天才,
        神童, 数学, 積分, 算数, 浪人, 留年, 医学部, 官僚, 合格]
+    # Shown as an explainer card the first time the term comes up in a video
+    # (channels with `explainers: true`). These are the only facts a clip adds
+    # that were not said on screen, so keep them short and checked.
+    explain_terms:
+      理三: 東京大学 理科三類。主に医学部医学科へ進む科類で、募集人員は約100人。
+      鉄緑: 鉄緑会。中高一貫校の生徒を対象にした、東大受験の専門塾。
+      共テ: 大学入学共通テスト。2021年にセンター試験から切り替わった。
     # Topics that flop on every Raiju clip channel: singing and other people's works.
     off_topics: [熱唱, カラオケ, 歌って, 主題歌, アニメの話, 演劇公演]
     permission:
@@ -58,6 +65,8 @@ sources:
       - {name: ミドリ, slug: midori, aliases: []}
     core_topics: [模試, 偏差値, 数学, 合格, 天才, 受験]
     off_topics: [カラオケ]
+    explain_terms:
+      二次試験: 大学ごとに行う個別の試験。共通テストのあとに受ける。
     permission:
       status: granted
       verified_on: "2026-12-31"
