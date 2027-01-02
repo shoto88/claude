@@ -6,6 +6,7 @@ from __future__ import annotations
 import base64
 import binascii
 import os
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -227,7 +228,7 @@ def _cookies_from_env(root: Path) -> str | None:
             raise ValueError(
                 "KIRINUKI_COOKIES_TXT is neither a cookies.txt (tab-separated) nor its "
                 "base64 encoding.") from exc
-    text = raw.replace("\r\n", "\n").strip()
+    text = _unflatten_cookies(raw.replace("\r\n", "\n").strip())
     if not text.startswith("#"):
         text = "# Netscape HTTP Cookie File\n" + text
     path = root / "secrets" / "cookies.txt"
@@ -235,6 +236,29 @@ def _cookies_from_env(root: Path) -> str | None:
     path.write_text(text + "\n")
     path.chmod(0o600)
     return str(path)
+
+
+_COOKIE_ROW = re.compile(
+    r"(?:^|(?<=\s))((?:#HttpOnly_)?[^\s#]\S*)\t(TRUE|FALSE)\t([^\t\n]*)\t(TRUE|FALSE)\t"
+    r"(-?\d+)\t([^\t\n]*)\t"
+)
+
+
+def _unflatten_cookies(text: str) -> str:
+    """Some secret stores keep the tabs but turn every newline into a space, which
+    leaves one long line that yt-dlp rejects. A row is seven tab-separated fields
+    and a domain has no spaces, so the rows can be told apart again: each value
+    runs up to the whitespace in front of the next row's domain."""
+    if all(line.count("\t") <= 6 for line in text.split("\n")):
+        return text
+    rows = list(_COOKIE_ROW.finditer(text))
+    if not rows:
+        return text
+    lines = ["# Netscape HTTP Cookie File"]
+    for row, nxt in zip(rows, [*rows[1:], None], strict=True):
+        value = text[row.end():nxt.start() if nxt else len(text)].strip()
+        lines.append("\t".join([*row.groups(), value]))
+    return "\n".join(lines)
 
 
 def _read_yaml(path: Path) -> dict:

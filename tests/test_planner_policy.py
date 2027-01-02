@@ -144,6 +144,19 @@ def test_cookies_can_come_from_a_secret_value(tmp_path, monkeypatch):
         assert path.read_text() == f"# Netscape HTTP Cookie File\n{line}\n"
         assert path.stat().st_mode & 0o777 == 0o600
 
+    # A secret store that keeps tabs but turns newlines into spaces (seen on the
+    # first real run): one long line, which yt-dlp would reject.
+    rows = [
+        line,
+        "#HttpOnly_.youtube.com\tTRUE\t/\tTRUE\t1893456000\tLOGIN_INFO\tx:y==",
+        ".youtube.com\tTRUE\t/\tFALSE\t0\tPREF\tf6=40000000&tz=Asia.Tokyo",
+    ]
+    header = ["# Netscape HTTP Cookie File", "# http://curl.haxx.se/rfc/cookie_spec.html",
+              "# This is a generated file!  Do not edit.", ""]
+    monkeypatch.setenv("KIRINUKI_COOKIES_TXT", " ".join(header + rows))
+    path = Settings.load(tmp_path).cookies_file
+    assert path.read_text() == "# Netscape HTTP Cookie File\n" + "\n".join(rows) + "\n"
+
     monkeypatch.setenv("KIRINUKI_COOKIES_TXT", "not a cookie file")
     try:
         Settings.load(tmp_path)
