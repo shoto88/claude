@@ -5,10 +5,11 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageStat
 
 from kirinuki import demo
 from kirinuki.render import probe
@@ -97,3 +98,41 @@ def test_no_footage_is_shared_between_the_long_videos(result):
     db = result["factory"].db
     long_ids = [set(db.production(p)["plan"]["moment_ids"]) for p in result["productions"][:2]]
     assert not long_ids[0] & long_ids[1]
+
+
+def test_explainer_takes_the_frame_and_the_footage_plays_on_in_a_wipe(result, tmp_path):
+    from kirinuki import motion
+
+    meta, story, short = result["metas"]
+    assert meta["explainers"] and "explainer_graphics" in meta["transformations"]
+    assert short["explainers"] == [], "shorts keep the whole frame"
+    segments = [t for t in meta["timeline"] if t["role"] == "segment"]
+    px, py, pw, ph = motion.layout((1920, 1080))["wipe"]
+
+    def shot(t: float) -> Image.Image:
+        out = tmp_path / f"{t:.2f}.png"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", meta["video"],
+                        "-frames:v", "1", str(out)], check=True)
+        return Image.open(out).convert("RGB")
+
+    def mean(img: Image.Image) -> tuple[float, ...]:
+        return tuple(ImageStat.Stat(img).mean)
+
+    for ex in meta["explainers"]:
+        inside = next(s for s in segments
+                      if s["offset"] <= ex["offset"] and
+                      ex["offset"] + ex["duration"] <= s["offset"] + s["duration"])
+        assert ex["offset"] - inside["offset"] >= 0.4, "the segment opens on the people"
+        before = shot(ex["offset"] - 0.3)
+        during = shot(ex["offset"] + ex["duration"] / 2)
+        after = shot(ex["offset"] + ex["duration"] + 0.3)
+        edge = (px - 3, py + ph // 2)
+        assert min(during.getpixel(edge)) > 215, "the wipe's white frame is up"
+        assert min(before.getpixel(edge)) < 200 and min(after.getpixel(edge)) < 200
+        # The wipe shows the same footage, only smaller. The source label and
+        # counter are burned over the top strip of both, so compare below it.
+        wipe = mean(during.crop((px, py + ph // 5, px + pw, py + ph)))
+        full = mean(before.crop((0, 1080 // 5, 1920, 1080 * 3 // 4)))
+        assert all(abs(a - b) < 30 for a, b in zip(wipe, full, strict=True)), (wipe, full)
+        # Outside the wipe the frame is the drawn scene, not the footage.
+        assert max(during.getpixel((px - 40, py + ph + 150))) < 90

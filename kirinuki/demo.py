@@ -295,6 +295,7 @@ def demo_channel() -> Channel:
         themes=[Theme(id="moshi", title_core="模試と偏差値の感覚がおかしい集",
                       keywords=["模試", "偏差値"], min_moments=4)],
         auto_themes=False,
+        explainers=True,
         long_target_minutes=(0.6, 2.6),
         short_target_seconds=(15.0, 55.0),
         style=Style(font="ZenKakuGothicNew-Black", thumb_layout="top_label_bottom_punch"),

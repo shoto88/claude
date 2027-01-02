@@ -11,11 +11,12 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import fonts, graphics, packaging
+from . import fonts, graphics, motion, packaging
 from .config import Channel, Playbook, Settings, Source
 from .db import DB
+from .explain import MIN_SECONDS, problems
 from .llm import LLM, proofread_lines
-from .policy import blocking, check_package, check_source, check_video
+from .policy import Issue, blocking, check_package, check_source, check_video
 from .telop import Cue, build_ass, speech_cues
 
 FPS = 30
@@ -120,12 +121,51 @@ def _select_expr(keeps: list[tuple[float, float]]) -> str:
     )
 
 
+@dataclass
+class Insert:
+    """An explainer clip shown from `start` to `end` (piece time) while the
+    footage plays on in a wipe."""
+
+    clip: Path
+    start: float
+    end: float
+
+
+def _wipe_graph(inserts: list[Insert], size: tuple[int, int], sub: str) -> str:
+    """[src] → [v]: each explainer clip replaces the frame for its stretch, and
+    the footage is scaled and moved on top of it into the wipe window. At the
+    first and last instant the footage still covers everything, so the graphic
+    is uncovered as the footage shrinks and covered again as it grows back."""
+    w, h = size
+    px, py, pw, ph = motion.layout(size)["wipe"]
+    d = motion.TRANSITION
+    ramps = "+".join(
+        f"clip(min((t-{i.start:.3f})/{d}\\,({i.end:.3f}-t)/{d})\\,0\\,1)" for i in inserts)
+    # Smoothstep of how far the footage is into the wipe: 0 full frame, 1 in the window.
+    k = f"(st(0\\,{ramps})*ld(0)*(3-2*ld(0)))"
+    graph = "[src]split[base][pipsrc];"
+    last = "base"
+    for n, ins in enumerate(inserts):
+        graph += (
+            f"[{n + 1}:v]setpts=PTS-STARTPTS+{ins.start:.3f}/TB[ex{n}];"
+            f"[{last}][ex{n}]overlay=eof_action=pass:"
+            f"enable='between(t\\,{ins.start:.3f}\\,{ins.end:.3f})'[b{n}];"
+        )
+        last = f"b{n}"
+    graph += (
+        f"[pipsrc]scale=w='trunc(({w}-{w - pw}*{k})/2)*2':h='trunc(({h}-{h - ph}*{k})/2)*2'"
+        ":eval=frame[pip];"
+        f"[{last}][pip]overlay=x='{px}*{k}':y='{py}*{k}':eval=frame,setsar=1{sub}[v];"
+    )
+    return graph
+
+
 def _escape_filter_path(path: Path) -> str:
     return str(path).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
 
 
 def encode_piece(piece: Piece, ass_text: str | None, out: Path, fonts_dir: Path,
-                 vertical: bool = False) -> Path:
+                 vertical: bool = False, inserts: list[Insert] | None = None) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     w, h = PORTRAIT if vertical else LANDSCAPE
     full = len(piece.keeps) == 1 and piece.keeps[0][0] == 0
@@ -152,16 +192,17 @@ def encode_piece(piece: Piece, ass_text: str | None, out: Path, fonts_dir: Path,
             f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1{sub}[v];"
         )
     else:
-        graph = (
-            f"[0:v]{','.join(v)},scale={w}:{h}:force_original_aspect_ratio=decrease,"
-            f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1{sub}[v];"
-        )
+        fitted = (f"[0:v]{','.join(v)},scale={w}:{h}:force_original_aspect_ratio=decrease,"
+                  f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1")
+        graph = (f"{fitted}[src];" + _wipe_graph(inserts, (w, h), sub) if inserts
+                 else f"{fitted}{sub}[v];")
     graph += f"[0:a]{','.join(a)}[a]"
     src_len = piece.keeps[-1][1]
+    extra = [arg for ins in (inserts or []) if not vertical for arg in ("-i", str(ins.clip))]
     _run([
         "ffmpeg", "-y", "-v", "error",
         "-ss", f"{piece.start:.3f}", "-t", f"{src_len + FRAME:.3f}", "-i", str(piece.media),
-        "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
+        *extra, "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
         "-t", f"{piece.duration:.3f}", *ENCODE, str(out),
     ])
     return out
@@ -266,6 +307,7 @@ def render_production(
         add(encode_card(card, 1.8, tmp / "01_title.mp4"), 1.8, "card")
 
     total_segments = len(plan["segments"])
+    explained: list[dict] = []
     for i, seg in enumerate(plan["segments"]):
         video = db.video(seg["video_id"])
         media = Path(video["media_path"])
@@ -285,8 +327,27 @@ def render_production(
             if plan["kind"] == "themed_compilation":
                 cues.append(Cue(0, piece.duration, f"{i + 1} / {total_segments}", "Counter"))
         ass = build_ass(cues, style, family, *size, emphasis_terms=terms, vertical=vertical)
+        inserts: list[Insert] = []
+        for k, spec in enumerate([] if vertical else seg.get("explainers") or []):
+            a = _q(piece.time_map(spec["t"]))
+            b = _q(min(piece.time_map(spec["t"] + spec["seconds"]), piece.duration - 0.5))
+            clash = problems(spec)
+            if clash or b - a < MIN_SECONDS or (inserts and a < inserts[-1].end + 1.0):
+                issues.append(Issue("warn", "explainer_skipped",
+                                    f"{spec.get('kind')} at {spec.get('t')}: "
+                                    f"{'; '.join(clash) or 'too short or overlapping'}"))
+                continue
+            try:
+                clip = motion.render_scene(spec, style, settings.fonts_dir, size, b - a,
+                                           tmp / f"{i + 2:02d}_ex{k}.mp4", root=settings.root)
+            except (FileNotFoundError, RuntimeError) as exc:
+                issues.append(Issue("warn", "explainer_skipped", str(exc)))
+                continue
+            inserts.append(Insert(clip, a, b))
+            explained.append({"kind": spec["kind"], "offset": round(offset + a, 2),
+                              "duration": round(b - a, 2)})
         path = encode_piece(piece, ass, tmp / f"{i + 2:02d}_seg.mp4", settings.fonts_dir,
-                            vertical=vertical)
+                            vertical=vertical, inserts=inserts)
         chapters = None
         if seg.get("chapters"):
             chapters = [{"t": round(piece.time_map(seg["start"] + c["t"]), 1),
@@ -317,6 +378,8 @@ def render_production(
         transformations.append("vertical_reframe")
     if tighten_silence:
         transformations.append("pacing_edit")
+    if explained:
+        transformations.append("explainer_graphics")
     if packaging.build_chapters(timeline):
         transformations.append("chapters")
 
@@ -335,6 +398,7 @@ def render_production(
             for s in plan["segments"]
         ],
         "timeline": timeline,
+        "explainers": explained,
         "duration": round(offset, 2),
         "transformations": transformations,
         "video": str(video_path),

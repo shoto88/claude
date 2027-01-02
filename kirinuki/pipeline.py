@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from . import ingest, planner
+from . import explain, ingest, planner
 from .config import (
     Channel,
     Playbook,
@@ -106,6 +106,7 @@ class Factory:
         return created
 
     def store(self, channel: Channel, plan: dict) -> int:
+        explain.attach(self.db, plan, channel, self.sources, self.playbook, self.llm)
         return self.db.add_production(
             channel.id, plan["kind"], plan, title=plan.get("theme_title") or "",
             theme_id=plan.get("theme_id"), part=plan.get("part"),
