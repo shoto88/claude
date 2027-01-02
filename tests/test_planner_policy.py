@@ -167,3 +167,12 @@ def test_cookies_can_come_from_a_secret_value(tmp_path, monkeypatch):
 
     monkeypatch.delenv("KIRINUKI_COOKIES_TXT")
     assert Settings.load(tmp_path).cookies_file is None
+
+
+def test_shipped_raiju_rules_hold_back_limited_time_members_and_sponsored_videos():
+    from kirinuki.config import Settings, load_sources
+
+    raiju = load_sources(Settings.load())["raiju"]
+    for title in ("【期間限定】同時視聴", "【メンバー限定】反省会", "【PR】新作ゲームを遊ぶ"):
+        assert blocking(check_video(raiju, {"title": title})), title
+    assert not blocking(check_video(raiju, {"title": "【理三○判定】東大模試の結果を開封します。"}))

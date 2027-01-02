@@ -53,7 +53,8 @@ sources:
       description_footer:
         - "※非公式のファンによる切り抜きです。"
       forbid_title_patterns: ["公式", "本人"]
-      exclude_video_title_patterns: ["メンバー限定", "メン限", "【PR】", "#PR", "提供"]
+      # 期間限定: a video the creator means to take down again must not live on as a clip.
+      exclude_video_title_patterns: ["メンバー限定", "メン限", "【PR】", "#PR", "提供", "期間限定"]
       min_days_after_publish: 1
 
   # Synthetic talk show used by the test suite and `kirinuki demo`.
