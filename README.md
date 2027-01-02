@@ -37,6 +37,18 @@ kirinuki upload raiju-shu --execute   # 実際に投稿
 kirinuki run-all                      # 全チャンネルを 1 回まわす（cron 用）
 ```
 
+手元にある動画ファイルから作る（YouTube から取得できない環境向け）:
+
+```bash
+uv pip install --python .venv/bin/python -e ".[whisper]"
+kirinuki import-local raiju 元動画.mp4 --id <YouTubeの動画ID> --title "元動画の題名"
+```
+
+`--id` に YouTube の動画 ID を渡すと、概要欄の出典 URL がその動画を指す。字幕ファイルがなければ
+faster-whisper で音声から起こす（CPU 4 コアの `small` モデルで実時間の約 5 倍速）。
+この経路では YouTube の自動字幕の `[笑い]`、最もリプレイされた箇所、コメントが使えない。
+笑いは、書き起こしが笑い声だけになった行（「あははは」）から拾う。
+
 伸びている切り抜きチャンネルを追う（前回からの増加と、タイトルの型・長さ別の中央値）:
 
 ```bash

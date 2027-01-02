@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from pathlib import Path
 
 from .db import Utterance
@@ -36,6 +37,19 @@ def _split_markers(text: str, start: float, end: float) -> list[Utterance]:
     if speech:
         out.insert(0, Utterance(start, end, speech, "speech"))
     return out
+
+
+# Whisper has no [笑い] marker: it writes laughter out ("あははははは。").
+SPELLED_LAUGHTER = re.compile(r"[あアぁァわワはハふフへヘひヒっッーwｗ、。！!？?\s]+")
+LAUGH_SOUND = re.compile(r"[はハふフへヘひヒwｗ]")
+
+
+def from_whisper(text: str, start: float, end: float) -> list[Utterance]:
+    """A line that is nothing but laughter becomes a laughter event, so that
+    footage without YouTube captions still has its strongest signal."""
+    if SPELLED_LAUGHTER.fullmatch(text) and len(LAUGH_SOUND.findall(text)) >= 3:
+        return [Utterance(start, end, "[laughter]", "laughter")]
+    return _split_markers(text, start, end)
 
 
 def parse_json3(data: dict) -> list[Utterance]:
@@ -168,6 +182,26 @@ def find_caption_file(folder: Path, video_id: str) -> Path | None:
     return None
 
 
+WHISPER_RATE = 16000
+
+
+def decode_audio(media: Path):
+    """Mono 16 kHz float samples, decoded by ffmpeg. faster-whisper would decode
+    the file itself through PyAV, and the two have broken each other across
+    releases; ffmpeg is already required for everything else."""
+    import numpy as np
+
+    proc = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(media), "-vn", "-ac", "1",
+         "-ar", str(WHISPER_RATE), "-f", "s16le", "-"],
+        capture_output=True,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"could not decode audio of {media.name}: "
+                           f"{proc.stderr.decode(errors='replace').strip()[-300:]}")
+    return np.frombuffer(proc.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+
+
 def transcribe_whisper(media: Path, model_size: str = "small", language: str = "ja",
                        initial_prompt: str | None = None) -> list[Utterance]:
     try:
@@ -179,10 +213,10 @@ def transcribe_whisper(media: Path, model_size: str = "small", language: str = "
         ) from exc
     model = WhisperModel(model_size, compute_type="int8")
     segments, _ = model.transcribe(
-        str(media), language=language, vad_filter=True, word_timestamps=False,
+        decode_audio(media), language=language, vad_filter=True, word_timestamps=False,
         initial_prompt=initial_prompt,
     )
     out: list[Utterance] = []
     for seg in segments:
-        out.extend(_split_markers(seg.text.strip(), seg.start, seg.end))
+        out.extend(from_whisper(seg.text.strip(), seg.start, seg.end))
     return out

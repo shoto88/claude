@@ -1,11 +1,22 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
+import types
 
 from conftest import talk
 
 from kirinuki.moments import detect_moments
-from kirinuki.transcript import load_transcript, parse_json3, parse_simple, parse_vtt
+from kirinuki.transcript import (
+    decode_audio,
+    from_whisper,
+    load_transcript,
+    parse_json3,
+    parse_simple,
+    parse_vtt,
+    transcribe_whisper,
+)
 
 
 def test_json3_splits_laughter_markers_from_speech():
@@ -106,3 +117,41 @@ def test_a_figure_about_the_sources_subject_outranks_any_other_figure(source, pl
     assert "topic_number" in exam.tags and "topic_number" not in ramen.tags
     assert exam.score > ramen.score * 1.3
     assert exam.text.startswith("共通テスト形式の模試"), "the setup naming the exam is kept"
+
+
+def test_whisper_output_without_captions_still_yields_laughter_events(tmp_path, monkeypatch):
+    for text in ("あははははは。", "はははは", "あっはっはっは！", "ふふふ", "ｗｗｗ"):
+        assert [u.kind for u in from_whisper(text, 1.0, 2.0)] == ["laughter"], text
+    for text in ("はい。", "母は歯医者です。", "ははは、それは模試以前の問題やな。", "あー。"):
+        assert [u.kind for u in from_whisper(text, 1.0, 2.0)] == ["speech"], text
+
+    media = tmp_path / "tone.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=f=440:d=1.5",
+                    "-f", "lavfi", "-i", "color=c=black:s=64x64:d=1.5", "-shortest", str(media)],
+                   check=True)
+    samples = decode_audio(media)
+    assert abs(len(samples) - 24000) < 1600 and 0.05 < float(abs(samples).max()) <= 1.0
+
+    # The audio reaches the model as samples decoded by ffmpeg, not as a path for
+    # faster-whisper to open through PyAV (that pairing broke on the first real use).
+    seen = {}
+
+    class Segment:
+        def __init__(self, start, end, text):
+            self.start, self.end, self.text = start, end, text
+
+    class FakeModel:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def transcribe(self, audio, **kwargs):
+            seen["audio"], seen["prompt"] = audio, kwargs.get("initial_prompt")
+            return iter([Segment(0.0, 0.8, " 200点満点で198点でした。"),
+                         Segment(0.8, 1.4, "あははははは。")]), None
+
+    monkeypatch.setitem(sys.modules, "faster_whisper",
+                        types.SimpleNamespace(WhisperModel=FakeModel))
+    utterances = transcribe_whisper(media, initial_prompt="模試")
+    assert [(u.kind, u.text) for u in utterances] == [
+        ("speech", "200点満点で198点でした。"), ("laughter", "[laughter]")]
+    assert len(seen["audio"]) == len(samples) and seen["prompt"] == "模試"
