@@ -192,6 +192,8 @@ class Settings(BaseModel):
     configs_dir: Path = ROOT / "configs"
     cookies_file: Path | None = None
     max_height: int = 1080
+    fetch_pause: float = 20.0
+    """Seconds between two source downloads in one sync."""
     llm_base_url: str | None = None
     llm_api_key: str | None = None
     llm_model: str | None = None
@@ -208,6 +210,7 @@ class Settings(BaseModel):
             fonts_dir=root / "assets" / "fonts",
             configs_dir=root / "configs",
             cookies_file=Path(cookies) if cookies else None,
+            fetch_pause=float(env.get("KIRINUKI_FETCH_PAUSE", 20.0)),
             llm_base_url=env.get("KIRINUKI_LLM_BASE_URL"),
             llm_api_key=env.get("KIRINUKI_LLM_API_KEY"),
             llm_model=env.get("KIRINUKI_LLM_MODEL"),

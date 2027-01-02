@@ -3,6 +3,7 @@ in SQLite, so a cron job can simply call `run` for each channel."""
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 
 from . import explain, ingest, planner
@@ -21,6 +22,9 @@ from .moments import index_video
 from .policy import blocking, check_source, check_video
 from .render import RenderError, render_production
 from .research.analyze import duration_bucket
+
+MAX_SKIPPED_DOWNLOADS = 3
+"""Private or removed videos to step over in one sync before giving up."""
 
 
 @dataclass
@@ -55,20 +59,35 @@ class Factory:
             report.discovered += ingest.discover(self.db, source, limit=discover_limit)
         todo = [v for v in self.db.videos(source_id)
                 if v["status"] in ("discovered", "fetched", "transcribed")]
-        done = 0
+        done = downloads = skipped = 0
         for video in todo:
-            if done >= fetch_limit:
+            if done >= fetch_limit or skipped >= MAX_SKIPPED_DOWNLOADS:
                 break
             if blocking(check_video(source, video)):
                 continue
+            if video["status"] == "discovered":
+                # Also bounds a run in which every download works but nothing
+                # can be indexed: it must not walk through the whole archive.
+                if downloads >= fetch_limit + MAX_SKIPPED_DOWNLOADS:
+                    break
+                if downloads:
+                    time.sleep(self.settings.fetch_pause)
+                downloads += 1
             try:
                 self.process_video(video["id"])
                 report.indexed.append(video["id"])
                 done += 1
+            except ingest.FetchError as exc:
+                report.errors.append(f"{video['id']}: {exc}")
+                if not exc.video_specific:
+                    # Refused access is not about this video. Going down the list
+                    # would put one failed request after another on the account.
+                    report.errors.append(
+                        "Stopped downloading: YouTube refused access. Nothing else was tried.")
+                    break
+                skipped += 1
             except Exception as exc:  # noqa: BLE001 - one bad video must not stop the run
                 report.errors.append(f"{video['id']}: {exc}")
-                if "datacenter" in str(exc):
-                    break
         return report
 
     def process_video(self, video_id: str) -> None:

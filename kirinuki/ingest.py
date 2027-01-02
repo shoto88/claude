@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -47,12 +48,63 @@ def discover(db: DB, source: Source, limit: int = 50) -> list[str]:
     return new
 
 
+# Reasons a download fails that are about that one video. Anything else (a bot
+# check, refused cookies, a 403, a rate limit) is about our access, and the next
+# video would be refused the same way.
+VIDEO_SPECIFIC = re.compile(
+    r"Private video|Video unavailable|has been removed|members-only|members only|"
+    r"Join this channel|Premieres? in|live event will begin|not available in your country|"
+    r"confirm your age|age-restricted",
+    re.I,
+)
+ACCESS_HINTS = (
+    (re.compile(r"not a bot|Sign in to confirm", re.I),
+     "YouTube blocks anonymous downloads from datacenter IPs. Run on a residential "
+     "connection, or set KIRINUKI_COOKIES to a cookies.txt path or KIRINUKI_COOKIES_TXT "
+     "to its contents."),
+    (re.compile(r"cookies are no longer valid", re.I),
+     "The cookies were rotated or have expired. Export them again from a private "
+     "window that you close right after, and update the secret."),
+)
+
+
+class FetchError(RuntimeError):
+    """A download that did not happen. `video_specific` says whether the reason is
+    that one video (private, removed, members only) or our access to YouTube."""
+
+    def __init__(self, message: str, video_specific: bool = False):
+        super().__init__(message)
+        self.video_specific = video_specific
+
+
+def explain_failure(output: str) -> tuple[str, bool]:
+    """yt-dlp's stderr → (one line worth keeping, whether it is about this video).
+    The ERROR line alone often says only that nothing worked ("Failed to extract
+    any player response"); the warnings before it say why, so they are kept."""
+    lines = [ln.strip() for ln in output.splitlines() if ln.strip()]
+    errors = [ln for ln in lines if ln.startswith("ERROR")]
+    message = (errors or lines or ["download failed"])[-1][:400]
+    warnings = list(dict.fromkeys(
+        ln.removeprefix("WARNING:").strip()[:200] for ln in lines if ln.startswith("WARNING")))
+    hints = [hint for pattern, hint in ACCESS_HINTS if pattern.search(output)]
+    video_specific = bool(VIDEO_SPECIFIC.search(message)) and not hints
+    if warnings:
+        message += " (warnings: " + " | ".join(warnings[:3]) + ")"
+    if hints:
+        message += " — " + " ".join(hints)
+    return message, video_specific
+
+
 def media_dir(settings: Settings, video_id: str) -> Path:
     return settings.work_dir / "media" / video_id
 
 
 def fetch(db: DB, settings: Settings, video_id: str, with_comments: bool = True) -> Path:
-    """Download one source video with captions, info json (heatmap) and comments."""
+    """Download one source video with captions, info json (heatmap) and comments.
+
+    Raises FetchError. A video-specific failure marks the video `fetch_failed` so
+    it is not tried again; an access failure leaves it `discovered`, to be
+    fetched once access works."""
     folder = media_dir(settings, video_id)
     folder.mkdir(parents=True, exist_ok=True)
     h = settings.max_height
@@ -62,7 +114,9 @@ def fetch(db: DB, settings: Settings, video_id: str, with_comments: bool = True)
         "--merge-output-format", "mp4",
         "--write-info-json", "--write-subs", "--write-auto-subs",
         "--sub-langs", "ja.*,ja", "--sub-format", "json3/vtt",
-        "--no-playlist", "--no-warnings",
+        "--no-playlist",
+        # yt-dlp's own pauses between requests and before each download.
+        "-t", "sleep",
         "-o", str(folder / "%(id)s.%(ext)s"),
     ]
     if with_comments:
@@ -74,14 +128,10 @@ def fetch(db: DB, settings: Settings, video_id: str, with_comments: bool = True)
     proc = subprocess.run(cmd, capture_output=True, text=True)
     media = folder / f"{video_id}.mp4"
     if proc.returncode != 0 or not media.exists():
-        err = (proc.stderr or proc.stdout).strip().splitlines()[-1:] or ["download failed"]
-        hint = ""
-        if "not a bot" in err[0] or "Sign in" in err[0]:
-            hint = (" — YouTube blocks anonymous downloads from datacenter IPs. Run on a "
-                    "residential connection, or set KIRINUKI_COOKIES to a cookies.txt path "
-                    "or KIRINUKI_COOKIES_TXT to its contents.")
-        db.set_video(video_id, status="fetch_failed", error=err[0][:400] + hint)
-        raise RuntimeError(err[0] + hint)
+        message, video_specific = explain_failure(proc.stderr or proc.stdout)
+        db.set_video(video_id, status="fetch_failed" if video_specific else "discovered",
+                     error=message)
+        raise FetchError(message, video_specific)
     info_path = folder / f"{video_id}.info.json"
     info = _slim_info(json.loads(info_path.read_text())) if info_path.exists() else {}
     db.set_video(
