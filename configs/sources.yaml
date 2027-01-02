@@ -1,0 +1,78 @@
+# Who we clip, and under what permission.
+# Nothing is rendered or uploaded for a source whose status is not clippable.
+# Update `evidence` and `verified_on` whenever you re-check a creator's rules.
+
+sources:
+  - id: raiju
+    name: 雷獣
+    channels:
+      - "@user-raiju"
+      - "@user-raijusub"
+    cast:
+      - {name: ベテランち, slug: veteranchi, aliases: [ベテ, ベテランチ], note: 灘→東大理三}
+      - {name: かべ, slug: kabe, aliases: [壁], note: 灘→一橋。自称バチバチ天才}
+      - {name: 駒井, slug: komai, aliases: [喋ってなんぼ駒井, こまい], note: 灘→東大→吉本→フリー}
+      - {name: 今井, slug: imai, aliases: [今井チャンネル]}
+      - {name: アイデア官僚, slug: kanryo, aliases: [官僚], note: 元官僚}
+      - {name: しがない数学徒, slug: shigasu, aliases: [しが数, 数学徒], note: 東大理三受験生}
+      - {name: 加藤清五郎, slug: seigoro, aliases: [清五郎]}
+      - {name: ナツミート, slug: natsumeat, aliases: []}
+      - {name: 永遠, slug: towa, aliases: [とわ], note: 元メンバー}
+      - {name: ネギ, slug: negi, aliases: []}
+      - {name: なべぜ, slug: nabeze, aliases: []}
+    # Topics that beat a clip channel's own median (research/ESSENCE.md §3).
+    core_topics:
+      [灘, 東大, 理三, 一橋, 京大, 鉄緑, 模試, 共テ, 偏差値, 入試, 受験, 首席, 天才,
+       神童, 数学, 積分, 算数, 浪人, 留年, 医学部, 官僚, 合格]
+    # Shown as an explainer card the first time the term comes up in a video
+    # (channels with `explainers: true`). These are the only facts a clip adds
+    # that were not said on screen, so keep them short and checked.
+    explain_terms:
+      理三: 東京大学 理科三類。主に医学部医学科へ進む科類で、募集人員は約100人。
+      鉄緑: 鉄緑会。中高一貫校の生徒を対象にした、東大受験の専門塾。
+      共テ: 大学入学共通テスト。2021年にセンター試験から切り替わった。
+    # Topics that flop on every Raiju clip channel: singing and other people's works.
+    off_topics: [熱唱, カラオケ, 歌って, 主題歌, アニメの話, 演劇公演]
+    permission:
+      status: open_until_monetization
+      verified_on: "2026-12-31"
+      contact: raiju.work@gmail.com
+      on_monetization: >-
+        収益化を申請する前に雷獣へ連絡し、公認（チーム雷獣）と収益分配の条件を確認する
+      revenue_share_to_source: 0.5
+      allow_monetized_upload: false
+      evidence:
+        - "オーナー指示 (2026-12-31): 雷獣は収益化するまで連絡不要"
+        - "グミザワガムト 概要欄: 「2025年7月18日より収益化しています ※収益は雷獣側と折半」 https://www.youtube.com/@gumizawa.gamuto"
+        - "雷獣公式X (2026-11-25): 切り抜き運営者に「連絡をください チーム雷獣にご招待いたします」"
+        - "雷獣公式X (2026-11-24): 未収益化の切り抜きチャンネルを紹介し登録を呼びかけ"
+        - "らいさか 概要欄: 「2026.10.9 チーム雷獣にご招待いただきました」 https://www.youtube.com/@kirinuki_rai"
+    rules:
+      title_suffix: "【雷獣切り抜き】"
+      credit_header: "元動画（出典）"
+      description_footer:
+        - "※非公式のファンによる切り抜きです。"
+      forbid_title_patterns: ["公式", "本人"]
+      # 期間限定: a video the creator means to take down again must not live on as a clip.
+      exclude_video_title_patterns: ["メンバー限定", "メン限", "【PR】", "#PR", "提供", "期間限定"]
+      min_days_after_publish: 1
+
+  # Synthetic talk show used by the test suite and `kirinuki demo`.
+  - id: demo
+    name: デモ談話室
+    channels: []
+    cast:
+      - {name: アオ, slug: ao, aliases: []}
+      - {name: ミドリ, slug: midori, aliases: []}
+    core_topics: [模試, 偏差値, 数学, 合格, 天才, 受験]
+    off_topics: [カラオケ]
+    explain_terms:
+      二次試験: 大学ごとに行う個別の試験。共通テストのあとに受ける。
+    permission:
+      status: granted
+      verified_on: "2026-12-31"
+      allow_monetized_upload: true
+      evidence: ["自作の合成音声素材"]
+    rules:
+      title_suffix: "【デモ切り抜き】"
+      description_footer: ["※動作確認用の合成音声コンテンツです。"]

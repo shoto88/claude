@@ -1,0 +1,54 @@
+# Selection and packaging weights. Numbers come from research/ESSENCE.md
+# (707 Raiju clip videos + 3,052 benchmark clip videos, lift = views / channel median).
+# Re-run `kirinuki research analyze` and adjust when the landscape moves.
+
+# Median lift by length. 12-40 min wins on both Raiju clips and benchmarks;
+# 3-8 min is the dead zone (41% of those videos get under half the channel median).
+duration_lift:
+  "<1m": 1.0
+  "1-3m": 0.85
+  "3-8m": 0.65
+  "8-12m": 1.0
+  "12-20m": 1.35
+  "20-40m": 1.35
+  "40m+": 1.1
+
+# Themed compilations ("〇〇集") edge out single stories; month/"まとめ" digests
+# flop 46% of the time, so the planner never makes them.
+format_lift:
+  themed_compilation: 1.08
+  single_story: 1.0
+
+# Core title (without the 【…切り抜き】 tag): 16-25 chars has the best hit rate.
+title_core_chars: [16, 25]
+title_max_chars: 60
+
+# The strongest clips open on the payoff, then rewind to the setup.
+cold_open_seconds: [5, 12]
+moment_seconds: [18, 110]
+
+signal_weights:
+  laughter: 1.0      # [笑い] markers in auto-captions
+  audio_peak: 0.6    # loudness above the local baseline
+  replay: 1.2        # YouTube "most replayed" heatmap
+  comments: 0.9      # timestamps viewers quote in comments
+  core_topic: 0.8    # the source's winning topics
+  number: 0.2        # any concrete figure
+  # A figure about the source's own subject (a score on a named exam, a rank).
+  # Titles with person + subject + number: lift 2.13 (n=17). A number with no
+  # subject: 0.61 (n=32). See research/ESSENCE.md section 8.
+  topic_number: 0.9
+  banter: 0.3        # fast back-and-forth
+  cast_focus: 0.5    # the channel's focus cast is involved
+
+off_topic_penalty: 0.5
+min_sources_for_compilation: 3
+# A moment appears in at most one long video across ALL of our channels.
+max_reuse_of_moment: 1
+
+# Explainer graphics (the footage shrinks into a wipe while a drawn figure takes
+# the frame). The talk stays the main thing: an explainer never covers the
+# reaction, and at most this share of a segment.
+explainer_seconds: [4.5, 8.0]
+explainer_min_gap: 12.0
+explainer_max_share: 0.5

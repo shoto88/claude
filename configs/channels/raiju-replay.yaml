@@ -1,0 +1,77 @@
+id: raiju-replay
+name: 雷獣のいちばん見られた瞬間【切り抜き】
+concept: リプレイ回数とコメントのタイムスタンプが示す、視聴者が何度も見返した場面だけ
+source_ids:
+- raiju
+archetype: most_replayed
+formats:
+- themed_compilation
+- short
+themes:
+- id: replay-top
+  title_core: リプレイ回数が最も多いシーン集
+  keywords:
+  - replay
+  any_cast: []
+  require_laughter: false
+  min_moments: 6
+  description: ''
+- id: comment-top
+  title_core: コメント欄で一番引用された場面集
+  keywords:
+  - comment_pick
+  any_cast: []
+  require_laughter: false
+  min_moments: 6
+  description: ''
+auto_themes: false
+focus_cast: []
+title_style: hook_bracket
+explainers: false
+long_target_minutes:
+- 12.0
+- 20.0
+short_target_seconds:
+- 25.0
+- 58.0
+style:
+  font: MPLUSRounded1c-ExtraBold
+  telop_color: '#FFFFFF'
+  telop_outline: '#000000'
+  accent_color: '#7CFF6B'
+  emphasis_color: '#FF8A00'
+  thumb_layout: side_stack
+  telop_size: 76
+  show_source_label: true
+schedule:
+  long_per_week: 3
+  shorts_per_week: 5
+  publish_hour_jst: 18
+  publish_days:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+youtube:
+  token_file: secrets/raiju-replay.token.json
+  privacy: private
+  category_id: '24'
+  made_for_kids: false
+  monetized: false
+about: 'リプレイ回数とコメントのタイムスタンプが示す、視聴者が何度も見返した場面だけ。
+
+
+  雷獣の非公式ファン切り抜きチャンネルです。
+
+  出典はすべての動画の概要欄に記載しています。
+
+  このチャンネルは収益化していません。（収益化する際は事前に雷獣へ連絡します）
+
+  権利者の方からのご連絡には速やかに対応します。'
+hashtags:
+- '#雷獣'
+- '#雷獣切り抜き'
+viewer_note: 「最もリプレイされた箇所」とコメントのタイムスタンプを元に選んでいます。
