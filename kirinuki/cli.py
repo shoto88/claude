@@ -184,10 +184,16 @@ def channels_list() -> None:
 
 # -- archive ------------------------------------------------------------------
 @app.command("sync")
-def sync(source: str, fetch: int = typer.Option(3, help="New videos to download and index.")) -> None:
+def sync(
+    source: str,
+    fetch: int = typer.Option(3, help="New videos to download and index."),
+    only: list[str] = typer.Option(
+        None, help="Video id to download instead of the newest (repeatable). Nothing is "
+                   "discovered; the id must already be in the listing."),
+) -> None:
     """Discover a source's uploads, then download, transcribe and index the newest."""
     f = _factory()
-    report = f.sync_source(source, fetch_limit=fetch)
+    report = f.sync_source(source, fetch_limit=fetch, only=only or None)
     console.print(f"discovered {len(report.discovered)}, indexed {len(report.indexed)}")
     for error in report.errors:
         console.print(f"[red]{error}[/red]")

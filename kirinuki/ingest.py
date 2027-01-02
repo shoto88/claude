@@ -115,8 +115,11 @@ def fetch(db: DB, settings: Settings, video_id: str, with_comments: bool = True)
         "--write-info-json", "--write-subs", "--write-auto-subs",
         "--sub-langs", "ja.*,ja", "--sub-format", "json3/vtt",
         "--no-playlist",
-        # yt-dlp's own pauses between requests and before each download.
+        # yt-dlp's own pauses between requests and before each download, and few
+        # retries: a refused request is reported, not repeated ten times.
         "-t", "sleep",
+        "--retries", "3", "--fragment-retries", "3", "--extractor-retries", "1",
+        "--retry-sleep", "10",
         "-o", str(folder / "%(id)s.%(ext)s"),
     ]
     if with_comments:
@@ -125,7 +128,13 @@ def fetch(db: DB, settings: Settings, video_id: str, with_comments: bool = True)
     if settings.cookies_file:
         cmd += ["--cookies", str(settings.cookies_file)]
     cmd.append(f"https://www.youtube.com/watch?v={video_id}")
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True,
+                              timeout=settings.fetch_timeout)
+    except subprocess.TimeoutExpired as exc:
+        message = f"download did not finish within {settings.fetch_timeout:.0f} s"
+        db.set_video(video_id, error=message)
+        raise FetchError(message) from exc
     media = folder / f"{video_id}.mp4"
     if proc.returncode != 0 or not media.exists():
         message, video_specific = explain_failure(proc.stderr or proc.stdout)

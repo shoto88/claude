@@ -51,19 +51,33 @@ class Factory:
 
     # -- archive -----------------------------------------------------------
     def sync_source(self, source_id: str, discover_limit: int = 30, fetch_limit: int = 3,
-                    report: RunReport | None = None) -> RunReport:
-        """Discover new uploads, then fetch → transcribe → index the newest few."""
+                    report: RunReport | None = None,
+                    only: list[str] | None = None) -> RunReport:
+        """Discover new uploads, then fetch → transcribe → index the newest few.
+
+        With `only`, nothing is discovered and exactly those already-listed videos
+        are processed, in that order: the operator chooses what to download."""
         report = report or RunReport()
         source = self.sources[source_id]
-        if source.channels:
-            report.discovered += ingest.discover(self.db, source, limit=discover_limit)
-        todo = [v for v in self.db.videos(source_id)
-                if v["status"] in ("discovered", "fetched", "transcribed")]
+        if only:
+            known = {v["id"]: v for v in self.db.videos(source_id)}
+            report.errors += [f"{vid}: not in the archive listing; run `kirinuki sync` first"
+                              for vid in only if vid not in known]
+            todo = [known[vid] for vid in dict.fromkeys(only) if vid in known]
+            fetch_limit = len(todo)
+        else:
+            if source.channels:
+                report.discovered += ingest.discover(self.db, source, limit=discover_limit)
+            todo = self.db.videos(source_id)
+        todo = [v for v in todo if v["status"] in ("discovered", "fetched", "transcribed")]
         done = downloads = skipped = 0
         for video in todo:
             if done >= fetch_limit or skipped >= MAX_SKIPPED_DOWNLOADS:
                 break
-            if blocking(check_video(source, video)):
+            held = blocking(check_video(source, video))
+            if held:
+                if only:
+                    report.errors.append(f"{video['id']}: {held[0]}")
                 continue
             if video["status"] == "discovered":
                 # Also bounds a run in which every download works but nothing

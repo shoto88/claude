@@ -104,3 +104,55 @@ def test_failure_lines_carry_no_more_than_the_reason():
     age = "ERROR: [youtube] vid0: Sign in to confirm your age. This video may be inappropriate\n"
     assert ingest.explain_failure(age) == (age.strip(), True)
     assert ingest.explain_failure("")[0] == "download failed"
+
+
+def test_only_downloads_exactly_the_named_videos(db, settings, source, channel, playbook,
+                                                 monkeypatch):
+    _discovered(db, 12)
+    factory = _factory(db, settings, source, channel, playbook)
+    # Even a failure that would normally be stepped over does not lead to another video.
+    calls = _yt_dlp_says(monkeypatch, PRIVATE)
+    report = factory.sync_source("show", only=["vid7"])
+    assert calls == ["https://www.youtube.com/watch?v=vid7"]
+    assert len(report.errors) == 1
+
+    calls.clear()
+    report = factory.sync_source("show", only=["vid3", "nope", "vid3"])
+    assert calls == ["https://www.youtube.com/watch?v=vid3"]
+    assert any("nope: not in the archive listing" in e for e in report.errors)
+
+
+def test_only_still_respects_the_source_policy(db, settings, source, channel, playbook,
+                                               monkeypatch):
+    db.upsert_video({"id": "mem", "source_id": "show", "channel_ref": "@test-show",
+                     "title": "【メンバー限定】雑談", "duration": 600.0,
+                     "published_ts": 1_700_000_000})
+    calls = _yt_dlp_says(monkeypatch, REFUSED)
+    report = _factory(db, settings, source, channel, playbook).sync_source("show", only=["mem"])
+    assert not calls, "an excluded video is never requested"
+    assert "excluded_video" in report.errors[0]
+
+
+def test_the_download_command_is_paced_and_bounded(db, settings, source, monkeypatch):
+    _discovered(db, 1)
+    seen: dict = {}
+
+    def run(cmd, **kwargs):
+        seen.update(cmd=cmd, kwargs=kwargs)
+        raise subprocess.TimeoutExpired(cmd, kwargs["timeout"])
+
+    monkeypatch.setattr(ingest.subprocess, "run", run)
+    try:
+        ingest.fetch(db, settings.model_copy(update={"fetch_timeout": 30.0}), "vid0")
+    except ingest.FetchError as exc:
+        assert not exc.video_specific and "30 s" in str(exc)
+    else:
+        raise AssertionError("a download that hangs must be stopped and reported")
+    cmd = seen["cmd"]
+    assert seen["kwargs"]["timeout"] == 30.0
+    assert cmd[cmd.index("-t") + 1] == "sleep"
+    assert cmd[cmd.index("--retries") + 1] == "3"
+    assert cmd[cmd.index("--extractor-retries") + 1] == "1"
+    assert "--no-warnings" not in cmd
+    assert cmd[-1].endswith("watch?v=vid0") and sum("watch?v=" in c for c in cmd) == 1
+    assert db.video("vid0")["status"] == "discovered"

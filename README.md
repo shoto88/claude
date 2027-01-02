@@ -29,6 +29,7 @@ uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -e ".[de
 kirinuki sources                      # 許諾の状態を確認
 kirinuki channels list                # 用意済みのチャンネル
 kirinuki sync raiju --fetch 5         # 新着を取得 → 文字起こし → 場面を検出
+kirinuki sync raiju --only <動画ID>   # 新着順ではなく、選んだ動画だけを取得（複数指定可）
 kirinuki moments                      # 検出した場面を点数順に見る
 kirinuki run raiju-shu --no-sync      # 企画 → レンダリング
 kirinuki upload raiju-shu             # 予約時刻を決めて、投稿内容を確認（ドライラン）
@@ -56,7 +57,7 @@ YouTube 側に API がないもの、判断が要るものだけが残る。
 |---|---|
 | 最初に 1 回 | Google Cloud で YouTube Data API v3 と YouTube Analytics API を有効にし、OAuth クライアント（デスクトップ アプリ）の JSON を `secrets/client_secret.json` に置く |
 | チャンネルごとに 1 回 | YouTube でチャンネルを作る（名前と概要は `configs/channels/<id>.yaml` にある）。電話番号認証。`kirinuki auth <id>` で認可 |
-| 元動画の取得 | データセンターの IP からは YouTube が匿名ダウンロードを拒否する。自宅回線で動かすか、`KIRINUKI_COOKIES` に cookies.txt のパスを、または `KIRINUKI_COOKIES_TXT` にその中身（そのまま、または base64）を渡す。改行が空白に置き換わった値も読める。ダウンロードを YouTube に断られたら（403、429、bot 確認、cookies の失効）、その回の `sync` は 1 本目で止まり、次の動画は試さない。動画は未取得のまま残るので、原因を直してからもう一度 `sync` する。動画どうしの間隔は `KIRINUKI_FETCH_PAUSE`（秒、既定 20） |
+| 元動画の取得 | データセンターの IP からは YouTube が匿名ダウンロードを拒否する。自宅回線で動かすか、`KIRINUKI_COOKIES` に cookies.txt のパスを、または `KIRINUKI_COOKIES_TXT` にその中身（そのまま、または base64）を渡す。改行が空白に置き換わった値も読める。ダウンロードを YouTube に断られたら（403、429、bot 確認、cookies の失効）、その回の `sync` は 1 本目で止まり、次の動画は試さない。動画は未取得のまま残るので、原因を直してからもう一度 `sync` する。動画どうしの間隔は `KIRINUKI_FETCH_PAUSE`（秒、既定 20）、1 本の上限時間は `KIRINUKI_FETCH_TIMEOUT`（秒、既定 5400）。YouTube の JavaScript チャレンジを解く yt-dlp-ejs と deno は依存関係として venv に入る |
 | 任意 | LLM を使う場合は `KIRINUKI_LLM_BASE_URL`, `KIRINUKI_LLM_API_KEY`, `KIRINUKI_LLM_MODEL`（OpenAI 互換）。なくても動く |
 | 収益化の前 | `kirinuki monetization <id>` が「要対応」を出したら、配信者に連絡する（下記） |
 

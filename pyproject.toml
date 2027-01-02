@@ -5,7 +5,10 @@ description = "Research-driven factory for YouTube clip (kirinuki) channels: ext
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "yt-dlp>=2025.1.1",
+    # `default` brings yt-dlp-ejs (the scripts that solve YouTube's JavaScript
+    # challenges) and `deno` the runtime that executes them, inside the venv.
+    # Without both, YouTube extraction returns no usable formats.
+    "yt-dlp[default,deno]>=2026.12.12",
     "pydantic>=2.7",
     "pyyaml>=6.0",
     "typer>=0.12",
