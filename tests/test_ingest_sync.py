@@ -156,3 +156,18 @@ def test_the_download_command_is_paced_and_bounded(db, settings, source, monkeyp
     assert "--no-warnings" not in cmd
     assert cmd[-1].endswith("watch?v=vid0") and sum("watch?v=" in c for c in cmd) == 1
     assert db.video("vid0")["status"] == "discovered"
+
+
+def test_cli_shows_yt_dlp_errors_whole(monkeypatch):
+    from typer.testing import CliRunner
+
+    from kirinuki import cli
+    from kirinuki.pipeline import RunReport
+
+    class Stub:
+        def sync_source(self, *args, **kwargs):
+            return RunReport(errors=["vid0: ERROR: [youtube] vid0: Video unavailable"])
+
+    monkeypatch.setattr(cli, "_factory", lambda: Stub())
+    out = CliRunner().invoke(cli.app, ["sync", "show", "--only", "vid0"]).output
+    assert "[youtube] vid0: Video unavailable" in out, "rich must not eat the bracketed tag"

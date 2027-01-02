@@ -9,6 +9,7 @@ from pathlib import Path
 import typer
 import yaml
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from . import factory as channel_factory
@@ -196,7 +197,7 @@ def sync(
     report = f.sync_source(source, fetch_limit=fetch, only=only or None)
     console.print(f"discovered {len(report.discovered)}, indexed {len(report.indexed)}")
     for error in report.errors:
-        console.print(f"[red]{error}[/red]")
+        console.print(f"[red]{escape(error)}[/red]")
 
 
 @app.command("import-local")
@@ -239,7 +240,7 @@ def plan(channel_id: str, long: int = 1, shorts: int = 0) -> None:
     try:
         pids = f.plan(channel_id, n_long=long, n_shorts=shorts)
     except PermissionError as exc:
-        console.print(f"[red]{exc}[/red]")
+        console.print(f"[red]{escape(str(exc))}[/red]")
         raise typer.Exit(1) from exc
     for pid in pids:
         prod = f.db.production(pid)
@@ -256,7 +257,7 @@ def render(pid: int) -> None:
     try:
         meta = f.render(pid)
     except RenderError as exc:
-        console.print(f"[red]{exc}[/red]")
+        console.print(f"[red]{escape(str(exc))}[/red]")
         raise typer.Exit(1) from exc
     _print_meta(meta)
 
@@ -300,7 +301,7 @@ def explain_cmd(
         wrong = problems(spec) + ([] if media.exists() or (f.settings.root / media).exists()
                                   else [f"{media} does not exist"])
         if wrong:
-            console.print(f"[red]{'; '.join(wrong)}[/red]")
+            console.print(f"[red]{escape('; '.join(wrong))}[/red]")
             raise typer.Exit(1)
         seg["explainers"] = sorted([*(seg.get("explainers") or []), spec], key=lambda e: e["t"])
     if remove is not None or media is not None:
@@ -333,7 +334,7 @@ def _print_meta(meta: dict) -> None:
         console.print(f"  explainers {len(meta['explainers'])} "
                       f"({', '.join(e['kind'] for e in meta['explainers'])})")
     for issue in meta["issues"]:
-        console.print(f"  [yellow]{issue}[/yellow]")
+        console.print(f"  [yellow]{escape(issue)}[/yellow]")
 
 
 @app.command("run")
@@ -365,7 +366,7 @@ def _report(f: Factory, channel_id: str, report) -> None:
         prod = f.db.production(pid)
         console.print(f"  #{pid} {prod['title']} → {prod['video_path']}")
     for error in report.errors:
-        console.print(f"  [red]{error}[/red]")
+        console.print(f"  [red]{escape(error)}[/red]")
 
 
 # -- publishing ---------------------------------------------------------------
@@ -376,7 +377,7 @@ def auth(channel_id: str) -> None:
     try:
         path = publish.authorize(f.settings, _channel(f, channel_id))
     except publish.PublishError as exc:
-        console.print(f"[red]{exc}[/red]")
+        console.print(f"[red]{escape(str(exc))}[/red]")
         raise typer.Exit(1) from exc
     console.print(f"saved {path}")
 
@@ -414,7 +415,7 @@ def monetization(
         try:
             stats = publish.fetch_stats(f.settings, channel)
         except publish.PublishError as exc:
-            console.print(f"[red]{exc}[/red]")
+            console.print(f"[red]{escape(str(exc))}[/red]")
             raise typer.Exit(1) from exc
     else:
         stats = {"subscribers": subscribers, "watch_hours_12m": watch_hours,
@@ -427,7 +428,7 @@ def monetization(
         console.print(f"[bold yellow]要対応:[/bold yellow] {action}")
     for sid in channel.source_ids:
         for issue in blocking(check_source(f.sources[sid], channel, for_upload=True)):
-            console.print(f"[red]{issue}[/red]")
+            console.print(f"[red]{escape(str(issue))}[/red]")
 
 
 @app.command("status")
